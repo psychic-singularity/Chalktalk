@@ -1,0 +1,103 @@
+[
+  { "type": "run_code", "commandId": "bad", "code": "alert(1)" },
+  {
+    "type": "draw_circle",
+    "commandId": "bad",
+    "data": { "kind": "circle", "x": 10, "y": 20, "radius": 30 }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bad",
+    "data": {
+      "kind": "rectangle",
+      "x": 1190,
+      "y": 0,
+      "width": 40,
+      "height": 30
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bad",
+    "data": { "kind": "rectangle", "x": 0, "y": 0, "width": -10, "height": 30 }
+  },
+  {
+    "type": "draw_polygon",
+    "commandId": "bad",
+    "data": { "kind": "polygon", "points": [{ "x": 0, "y": 0 }] }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bad",
+    "data": {
+      "kind": "text",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": 80,
+      "fontSize": 28,
+      "text": "hello",
+      "onload": "bad"
+    }
+  },
+  {
+    "type": "write_equation",
+    "commandId": "bad",
+    "data": {
+      "kind": "equation",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 100,
+      "fontSize": 28,
+      "latex": "\\href{https://example.com}{click}"
+    }
+  },
+  {
+    "type": "write_equation",
+    "commandId": "bad",
+    "data": {
+      "kind": "equation",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 100,
+      "fontSize": 28,
+      "latex": "\\frac{1}{2"
+    }
+  },
+  {
+    "type": "plot_function",
+    "commandId": "bad",
+    "data": {
+      "kind": "function",
+      "x": 20,
+      "y": 20,
+      "width": 300,
+      "height": 300,
+      "expression": "Math.sin(x)",
+      "xMin": -3,
+      "xMax": 3,
+      "yMin": -1,
+      "yMax": 1
+    }
+  },
+  {
+    "type": "plot_function",
+    "commandId": "bad",
+    "data": {
+      "kind": "function",
+      "x": 20,
+      "y": 20,
+      "width": 300,
+      "height": 300,
+      "expression": "x",
+      "xMin": 3,
+      "xMax": -3,
+      "yMin": -1,
+      "yMax": 1
+    }
+  },
+  { "type": "update_object", "commandId": "bad", "objectId": "unknown" },
+  { "type": "clear_board", "commandId": "bad", "scope": "everything" }
+]

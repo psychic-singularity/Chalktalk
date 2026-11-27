@@ -1,0 +1,21 @@
+[project]
+name = "chalktalk-api"
+version = "0.0.0"
+description = "ChalkTalk AI HTTP API"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi", "uvicorn", "pydantic", "pydantic-settings"]
+
+[dependency-groups]
+dev = ["pytest", "httpx2", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--basetemp=.pytest_cache/tmp"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

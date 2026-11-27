@@ -1,0 +1,28 @@
+{
+  "name": "chalktalk",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.20.0 <23",
+    "npm": ">=10 <11"
+  },
+  "packageManager": "npm@10.9.3",
+  "scripts": {
+    "dev": "npm run dev --workspace @chalktalk/web",
+    "build": "npm run build --workspace @chalktalk/web",
+    "start": "npm run start --workspace @chalktalk/web",
+    "lint": "npm run lint --workspace @chalktalk/web",
+    "typecheck": "npm run typecheck --workspace @chalktalk/web",
+    "test": "npm run test --workspace @chalktalk/web",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "prettier": "3.10.1"
+  }
+}

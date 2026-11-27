@@ -1,0 +1,1673 @@
+{
+  "pythagoras": {
+    "protocolVersion": "1.0",
+    "revision": 12,
+    "objects": [
+      {
+        "id": "py-title",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 45.0,
+          "width": 1000.0,
+          "height": 70.0,
+          "text": "The Pythagorean theorem",
+          "fontSize": 36
+        }
+      },
+      {
+        "id": "triangle",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 4
+        },
+        "data": {
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 130.0,
+              "y": 500.0
+            },
+            {
+              "x": 430.0,
+              "y": 500.0
+            },
+            {
+              "x": 130.0,
+              "y": 200.0
+            }
+          ]
+        }
+      },
+      {
+        "id": "right-angle",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 130.0,
+          "y": 475.0,
+          "width": 25.0,
+          "height": 25.0
+        }
+      },
+      {
+        "id": "side-a",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 70.0,
+          "y": 310.0,
+          "width": 50.0,
+          "height": 55.0,
+          "text": "a",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "side-b",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 260.0,
+          "y": 515.0,
+          "width": 60.0,
+          "height": 55.0,
+          "text": "b",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "side-c",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 320.0,
+          "y": 290.0,
+          "width": 60.0,
+          "height": 55.0,
+          "text": "c",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "theorem",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": true,
+        "style": {
+          "stroke": "green",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "equation",
+          "x": 560.0,
+          "y": 160.0,
+          "width": 570.0,
+          "height": 90.0,
+          "latex": "a^2 + b^2 = c^2",
+          "fontSize": 36
+        }
+      },
+      {
+        "id": "square-plot",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "purple",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "function",
+          "x": 600.0,
+          "y": 340.0,
+          "width": 440.0,
+          "height": 230.0,
+          "expression": "x^2",
+          "xMin": -3.0,
+          "xMax": 3.0,
+          "yMin": 0.0,
+          "yMax": 9.0
+        }
+      },
+      {
+        "id": "plot-caption",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 610.0,
+          "y": 595.0,
+          "width": 450.0,
+          "height": 80.0,
+          "text": "For a right triangle: a² + b² = c²",
+          "fontSize": 20
+        }
+      }
+    ],
+    "tombstones": [],
+    "appliedCommands": [
+      {
+        "commandId": "py-title",
+        "id": "py-title",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 45.0,
+          "width": 1000.0,
+          "height": 70.0,
+          "text": "The Pythagorean theorem",
+          "fontSize": 36
+        }
+      },
+      {
+        "commandId": "py-triangle",
+        "id": "triangle",
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 4
+        },
+        "durationMs": 1300,
+        "type": "draw_polygon",
+        "data": {
+          "kind": "polygon",
+          "points": [
+            {
+              "x": 130.0,
+              "y": 500.0
+            },
+            {
+              "x": 430.0,
+              "y": 500.0
+            },
+            {
+              "x": 130.0,
+              "y": 200.0
+            }
+          ]
+        }
+      },
+      {
+        "commandId": "py-angle",
+        "id": "right-angle",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 130.0,
+          "y": 475.0,
+          "width": 25.0,
+          "height": 25.0
+        }
+      },
+      {
+        "commandId": "py-a",
+        "id": "side-a",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 70.0,
+          "y": 310.0,
+          "width": 50.0,
+          "height": 55.0,
+          "text": "a",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "py-b",
+        "id": "side-b",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 260.0,
+          "y": 515.0,
+          "width": 60.0,
+          "height": 55.0,
+          "text": "b",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "py-c",
+        "id": "side-c",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 300.0,
+          "y": 300.0,
+          "width": 60.0,
+          "height": 55.0,
+          "text": "c",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "py-equation",
+        "id": "theorem",
+        "style": {
+          "stroke": "green",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "type": "write_equation",
+        "data": {
+          "kind": "equation",
+          "x": 560.0,
+          "y": 160.0,
+          "width": 570.0,
+          "height": 90.0,
+          "latex": "a^2 + b^2 = c^2",
+          "fontSize": 36
+        }
+      },
+      {
+        "commandId": "py-plot",
+        "id": "square-plot",
+        "style": {
+          "stroke": "purple",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "type": "plot_function",
+        "data": {
+          "kind": "function",
+          "x": 600.0,
+          "y": 340.0,
+          "width": 440.0,
+          "height": 230.0,
+          "expression": "x^2",
+          "xMin": -3.0,
+          "xMax": 3.0,
+          "yMin": 0.0,
+          "yMax": 9.0
+        }
+      },
+      {
+        "commandId": "py-caption",
+        "id": "plot-caption",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 610.0,
+          "y": 595.0,
+          "width": 420.0,
+          "height": 55.0,
+          "text": "Squaring a length: y = x²",
+          "fontSize": 20
+        }
+      },
+      {
+        "commandId": "py-highlight",
+        "objectId": "theorem",
+        "type": "highlight_object",
+        "active": true
+      },
+      {
+        "commandId": "py-move",
+        "objectId": "side-c",
+        "type": "move_object",
+        "x": 320.0,
+        "y": 290.0
+      },
+      {
+        "commandId": "py-update",
+        "objectId": "plot-caption",
+        "expectedRevision": 1,
+        "type": "update_object",
+        "data": {
+          "kind": "text",
+          "x": 610.0,
+          "y": 595.0,
+          "width": 450.0,
+          "height": 80.0,
+          "text": "For a right triangle: a² + b² = c²",
+          "fontSize": 20
+        }
+      }
+    ]
+  },
+  "binary-search": {
+    "protocolVersion": "1.0",
+    "revision": 25,
+    "objects": [
+      {
+        "id": "bs-title",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 50.0,
+          "width": 1000.0,
+          "height": 65.0,
+          "text": "Binary search · Find 13",
+          "fontSize": 36
+        }
+      },
+      {
+        "id": "bs-note",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 130.0,
+          "width": 1000.0,
+          "height": 60.0,
+          "text": "8 < 13 < 21. Found 13 at index 4.",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "cell-0",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 100.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 220.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 340.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-3",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 3,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 460.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-4",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": true,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 580.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-5",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 3,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 700.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "cell-6",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "rectangle",
+          "x": 820.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "id": "bs-values",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 140.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "1",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 260.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "3",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 380.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "5",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value3",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 500.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "8",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value4",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 620.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "13",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value5",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 740.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "21",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "bs-value6",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 860.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "34",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "mid-pointer",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 3,
+        "highlighted": false,
+        "style": {
+          "stroke": "blue",
+          "fill": "none",
+          "strokeWidth": 4
+        },
+        "data": {
+          "kind": "arrow",
+          "x1": 640.0,
+          "y1": 480.0,
+          "x2": 640.0,
+          "y2": 395.0
+        }
+      }
+    ],
+    "tombstones": [],
+    "appliedCommands": [
+      {
+        "commandId": "bs-title",
+        "id": "bs-title",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 50.0,
+          "width": 1000.0,
+          "height": 65.0,
+          "text": "Binary search · Find 13",
+          "fontSize": 36
+        }
+      },
+      {
+        "commandId": "bs-note",
+        "id": "bs-note",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 130.0,
+          "width": 1000.0,
+          "height": 60.0,
+          "text": "Start with a sorted list. Compare the middle value.",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-cell0",
+        "id": "cell-0",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 100.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell1",
+        "id": "cell-1",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 220.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell2",
+        "id": "cell-2",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 340.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell3",
+        "id": "cell-3",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 460.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell4",
+        "id": "cell-4",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 580.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell5",
+        "id": "cell-5",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 700.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-cell6",
+        "id": "cell-6",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 820.0,
+          "y": 280.0,
+          "width": 120.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "bs-values",
+        "id": "bs-values",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 140.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "1",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value1",
+        "id": "bs-value1",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 260.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "3",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value2",
+        "id": "bs-value2",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 380.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "5",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value3",
+        "id": "bs-value3",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 500.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "8",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value4",
+        "id": "bs-value4",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 620.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "13",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value5",
+        "id": "bs-value5",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 740.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "21",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-value6",
+        "id": "bs-value6",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 860.0,
+          "y": 305.0,
+          "width": 70.0,
+          "height": 60.0,
+          "text": "34",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "bs-pointer",
+        "id": "mid-pointer",
+        "style": {
+          "stroke": "blue",
+          "fill": "none",
+          "strokeWidth": 4
+        },
+        "type": "draw_arrow",
+        "data": {
+          "kind": "arrow",
+          "x1": 520.0,
+          "y1": 480.0,
+          "x2": 520.0,
+          "y2": 395.0
+        }
+      },
+      {
+        "commandId": "bs-mid",
+        "objectId": "cell-3",
+        "type": "highlight_object",
+        "active": true
+      },
+      {
+        "commandId": "bs-unmid",
+        "objectId": "cell-3",
+        "type": "highlight_object",
+        "active": false
+      },
+      {
+        "commandId": "bs-shift",
+        "objectId": "mid-pointer",
+        "type": "move_object",
+        "x": 760.0,
+        "y": 395.0
+      },
+      {
+        "commandId": "bs-next",
+        "objectId": "cell-5",
+        "type": "highlight_object",
+        "active": true
+      },
+      {
+        "commandId": "bs-unnext",
+        "objectId": "cell-5",
+        "type": "highlight_object",
+        "active": false
+      },
+      {
+        "commandId": "bs-final-pointer",
+        "objectId": "mid-pointer",
+        "type": "move_object",
+        "x": 640.0,
+        "y": 395.0
+      },
+      {
+        "commandId": "bs-found",
+        "objectId": "cell-4",
+        "type": "highlight_object",
+        "active": true
+      },
+      {
+        "commandId": "bs-finish",
+        "objectId": "bs-note",
+        "type": "update_object",
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 130.0,
+          "width": 1000.0,
+          "height": 60.0,
+          "text": "8 < 13 < 21. Found 13 at index 4.",
+          "fontSize": 28
+        }
+      }
+    ]
+  },
+  "neural-network": {
+    "protocolVersion": "1.0",
+    "revision": 17,
+    "objects": [
+      {
+        "id": "nn-title",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 45.0,
+          "width": 1000.0,
+          "height": 65.0,
+          "text": "A simple neural network",
+          "fontSize": 36
+        }
+      },
+      {
+        "id": "edge-1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "blue",
+          "fill": "none",
+          "strokeWidth": 2
+        },
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 300.0,
+          "x2": 550.0,
+          "y2": 250.0
+        }
+      },
+      {
+        "id": "edge-2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 300.0,
+          "x2": 550.0,
+          "y2": 430.0
+        }
+      },
+      {
+        "id": "edge-3",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 480.0,
+          "x2": 550.0,
+          "y2": 250.0
+        }
+      },
+      {
+        "id": "edge-4",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 480.0,
+          "x2": 550.0,
+          "y2": 430.0
+        }
+      },
+      {
+        "id": "edge-5",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "arrow",
+          "x1": 650.0,
+          "y1": 250.0,
+          "x2": 930.0,
+          "y2": 390.0
+        }
+      },
+      {
+        "id": "edge-6",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "arrow",
+          "x1": 650.0,
+          "y1": 430.0,
+          "x2": 930.0,
+          "y2": 390.0
+        }
+      },
+      {
+        "id": "input-1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "circle",
+          "x": 220.0,
+          "y": 300.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "id": "input-2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "circle",
+          "x": 220.0,
+          "y": 480.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "id": "hidden-1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 2,
+        "highlighted": true,
+        "style": {
+          "stroke": "purple",
+          "fill": "purple",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "circle",
+          "x": 600.0,
+          "y": 250.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "id": "hidden-2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "purple",
+          "fill": "purple",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "circle",
+          "x": 600.0,
+          "y": 430.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "id": "output",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "green",
+          "fill": "green",
+          "strokeWidth": 4
+        },
+        "data": {
+          "kind": "circle",
+          "x": 980.0,
+          "y": 390.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "id": "nn-label1",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 150.0,
+          "y": 580.0,
+          "width": 180.0,
+          "height": 55.0,
+          "text": "Inputs",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "nn-label2",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 510.0,
+          "y": 580.0,
+          "width": 270.0,
+          "height": 55.0,
+          "text": "Hidden layer",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "nn-label3",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "text",
+          "x": 910.0,
+          "y": 580.0,
+          "width": 210.0,
+          "height": 55.0,
+          "text": "Output",
+          "fontSize": 28
+        }
+      },
+      {
+        "id": "activation",
+        "author": "tutor",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "equation",
+          "x": 350.0,
+          "y": 680.0,
+          "width": 650.0,
+          "height": 80.0,
+          "latex": "y = \\sum_i w_i x_i + b",
+          "fontSize": 28
+        }
+      }
+    ],
+    "tombstones": [],
+    "appliedCommands": [
+      {
+        "commandId": "nn-title",
+        "id": "nn-title",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 80.0,
+          "y": 45.0,
+          "width": 1000.0,
+          "height": 65.0,
+          "text": "A simple neural network",
+          "fontSize": 36
+        }
+      },
+      {
+        "commandId": "nn-edge1",
+        "id": "edge-1",
+        "style": {
+          "stroke": "blue",
+          "fill": "none",
+          "strokeWidth": 2
+        },
+        "type": "draw_line",
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 300.0,
+          "x2": 550.0,
+          "y2": 250.0
+        }
+      },
+      {
+        "commandId": "nn-edge2",
+        "id": "edge-2",
+        "type": "draw_line",
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 300.0,
+          "x2": 550.0,
+          "y2": 430.0
+        }
+      },
+      {
+        "commandId": "nn-edge3",
+        "id": "edge-3",
+        "type": "draw_line",
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 480.0,
+          "x2": 550.0,
+          "y2": 250.0
+        }
+      },
+      {
+        "commandId": "nn-edge4",
+        "id": "edge-4",
+        "type": "draw_line",
+        "data": {
+          "kind": "line",
+          "x1": 270.0,
+          "y1": 480.0,
+          "x2": 550.0,
+          "y2": 430.0
+        }
+      },
+      {
+        "commandId": "nn-edge5",
+        "id": "edge-5",
+        "type": "draw_arrow",
+        "data": {
+          "kind": "arrow",
+          "x1": 650.0,
+          "y1": 250.0,
+          "x2": 930.0,
+          "y2": 390.0
+        }
+      },
+      {
+        "commandId": "nn-edge6",
+        "id": "edge-6",
+        "type": "draw_arrow",
+        "data": {
+          "kind": "arrow",
+          "x1": 650.0,
+          "y1": 430.0,
+          "x2": 930.0,
+          "y2": 390.0
+        }
+      },
+      {
+        "commandId": "nn-in1",
+        "id": "input-1",
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 3
+        },
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 220.0,
+          "y": 300.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "nn-in2",
+        "id": "input-2",
+        "style": {
+          "stroke": "blue",
+          "fill": "blue",
+          "strokeWidth": 3
+        },
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 220.0,
+          "y": 480.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "nn-hidden1",
+        "id": "hidden-1",
+        "style": {
+          "stroke": "purple",
+          "fill": "purple",
+          "strokeWidth": 3
+        },
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 600.0,
+          "y": 250.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "nn-hidden2",
+        "id": "hidden-2",
+        "style": {
+          "stroke": "purple",
+          "fill": "purple",
+          "strokeWidth": 3
+        },
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 600.0,
+          "y": 430.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "nn-output",
+        "id": "output",
+        "style": {
+          "stroke": "green",
+          "fill": "green",
+          "strokeWidth": 4
+        },
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 980.0,
+          "y": 390.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "nn-label1",
+        "id": "nn-label1",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 150.0,
+          "y": 580.0,
+          "width": 180.0,
+          "height": 55.0,
+          "text": "Inputs",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "nn-label2",
+        "id": "nn-label2",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 510.0,
+          "y": 580.0,
+          "width": 270.0,
+          "height": 55.0,
+          "text": "Hidden layer",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "nn-label3",
+        "id": "nn-label3",
+        "type": "write_text",
+        "data": {
+          "kind": "text",
+          "x": 910.0,
+          "y": 580.0,
+          "width": 210.0,
+          "height": 55.0,
+          "text": "Output",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "nn-equation",
+        "id": "activation",
+        "type": "write_equation",
+        "data": {
+          "kind": "equation",
+          "x": 350.0,
+          "y": 680.0,
+          "width": 650.0,
+          "height": 80.0,
+          "latex": "y = \\sum_i w_i x_i + b",
+          "fontSize": 28
+        }
+      },
+      {
+        "commandId": "nn-active",
+        "objectId": "hidden-1",
+        "type": "highlight_object",
+        "active": true
+      }
+    ]
+  },
+  "lifecycle": {
+    "protocolVersion": "1.0",
+    "revision": 8,
+    "objects": [
+      {
+        "id": "student-work",
+        "author": "student",
+        "sourceTurnId": null,
+        "revision": 1,
+        "highlighted": false,
+        "style": {
+          "stroke": "ink",
+          "fill": "none",
+          "strokeWidth": 3
+        },
+        "data": {
+          "kind": "line",
+          "x1": 600.0,
+          "y1": 600.0,
+          "x2": 700.0,
+          "y2": 600.0
+        }
+      }
+    ],
+    "tombstones": ["circle", "box"],
+    "appliedCommands": [
+      {
+        "commandId": "create",
+        "id": "box",
+        "type": "draw_rectangle",
+        "data": {
+          "kind": "rectangle",
+          "x": 20.0,
+          "y": 30.0,
+          "width": 200.0,
+          "height": 100.0
+        }
+      },
+      {
+        "commandId": "light",
+        "objectId": "box",
+        "type": "highlight_object",
+        "active": true
+      },
+      {
+        "commandId": "move",
+        "objectId": "box",
+        "expectedRevision": 2,
+        "type": "move_object",
+        "x": 100.0,
+        "y": 120.0
+      },
+      {
+        "commandId": "update",
+        "objectId": "box",
+        "expectedRevision": 3,
+        "type": "update_object",
+        "style": {
+          "stroke": "red",
+          "fill": "red",
+          "strokeWidth": 4
+        }
+      },
+      {
+        "commandId": "circle",
+        "id": "circle",
+        "type": "draw_circle",
+        "data": {
+          "kind": "circle",
+          "x": 400.0,
+          "y": 400.0,
+          "radius": 50.0
+        }
+      },
+      {
+        "commandId": "erase",
+        "objectId": "circle",
+        "type": "erase_object"
+      },
+      {
+        "commandId": "student",
+        "id": "student-work",
+        "author": "student",
+        "type": "draw_line",
+        "data": {
+          "kind": "line",
+          "x1": 600.0,
+          "y1": 600.0,
+          "x2": 700.0,
+          "y2": 600.0
+        }
+      },
+      {
+        "commandId": "clear-tutor",
+        "type": "clear_board",
+        "scope": "tutor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+[
+  {
+    "type": "write_text",
+    "commandId": "nn-title",
+    "id": "nn-title",
+    "data": {
+      "kind": "text",
+      "x": 80,
+      "y": 45,
+      "width": 1000,
+      "height": 65,
+      "text": "A simple neural network",
+      "fontSize": 36
+    }
+  },
+  {
+    "type": "draw_line",
+    "commandId": "nn-edge1",
+    "id": "edge-1",
+    "style": { "stroke": "blue", "fill": "none", "strokeWidth": 2 },
+    "data": { "kind": "line", "x1": 270, "y1": 300, "x2": 550, "y2": 250 }
+  },
+  {
+    "type": "draw_line",
+    "commandId": "nn-edge2",
+    "id": "edge-2",
+    "data": { "kind": "line", "x1": 270, "y1": 300, "x2": 550, "y2": 430 }
+  },
+  {
+    "type": "draw_line",
+    "commandId": "nn-edge3",
+    "id": "edge-3",
+    "data": { "kind": "line", "x1": 270, "y1": 480, "x2": 550, "y2": 250 }
+  },
+  {
+    "type": "draw_line",
+    "commandId": "nn-edge4",
+    "id": "edge-4",
+    "data": { "kind": "line", "x1": 270, "y1": 480, "x2": 550, "y2": 430 }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "nn-edge5",
+    "id": "edge-5",
+    "data": { "kind": "arrow", "x1": 650, "y1": 250, "x2": 930, "y2": 390 }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "nn-edge6",
+    "id": "edge-6",
+    "data": { "kind": "arrow", "x1": 650, "y1": 430, "x2": 930, "y2": 390 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "nn-in1",
+    "id": "input-1",
+    "style": { "stroke": "blue", "fill": "blue", "strokeWidth": 3 },
+    "data": { "kind": "circle", "x": 220, "y": 300, "radius": 50 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "nn-in2",
+    "id": "input-2",
+    "style": { "stroke": "blue", "fill": "blue", "strokeWidth": 3 },
+    "data": { "kind": "circle", "x": 220, "y": 480, "radius": 50 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "nn-hidden1",
+    "id": "hidden-1",
+    "style": { "stroke": "purple", "fill": "purple", "strokeWidth": 3 },
+    "data": { "kind": "circle", "x": 600, "y": 250, "radius": 50 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "nn-hidden2",
+    "id": "hidden-2",
+    "style": { "stroke": "purple", "fill": "purple", "strokeWidth": 3 },
+    "data": { "kind": "circle", "x": 600, "y": 430, "radius": 50 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "nn-output",
+    "id": "output",
+    "style": { "stroke": "green", "fill": "green", "strokeWidth": 4 },
+    "data": { "kind": "circle", "x": 980, "y": 390, "radius": 50 }
+  },
+  {
+    "type": "write_text",
+    "commandId": "nn-label1",
+    "id": "nn-label1",
+    "data": {
+      "kind": "text",
+      "x": 150,
+      "y": 580,
+      "width": 180,
+      "height": 55,
+      "text": "Inputs",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "nn-label2",
+    "id": "nn-label2",
+    "data": {
+      "kind": "text",
+      "x": 510,
+      "y": 580,
+      "width": 270,
+      "height": 55,
+      "text": "Hidden layer",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "nn-label3",
+    "id": "nn-label3",
+    "data": {
+      "kind": "text",
+      "x": 910,
+      "y": 580,
+      "width": 210,
+      "height": 55,
+      "text": "Output",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_equation",
+    "commandId": "nn-equation",
+    "id": "activation",
+    "data": {
+      "kind": "equation",
+      "x": 350,
+      "y": 680,
+      "width": 650,
+      "height": 80,
+      "latex": "y = \\sum_i w_i x_i + b",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "nn-active",
+    "objectId": "hidden-1",
+    "active": true
+  }
+]

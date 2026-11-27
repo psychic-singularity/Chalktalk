@@ -1,0 +1,13 @@
+{
+  "valid": [
+    { "status": "ok", "mode": "fixture" },
+    { "status": "ok", "mode": "live" }
+  ],
+  "invalid": [
+    {},
+    { "status": "down", "mode": "fixture" },
+    { "status": "ok", "mode": "unknown" },
+    { "status": "ok", "mode": "fixture", "secret": "not-allowed" },
+    { "status": "ok", "mode": 1 }
+  ]
+}

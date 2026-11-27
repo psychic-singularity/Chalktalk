@@ -1,0 +1,160 @@
+[
+  {
+    "type": "write_text",
+    "commandId": "py-title",
+    "id": "py-title",
+    "data": {
+      "kind": "text",
+      "x": 80,
+      "y": 45,
+      "width": 1000,
+      "height": 70,
+      "text": "The Pythagorean theorem",
+      "fontSize": 36
+    }
+  },
+  {
+    "type": "draw_polygon",
+    "commandId": "py-triangle",
+    "id": "triangle",
+    "durationMs": 1300,
+    "style": { "stroke": "blue", "fill": "blue", "strokeWidth": 4 },
+    "data": {
+      "kind": "polygon",
+      "points": [
+        { "x": 130, "y": 500 },
+        { "x": 430, "y": 500 },
+        { "x": 130, "y": 200 }
+      ]
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "py-angle",
+    "id": "right-angle",
+    "data": {
+      "kind": "rectangle",
+      "x": 130,
+      "y": 475,
+      "width": 25,
+      "height": 25
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "py-a",
+    "id": "side-a",
+    "data": {
+      "kind": "text",
+      "x": 70,
+      "y": 310,
+      "width": 50,
+      "height": 55,
+      "text": "a",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "py-b",
+    "id": "side-b",
+    "data": {
+      "kind": "text",
+      "x": 260,
+      "y": 515,
+      "width": 60,
+      "height": 55,
+      "text": "b",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "py-c",
+    "id": "side-c",
+    "data": {
+      "kind": "text",
+      "x": 300,
+      "y": 300,
+      "width": 60,
+      "height": 55,
+      "text": "c",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_equation",
+    "commandId": "py-equation",
+    "id": "theorem",
+    "style": { "stroke": "green", "fill": "none", "strokeWidth": 3 },
+    "data": {
+      "kind": "equation",
+      "x": 560,
+      "y": 160,
+      "width": 570,
+      "height": 90,
+      "latex": "a^2 + b^2 = c^2",
+      "fontSize": 36
+    }
+  },
+  {
+    "type": "plot_function",
+    "commandId": "py-plot",
+    "id": "square-plot",
+    "style": { "stroke": "purple", "fill": "none", "strokeWidth": 3 },
+    "data": {
+      "kind": "function",
+      "x": 600,
+      "y": 340,
+      "width": 440,
+      "height": 230,
+      "expression": "x^2",
+      "xMin": -3,
+      "xMax": 3,
+      "yMin": 0,
+      "yMax": 9
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "py-caption",
+    "id": "plot-caption",
+    "data": {
+      "kind": "text",
+      "x": 610,
+      "y": 595,
+      "width": 420,
+      "height": 55,
+      "text": "Squaring a length: y = x²",
+      "fontSize": 20
+    }
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "py-highlight",
+    "objectId": "theorem",
+    "active": true
+  },
+  {
+    "type": "move_object",
+    "commandId": "py-move",
+    "objectId": "side-c",
+    "x": 320,
+    "y": 290
+  },
+  {
+    "type": "update_object",
+    "commandId": "py-update",
+    "objectId": "plot-caption",
+    "expectedRevision": 1,
+    "data": {
+      "kind": "text",
+      "x": 610,
+      "y": 595,
+      "width": 450,
+      "height": 80,
+      "text": "For a right triangle: a² + b² = c²",
+      "fontSize": 20
+    }
+  }
+]

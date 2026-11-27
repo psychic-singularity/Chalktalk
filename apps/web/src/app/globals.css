@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #f4f5f1;
+  color: #18352d;
+  font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+}
+
+.board-tool {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  background: white;
+}
+.board-tool:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+.board-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: board-draw var(--draw-duration, 700ms) ease-out forwards;
+}
+.board-write {
+  animation: board-write var(--draw-duration, 700ms) ease-out both;
+}
+@keyframes board-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes board-write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .board-write {
+    animation: none;
+  }
+}

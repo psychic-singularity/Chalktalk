@@ -1,0 +1,14 @@
+node_modules
+.next
+.venv
+.tools
+.cache
+.data
+uv.lock
+package-lock.json
+apps/api
+**/.pytest_cache
+**/.ruff_cache
+contracts/*.json
+test-results
+playwright-report

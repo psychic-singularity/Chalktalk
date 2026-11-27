@@ -1,0 +1,33 @@
+"""Export/check canonical M0 health and M1 whiteboard contracts."""
+
+import argparse
+import json
+
+from app.config import REPO_ROOT
+from app.schemas.board import BoardDocument, command_adapter
+from app.schemas.health import HealthResponse
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    schemas = {
+        "health.v1": HealthResponse.model_json_schema(),
+        "drawing-command.v1": command_adapter.json_schema(),
+        "board-document.v1": BoardDocument.model_json_schema(),
+    }
+    for name, schema in schemas.items():
+        target = REPO_ROOT / "contracts" / f"{name}.schema.json"
+        content = json.dumps(schema, indent=2, sort_keys=True) + "\n"
+        if args.check:
+            if not target.exists() or target.read_text(encoding="utf-8") != content:
+                raise SystemExit(f"{name} contract drift; run python -m app.export_contracts")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+    print("All JSON Schemas match Pydantic." if args.check else "Exported JSON Schemas.")
+
+
+if __name__ == "__main__":
+    main()

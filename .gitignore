@@ -1,0 +1,28 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies, builds, tests, tools and runtime artifacts
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.data/
+.tools/
+.cache/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

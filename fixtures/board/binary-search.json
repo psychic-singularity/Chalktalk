@@ -1,0 +1,277 @@
+[
+  {
+    "type": "write_text",
+    "commandId": "bs-title",
+    "id": "bs-title",
+    "data": {
+      "kind": "text",
+      "x": 80,
+      "y": 50,
+      "width": 1000,
+      "height": 65,
+      "text": "Binary search · Find 13",
+      "fontSize": 36
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-note",
+    "id": "bs-note",
+    "data": {
+      "kind": "text",
+      "x": 80,
+      "y": 130,
+      "width": 1000,
+      "height": 60,
+      "text": "Start with a sorted list. Compare the middle value.",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell0",
+    "id": "cell-0",
+    "data": {
+      "kind": "rectangle",
+      "x": 100,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell1",
+    "id": "cell-1",
+    "data": {
+      "kind": "rectangle",
+      "x": 220,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell2",
+    "id": "cell-2",
+    "data": {
+      "kind": "rectangle",
+      "x": 340,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell3",
+    "id": "cell-3",
+    "data": {
+      "kind": "rectangle",
+      "x": 460,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell4",
+    "id": "cell-4",
+    "data": {
+      "kind": "rectangle",
+      "x": 580,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell5",
+    "id": "cell-5",
+    "data": {
+      "kind": "rectangle",
+      "x": 700,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "draw_rectangle",
+    "commandId": "bs-cell6",
+    "id": "cell-6",
+    "data": {
+      "kind": "rectangle",
+      "x": 820,
+      "y": 280,
+      "width": 120,
+      "height": 100
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-values",
+    "id": "bs-values",
+    "data": {
+      "kind": "text",
+      "x": 140,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "1",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value1",
+    "id": "bs-value1",
+    "data": {
+      "kind": "text",
+      "x": 260,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "3",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value2",
+    "id": "bs-value2",
+    "data": {
+      "kind": "text",
+      "x": 380,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "5",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value3",
+    "id": "bs-value3",
+    "data": {
+      "kind": "text",
+      "x": 500,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "8",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value4",
+    "id": "bs-value4",
+    "data": {
+      "kind": "text",
+      "x": 620,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "13",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value5",
+    "id": "bs-value5",
+    "data": {
+      "kind": "text",
+      "x": 740,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "21",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "write_text",
+    "commandId": "bs-value6",
+    "id": "bs-value6",
+    "data": {
+      "kind": "text",
+      "x": 860,
+      "y": 305,
+      "width": 70,
+      "height": 60,
+      "text": "34",
+      "fontSize": 28
+    }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "bs-pointer",
+    "id": "mid-pointer",
+    "style": { "stroke": "blue", "fill": "none", "strokeWidth": 4 },
+    "data": { "kind": "arrow", "x1": 520, "y1": 480, "x2": 520, "y2": 395 }
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "bs-mid",
+    "objectId": "cell-3",
+    "active": true
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "bs-unmid",
+    "objectId": "cell-3",
+    "active": false
+  },
+  {
+    "type": "move_object",
+    "commandId": "bs-shift",
+    "objectId": "mid-pointer",
+    "x": 760,
+    "y": 395
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "bs-next",
+    "objectId": "cell-5",
+    "active": true
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "bs-unnext",
+    "objectId": "cell-5",
+    "active": false
+  },
+  {
+    "type": "move_object",
+    "commandId": "bs-final-pointer",
+    "objectId": "mid-pointer",
+    "x": 640,
+    "y": 395
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "bs-found",
+    "objectId": "cell-4",
+    "active": true
+  },
+  {
+    "type": "update_object",
+    "commandId": "bs-finish",
+    "objectId": "bs-note",
+    "data": {
+      "kind": "text",
+      "x": 80,
+      "y": 130,
+      "width": 1000,
+      "height": 60,
+      "text": "8 < 13 < 21. Found 13 at index 4.",
+      "fontSize": 28
+    }
+  }
+]

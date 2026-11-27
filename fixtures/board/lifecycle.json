@@ -1,0 +1,50 @@
+[
+  {
+    "type": "draw_rectangle",
+    "commandId": "create",
+    "id": "box",
+    "data": {
+      "kind": "rectangle",
+      "x": 20,
+      "y": 30,
+      "width": 200,
+      "height": 100
+    }
+  },
+  {
+    "type": "highlight_object",
+    "commandId": "light",
+    "objectId": "box",
+    "active": true
+  },
+  {
+    "type": "move_object",
+    "commandId": "move",
+    "objectId": "box",
+    "expectedRevision": 2,
+    "x": 100,
+    "y": 120
+  },
+  {
+    "type": "update_object",
+    "commandId": "update",
+    "objectId": "box",
+    "expectedRevision": 3,
+    "style": { "stroke": "red", "fill": "red", "strokeWidth": 4 }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "circle",
+    "id": "circle",
+    "data": { "kind": "circle", "x": 400, "y": 400, "radius": 50 }
+  },
+  { "type": "erase_object", "commandId": "erase", "objectId": "circle" },
+  {
+    "type": "draw_line",
+    "commandId": "student",
+    "id": "student-work",
+    "author": "student",
+    "data": { "kind": "line", "x1": 600, "y1": 600, "x2": 700, "y2": 600 }
+  },
+  { "type": "clear_board", "commandId": "clear-tutor", "scope": "tutor" }
+]

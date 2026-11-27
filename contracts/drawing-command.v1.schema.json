@@ -1,0 +1,1529 @@
+{
+  "$defs": {
+    "Arrow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "arrow",
+          "title": "Kind",
+          "type": "string"
+        },
+        "x1": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "x2": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X2",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y1",
+          "type": "number"
+        },
+        "y2": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "title": "Arrow",
+      "type": "object"
+    },
+    "Circle": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "circle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "exclusiveMinimum": 0,
+          "maximum": 400,
+          "title": "Radius",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "radius"
+      ],
+      "title": "Circle",
+      "type": "object"
+    },
+    "ClearBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "tutor",
+            "all"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "type": {
+          "const": "clear_board",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "scope"
+      ],
+      "title": "ClearBoard",
+      "type": "object"
+    },
+    "DrawArrow": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Arrow"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_arrow",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawArrow",
+      "type": "object"
+    },
+    "DrawCircle": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Circle"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_circle",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawCircle",
+      "type": "object"
+    },
+    "DrawLine": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Line"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_line",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawLine",
+      "type": "object"
+    },
+    "DrawPolygon": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Polygon"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_polygon",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawPolygon",
+      "type": "object"
+    },
+    "DrawRectangle": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Rectangle"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_rectangle",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawRectangle",
+      "type": "object"
+    },
+    "Equation": {
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": {
+          "enum": [
+            20,
+            28,
+            36,
+            48
+          ],
+          "title": "Fontsize",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "equation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "latex": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Latex",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "latex",
+        "fontSize"
+      ],
+      "title": "Equation",
+      "type": "object"
+    },
+    "EraseObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "erase_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type"
+      ],
+      "title": "EraseObject",
+      "type": "object"
+    },
+    "FunctionPlot": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "function",
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "xMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmax",
+          "type": "number"
+        },
+        "xMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmin",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "yMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymax",
+          "type": "number"
+        },
+        "yMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymin",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "expression",
+        "xMin",
+        "xMax",
+        "yMin",
+        "yMax"
+      ],
+      "title": "FunctionPlot",
+      "type": "object"
+    },
+    "HighlightObject": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "highlight_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type",
+        "active"
+      ],
+      "title": "HighlightObject",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "line",
+          "title": "Kind",
+          "type": "string"
+        },
+        "x1": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "x2": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X2",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y1",
+          "type": "number"
+        },
+        "y2": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "MoveObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "move_object",
+          "title": "Type",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type",
+        "x",
+        "y"
+      ],
+      "title": "MoveObject",
+      "type": "object"
+    },
+    "PlotFunction": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/FunctionPlot"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "plot_function",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "PlotFunction",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Polygon": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "polygon",
+          "title": "Kind",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "maxItems": 64,
+          "minItems": 3,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "points"
+      ],
+      "title": "Polygon",
+      "type": "object"
+    },
+    "Rectangle": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "rectangle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Rectangle",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "enum": [
+            "none",
+            "ink",
+            "blue",
+            "red",
+            "green",
+            "purple",
+            "amber"
+          ],
+          "title": "Fill",
+          "type": "string"
+        },
+        "stroke": {
+          "enum": [
+            "ink",
+            "blue",
+            "red",
+            "green",
+            "purple",
+            "amber"
+          ],
+          "title": "Stroke",
+          "type": "string"
+        },
+        "strokeWidth": {
+          "enum": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "title": "Strokewidth",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stroke",
+        "fill",
+        "strokeWidth"
+      ],
+      "title": "Style",
+      "type": "object"
+    },
+    "Text": {
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": {
+          "enum": [
+            20,
+            28,
+            36,
+            48
+          ],
+          "title": "Fontsize",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "text",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "text",
+        "fontSize"
+      ],
+      "title": "Text",
+      "type": "object"
+    },
+    "UpdateObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "arrow": "#/$defs/Arrow",
+                  "circle": "#/$defs/Circle",
+                  "equation": "#/$defs/Equation",
+                  "function": "#/$defs/FunctionPlot",
+                  "line": "#/$defs/Line",
+                  "polygon": "#/$defs/Polygon",
+                  "rectangle": "#/$defs/Rectangle",
+                  "text": "#/$defs/Text"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Rectangle"
+                },
+                {
+                  "$ref": "#/$defs/Circle"
+                },
+                {
+                  "$ref": "#/$defs/Line"
+                },
+                {
+                  "$ref": "#/$defs/Arrow"
+                },
+                {
+                  "$ref": "#/$defs/Polygon"
+                },
+                {
+                  "$ref": "#/$defs/Text"
+                },
+                {
+                  "$ref": "#/$defs/Equation"
+                },
+                {
+                  "$ref": "#/$defs/FunctionPlot"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "update_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type"
+      ],
+      "title": "UpdateObject",
+      "type": "object"
+    },
+    "WriteEquation": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Equation"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "write_equation",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "WriteEquation",
+      "type": "object"
+    },
+    "WriteText": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Text"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "write_text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "WriteText",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "clear_board": "#/$defs/ClearBoard",
+      "draw_arrow": "#/$defs/DrawArrow",
+      "draw_circle": "#/$defs/DrawCircle",
+      "draw_line": "#/$defs/DrawLine",
+      "draw_polygon": "#/$defs/DrawPolygon",
+      "draw_rectangle": "#/$defs/DrawRectangle",
+      "erase_object": "#/$defs/EraseObject",
+      "highlight_object": "#/$defs/HighlightObject",
+      "move_object": "#/$defs/MoveObject",
+      "plot_function": "#/$defs/PlotFunction",
+      "update_object": "#/$defs/UpdateObject",
+      "write_equation": "#/$defs/WriteEquation",
+      "write_text": "#/$defs/WriteText"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/DrawRectangle"
+    },
+    {
+      "$ref": "#/$defs/DrawCircle"
+    },
+    {
+      "$ref": "#/$defs/DrawLine"
+    },
+    {
+      "$ref": "#/$defs/DrawArrow"
+    },
+    {
+      "$ref": "#/$defs/DrawPolygon"
+    },
+    {
+      "$ref": "#/$defs/WriteText"
+    },
+    {
+      "$ref": "#/$defs/WriteEquation"
+    },
+    {
+      "$ref": "#/$defs/PlotFunction"
+    },
+    {
+      "$ref": "#/$defs/HighlightObject"
+    },
+    {
+      "$ref": "#/$defs/MoveObject"
+    },
+    {
+      "$ref": "#/$defs/UpdateObject"
+    },
+    {
+      "$ref": "#/$defs/EraseObject"
+    },
+    {
+      "$ref": "#/$defs/ClearBoard"
+    }
+  ]
+}
