@@ -9,14 +9,14 @@ ChalkTalk AI is a voice-first AI tutor with synchronized narration and a structu
 3. Identify the milestone requested by the user. Implement only that milestone or explicitly requested subset. Do not automatically proceed to the next milestone or substitute roadmap work for the user's request.
 4. Check prerequisites and existing implementations before adding dependencies. Document missing credentials or unresolved compatibility; do not claim a provider integration works without evidence.
 
-M0 initialization and M1 whiteboard are implemented. M2 text teaching has fixture acceptance evidence; OpenRouter Nemotron 3.5 Lightning is the user-selected live default (D25); a live first-segment smoke passed, with broader quality evaluation pending. Work remains limited to the milestone or subset requested by the user; the roadmap does not authorize automatically starting later milestones. See `PROGRESS.md` for evidence and the next task. Provider provisioning and deployment are not part of M1.
+M0 initialization and M1 whiteboard are implemented. Current work is partial M2 text teaching: fixture acceptance and Nemotron live visual traversal evidence exist, but narration correctness remains open. Nemotron is the code default (D25); the current local Gemma override is unverified (D32). Read the independent-session handoff at the top of PROGRESS.md for current settings, exact evidence and the next task. Work remains limited to the user-requested milestone or subset; do not start later milestones automatically. Provider provisioning and deployment are not part of M1.
 
 ## Required stack
 
 - Frontend: Next.js, TypeScript, Tailwind CSS, Zustand.
 - Backend: FastAPI, Python, Pydantic.
 - Whiteboard: custom SVG renderer; KaTeX for mathematical content.
-- Providers: OpenRouter Nemotron 3.5 Lightning structured outputs (user-authorized D25), optional explicit legacy Gemini, Sarvam AI STT, ElevenLabs timestamped TTS.
+- Providers: configurable OpenRouter structured outputs (Nemotron code default, D25; local model override, D32), optional explicit legacy Gemini, Sarvam AI STT, ElevenLabs timestamped TTS.
 - Documents: PyMuPDF and session-scoped in-memory retrieval for the hackathon MVP. Qdrant, embedding infrastructure, authentication and persistent user databases are deferred by the product refinement (see DECISIONS.md).
 - Browser contracts: Zod validation, aligned with Pydantic protocol schemas.
 

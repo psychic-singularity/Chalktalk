@@ -4,6 +4,14 @@ This is a provider-only M2 teaching format. The selected OpenRouter adapter gene
 
 The compiler contains no question/topic routing. Graphs, workflows, geometric figures, equations and plots use the same actions, key registry and canonical renderer. BFS and DFS are selected algorithm parameters over supplied graph data, not special-cased questions.
 
+## Semantic graph mode (D31)
+
+For BFS/DFS capability requests, the provider emits one backend-only `graph` definition with graphId, nodes (id/label), edges (id/source/target), directed, startNodeId, strategy and layered/grid preference. Intro graphs are limited to 3-5 reachable vertices and 2-6 unique edges. It emits `visualActions: []`; the semantic compiler plans and validates the whole graph through the existing action engine before delivery. Later graph fields are null and the compiler advances one deterministic frame. The same binding registry owns persistent node/edge/state IDs; no new renderer or browser graph contract exists.
+
+The narrator receives a prospective `summary.semanticGraph.nextFrame`; the committed board is still authoritative. Frontier arrays are next-to-process-first, including DFS. Current narration sometimes interprets that order incorrectly; successful rendering is not proof of correct teaching. Local model selection and verification scope are in [PROGRESS.md](../PROGRESS.md).
+
+The lower-level actions below remain available for legacy/non-graph paths. Compiler-valid examples need not satisfy every stricter native-provider request projection (such as prefixes for new generated keys).
+
 ## Actions
 
 | Action            | Model supplies                                            | Backend owns                                                                                 |
@@ -59,11 +67,11 @@ Connection reuse (D29): `{"action":"connect","key":"causal-link"}` reuses/highli
 
 ## Layout and computation boundaries
 
-The small backend placement policy follows the existing 1200x800 canvas, 24-unit margins, explicit contained labels, flat groups and straight connectors described in [diagram-layout.md](diagram-layout.md). It reuses Python `data_bounds`, canonical command/data validators and the existing reducer. Frontend TypeScript layout helpers cannot be imported into Python; shared compiled fixtures run through the existing TypeScript layout inspector and SVG/KaTeX renderer to check the server subset. No second frontend layout engine or new renderer command exists.
+The small backend placement policy follows the existing 1200x800 canvas, 24-unit margins, explicit contained labels, flat groups and boundary connectors described in [diagram-layout.md](diagram-layout.md). It reuses Python `data_bounds`, canonical command/data validators and the existing reducer. Frontend TypeScript layout helpers cannot be imported into Python; shared compiled fixtures run through the existing TypeScript layout inspector and SVG/KaTeX renderer to check the server subset. No second frontend layout engine or new renderer command exists.
 
-New nodes can request logical rows 0-5 and columns 0-4. Automatic placement avoids occupied shapes, labels and wires; a small initial spread avoids putting every node in one line. Circle, triangle, right-triangle and diamond labels are limited to five characters; use a box or separate short text for longer labels. The compiler never repositions raw commands. Blocked straight connectors, full scenes and oversized batches fail clearly. This is not a general graph-routing solver.
+New nodes can request logical rows 0-5 and columns 0-4. Automatic placement avoids occupied shapes, labels and wires; a small initial spread avoids putting every node in one line. Circle, triangle, right-triangle and diamond labels are limited to five characters; use a box or separate short text for longer labels. The compiler never repositions raw commands. Blocked straight connectors now try bounded orthogonal routing around fixed objects. Routes compile to existing line segments and a final arrow for a directed edge; all primitive IDs remain bound to the same semantic edge. The search/grid is capped at 50,000 points/states and a route at eight segments. Full scenes, unroutable obstacles and oversized batches still fail clearly. Existing node positions and validators are preserved.
 
-Traversal uses ensured nodes and connections, sorted logical neighbor keys, directed/undirected edges and cycle-safe reachable-node visits. BFS and DFS produce deterministic traces for arbitrary supplied graphs. Repeating a step updates the same frontier/visited displays. A changed topology/start/strategy needs a new traversal key. These displays are not writable through `ensure_text` under the traversal key. Delivered facts are available to the next model segment. The compiler does not prove freeform narration mathematically true or force the model to request every appropriate computation.
+Traversal uses ensured nodes and connections, sorted logical neighbor keys, directed/undirected edges and cycle-safe reachable-node visits. BFS and DFS produce deterministic traces for arbitrary supplied graphs. Repeating a step updates the same frontier/visited displays. A changed topology/start/strategy needs a new traversal key. These displays are not writable through `ensure_text` under the traversal key. Delivered facts are available to the next model segment. The generic low-level compiler does not prove freeform narration mathematically true or force the model to request every appropriate computation. The separate semantic BFS/DFS path above does advance its calculated frames automatically; narration correctness is still unproven.
 
 ## Verification and extension
 

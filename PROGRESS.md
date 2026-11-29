@@ -2,7 +2,95 @@
 
 Last updated: 2026-11-30.
 
-## M2 graph diagnostics and bounded semantic compilation - current task
+## Independent-session handoff - 2026-11-30
+
+This section is authoritative for continuation. Sections below are chronological implementation/evidence history; their older pass counts, model selections and next-task statements are not current acceptance claims.
+
+### Current milestone and repository state
+
+M0/M1 are implemented and previously verified. Current work remains **M2 / original M2.1 interactive text teaching**, specifically live graph lessons and narration correctness. M2 is **partially complete**: visual execution succeeds in recorded live BFS/DFS runs, while narration can contradict the deterministic traversal. M3-M9, voice synthesis, audio synchronization/interruption reconciliation, document retrieval and deployment are not implemented by this work.
+
+At handoff start the working tree and index were clean. HEAD was `2f0ea17` (`done with whiteboard engine`), which already includes the M2 implementation despite its commit title: 134 files changed in that commit. Do not infer an M1-only codebase from the subject or redo the committed M2 slice. This handoff changes documentation only; nothing is staged.
+
+### Actual local configuration versus tested configuration
+
+A safe Settings inspection during this handoff returned:
+
+```dotenv
+APP_MODE=live
+TEACHING_PROVIDER=openrouter
+OPENROUTER_MODEL=google/gemma-4-31b-it:free
+OPENROUTER_UPSTREAM=auto
+OPENROUTER_REASONING=disabled
+TEACHING_DIAGNOSTICS=true
+```
+
+The user requested Gemma 4 31B. An earlier edit selected the paid `google/gemma-4-31b-it`; the local file has since been changed to `:free`. Preserve the current user-selected value. **No successful live Gemma request or account/billing state has been verified.** Recorded successful graph runs used `nvidia/nemotron-3.5-lightning`, Fireworks, reasoning disabled, before the switch. A historical Gemma free comparison returned HTTP 404 under earlier strict settings; that is not a compatibility verdict for the present `auto` configuration. A running server may retain old settings until restarted; a working response does not identify its actual model or cost.
+
+Code and `.env.example` defaults remain Nemotron/Fireworks; runtime environment overrides them. `.env` and `.cache/` are ignored and untracked. Never stage them or infer paid/free use from prior UI output. Provider structured-output requirements remain strict, with no silent model/fixture fallback.
+
+### Completed work
+
+- Temporary REST sessions, turn IDs/epochs, bounded generation, incremental text delivery, committed-board context, lesson metadata, exact server-derived visual cues and canonical Pydantic/Zod validation are implemented. Fixtures are explicitly labeled and work without live credentials.
+- Server-owned pending checks, automatic frontend answer linkage, explicit separate-question intent and rejection of consumed/superseded checks are implemented. Live first-answer segments require quote-linked provisional learner evidence. Queued/failed output does not commit board state, graph bindings or student evidence.
+- The generic visual compiler maps keyed node/text/equation/plot/connect/highlight/traversal intents to existing drawing commands. Reuse preserves IDs and geometry. No-op ensures/highlights do not manufacture visual progress. Labels have measured glyph padding; current traversal focus replaces blanket highlighting.
+- Blocked straight edges can use bounded deterministic orthogonal routes composed of existing lines and a final directed arrow. One semantic edge retains all primitive IDs for reuse/highlighting. Routing does not reposition existing nodes, and genuinely impossible routes still fail.
+- The graph-only semantic layer accepts graph/node/edge IDs, labels, direction, start, strategy and layered/grid preference. It plans a complete bounded graph on private state through existing visual actions before delivery. Later segments advance one computed traversal frame without asking the model for coordinates, new visited-node copies or step numbers. BFS/DFS keyword detection selects a capability/strategy; graph topology and narration remain model-generated, not authored live fallbacks.
+- Opt-in OpenRouter rejected-plan diagnostics retain raw output, compiled/partial commands, validation stage and full loc/type/msg errors under `.cache/teaching-diagnostics/`. Request context is not saved; configured credentials and exact unrelated history strings are redacted. Default is off; current local override is on. Raw generated text can still contain student material, so these local artifacts must remain untracked.
+
+### Partial completion, bugs and limits
+
+- **Narrative truth is the main open bug.** In a live DFS frame with frontier `[D, E, C]`, the next processed item is D, but the model described C as the stack top/next item. Some BFS narration also describes an earlier frame. Deterministic visuals/highlighting were correct; this is not an accepted complete educational experience. `frontier` is stored in next-to-process-first order; make that convention explicit when investigating the next task.
+- The reported `invalid_schema at data` incident was never recovered or reproduced live. The first captured reproduction instead failed with `visual_layout_full` at `visualActions.1`: new duplicate visited-node boxes requested occupied logical cells. A separate synthetic diagnostic regression proves that full data-level canvas-bound errors are captured; it does not establish the original incident's cause.
+- Semantic intro graphs support 3-5 nodes, 2-6 edges, unique IDs up to 24 characters, labels up to five code points and reachability from the start. They reject duplicate/self/unknown edges. Only one graph per lesson is currently consumed by this layer. General topology editing, graph-specific edge-emphasis instructions, multiple simultaneous semantic graphs and arbitrary graph lesson routing are not implemented. Deleted graph primitives are detected; arbitrary same-ID edits are not comprehensively audited. Use a fresh lesson for topology changes.
+- The router caps its grid/search at 50,000 points/states and a returned edge at eight segments; existing command, canvas, scene and session budgets still apply. Dense/full boards can legitimately fail. Raw non-graph intents retain their existing limitations.
+- The eight canonical/provider-intent schema exports remain unchanged. SemanticGraph is a backend-only Pydantic/provider projection, not a new browser wire contract. Canonical SegmentPlan/TeachingContext and drawing commands remain the browser boundary.
+- Exact phrase/purpose validators are still present. The OpenRouter adapter inserts the spoken reason and derives a compatible batch cue. There has been no segment/audio synchronization redesign and no relaxation of geometry, bounds, source, reference or traversal validators.
+- One model repair remains the maximum, with existing provider worker/time/turn bounds. No multi-agent runtime, fine-tuning, new dependency or automatic provider fallback was added.
+
+### Important files
+
+| Area                     | Files and responsibility                                                                                                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Graph semantic boundary  | `apps/api/app/schemas/semantic_graph.py`; `apps/api/app/services/semantic_graph.py`: graph definition validation, graph-scoped layout, stable bindings, next-frame context and deterministic advancement                                                                                             |
+| Existing visual engine   | `apps/api/app/schemas/visual_actions.py`; `apps/api/app/services/visual_compiler.py`; `connector_routing.py`; `graph_facts.py`; `text_layout.py`: reusable intents, canonical compilation, fixed-obstacle routes, BFS/DFS facts and label estimates                                                  |
+| Provider and diagnostics | `apps/api/app/providers/openrouter.py`; `providers/teaching.py`; `services/teaching_diagnostics.py`; `app/config.py`; `.env.example`: structured output, bounded repair, opt-in evidence and configuration                                                                                           |
+| Session authority        | `apps/api/app/services/teaching.py`; `app/schemas/teaching.py`; `app/api/teaching.py`: question/check lifecycle, context, validation, publication and delivery-only commits                                                                                                                          |
+| Frontend                 | `apps/web/src/features/session/{classroom.tsx,store.ts,schema.ts}`; `features/board/object-view.tsx`: current-check UI, Zod payloads, existing board renderer and text ink padding                                                                                                                   |
+| Regression evidence      | `apps/api/tests/{test_semantic_graph.py,test_connector_routing.py,test_openrouter.py,test_teaching_progression.py,test_visual_compiler.py,test_visual_contract.py}`; `apps/web/src/features/session/{live-graph.test.ts,visual-compiled.test.ts}`; `tests/e2e/{teaching.spec.ts,whiteboard.spec.ts}` |
+| Authored contracts/data  | `contracts/*.schema.json`; `fixtures/visual-actions.json`; `fixtures/visual-compiled.json`; `fixtures/evaluation/{teaching-questions.json,interaction-questions.json}`; `docs/teaching-actions.md`                                                                                                   |
+
+### Commands actually executed and results
+
+These are prior implementation-turn executions on the committed code, not freshly rerun tests during this documentation handoff. Run API commands from `apps/api`, frontend commands from repository root unless stated otherwise.
+
+| Command                                                                                                                                                                                                              | Actual result and scope                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.\.venv\Scripts\python.exe -m pytest -q tests/test_semantic_graph.py tests/test_connector_routing.py tests/test_openrouter.py tests/test_teaching_progression.py --tb=short`                                        | **45 passed, 2 skipped**. Latest targeted backend gate; covers graph layout/traversal, service/delivery boundary, impossible-route atomicity, diagnostics/redaction, legacy provider paths and answer lifecycle.                                                                                          |
+| `.\.venv\Scripts\python.exe -m app.export_contracts --check`                                                                                                                                                         | All eight JSON Schemas matched Pydantic.                                                                                                                                                                                                                                                                  |
+| `.\apps\api\.venv\Scripts\python.exe .cache/verify_graphs.py`                                                                                                                                                        | Actual live Nemotron generation through TeachingService and ordered delivery: BFS and DFS each completed six segments with five vertices and an empty final frontier. Vertex positions/IDs remained stable. This local helper is ignored, not a shipped CLI.                                              |
+| `$env:LIVE_GRAPH_ARTIFACT="$PWD/.cache/live-graph-lessons.json"` followed by `npm run test --workspace @chalktalk/web -- --run src/features/session/live-graph.test.ts src/features/session/visual-compiled.test.ts` | **13 passed**. Existing Zod/layout checks accepted all recorded live snapshots, stable geometry and exact current-node focus; authored compiled fixtures also passed. This is renderer unit/layout evidence, not a current browser or narration-quality score. Remove the environment variable afterward. |
+| Targeted `ruff check` / `ruff format`, `npm run typecheck`, `npm run lint`, `git -c core.safecrlf=false diff --check`                                                                                                | Passed at the latest implementation checkpoint. No backend static type checker is configured.                                                                                                                                                                                                             |
+| Earlier `.\.venv\Scripts\python.exe -m pytest -q` / `npm test` / `npm run test:e2e` / `npm run build`                                                                                                                | Historical D30 results: **226 passed, 3 skipped** / **115 passed** / **16 browser tests passed** / production build passed. These predate the final routing/semantic-graph work; do not present them as a full current-state gate. No complete suite/build/browser run followed D31.                      |
+| `.\.venv\Scripts\python.exe -m app.evaluate_teaching --mode fixture --output ../../.cache/interaction-fixture-evaluation.json`                                                                                       | Historical authored fixture evaluation **8/8**. Not live model quality evidence.                                                                                                                                                                                                                          |
+
+Failed intermediate checks were corrected before the final targeted gate. Intermediate live semantic trials also failed on invented prerequisite IDs and invalid topology during repair; restricting the private prerequisite schema to delivered concepts fixed that observed prerequisite issue without weakening validation. Final live visual runs had no plan/geometry errors, but human inspection still found incorrect narration.
+
+Local `.cache/verify_graphs.py`, `.cache/live-graph-lessons.json` and `.cache/teaching-diagnostics/*.json` may exist only in this workspace. They are not available from a clean clone and must not be committed. The live artifact lacks model/config provenance fields; attribution to Nemotron comes from the recorded execution before the Gemma switch. Its `passed` flag means successful generation/delivery and complete traversal, **not** correct narration. Earlier seeded-scene live answer smoke success is separate from fully model-generated graph evidence. Old task-server PIDs must never be reused to stop current user processes.
+
+### Documentation-only verification in this handoff
+
+Reviewed the scoped compiler/provider/session sources, current resolved non-secret settings and Git state. `python -m app.export_contracts --check` passed from apps/api; an initial invocation from repository root failed to import app and was corrected by using the API working directory. Scoped Prettier and Git diff whitespace checks pass. No tests, model requests, feature changes, staging or commits were performed in this handoff. The pending diff consists only of nine documentation files; `.env` and local evidence remain ignored. Suggested commit for this documentation-only diff: `docs: record M2 handoff and verification gaps`.
+
+### Unresolved decisions and exact next implementation task
+
+- Verify whether the current `google/gemma-4-31b-it:free` endpoint supports the app's strict structured-output requirements and limits. No model fallback, billing assumption or silent change to the paid ID is authorized by this handoff.
+- Decide how to enforce agreement between model narration and deterministic current/frontier/next facts without replacing the teacher with hardcoded lessons. A clear next-first frontier/next-vertex representation is the smallest candidate; content agreement still needs explicit evaluation. Do not alter the traversal algorithm to match incorrect prose.
+- Broad multilingual pedagogical acceptance, general graph evolution and whether future protocols need explicit synchronization modes remain open. Current substring validators are not proven to be the source of the reported data error.
+
+**Exact next task:** correct DFS narration/current/next agreement using `graph_context().nextFrame` as the authority, add a focused regression for frontier `[D, E, C]` (D must be next), then inspect one complete BFS/DFS pair on the user-selected model. First perform one endpoint-compatibility check for Gemma free; if it fails, report the precise provider error and stop rather than changing models or increasing repair attempts. Capture any recurring data error with the opt-in diagnostics before modifying its validator. Keep scope within M2; do not start voice or graph-engine rewrites.
+
+## M2 graph diagnostics and bounded semantic compilation - implementation checkpoint (D31)
 
 Added opt-in TEACHING_DIAGNOSTICS (default false) for the selected OpenRouter adapter. Rejected plans write ignored local .cache/teaching-diagnostics JSON with raw model output, compiled/partial commands, stage and full loc/type/msg errors. Request context is excluded; configured credentials and complete unrelated history strings are redacted. Diagnostic regressions capture an exact data-level canvas-bounds error without changing the validator. That synthetic error is not a reproduction of the user's lost data failure.
 

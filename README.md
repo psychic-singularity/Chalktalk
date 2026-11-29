@@ -2,7 +2,7 @@
 
 A voice-first, multilingual, adaptive AI teacher being built for Indian learners studying English-medium resources in a more comfortable spoken language, with synchronized SVG explanations.
 
-**Current work: M2.1 text teaching with user-selected OpenRouter Nemotron 3.5 Lightning.** The classroom adds temporary REST sessions, lesson objectives, progressive Hindi/Hinglish/English teaching, phrase cues, contextual diagram reuse and student-check evidence to the existing SVG/Zustand/KaTeX board. Live teaching uses a dedicated teacher instruction and schema-constrained commands; a live first-segment smoke passes, while broader teaching quality remains under evaluation. Voice, synchronization, interruption reconciliation, PDF retrieval and simulations remain unimplemented.
+**Current work: partial M2.1 text teaching.** Fixture teaching and live Nemotron visual traversals have evidence; generated narration can still contradict the traversal. The local environment currently selects Gemma 4 31B `:free`, whose compatibility and quality are unverified. Code/example defaults remain Nemotron. Read the [independent-session handoff](PROGRESS.md) for actual settings, evidence, limitations and the next task. Voice, audio synchronization, interruption reconciliation, PDF retrieval and deployment remain future work.
 
 ## Prerequisites and versions
 
@@ -71,7 +71,7 @@ OpenRouter defaults to the Fireworks upstream for enforced structured output, wi
 
 The adapter now reports precise validation categories such as invalid_source_reference, invalid_student_evidence, invalid_object_revision and duplicate_visual. Backend logs contain stage/code/path/attempt metadata without questions, keys or generated content. A failed repair preserves the delivered board. An internal engine failure is identified separately instead of being retried as a model mistake.
 
-Model experiments use explicit server-only settings; restart the API and start a fresh session afterward:
+Model experiments use explicit server-only settings; restart the API and start a fresh session afterward. These are code defaults, not a report of the current local `.env`:
 
 ```dotenv
 OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning
@@ -79,11 +79,11 @@ OPENROUTER_UPSTREAM=Fireworks
 OPENROUTER_REASONING=disabled
 ```
 
-OPENROUTER_MODEL accepts a bounded provider/model slug, including :free. Set OPENROUTER_UPSTREAM=auto to omit a specific upstream, and OPENROUTER_REASONING=default to let the model choose its reasoning default (enabled is also supported). Parameter support and no-fallback rules stay enforced. These settings enable testing, not a compatibility guarantee. The Gemma 4 31B free candidate returned HTTP 404 during a comparison under the strict settings; it is not a verified replacement. The active root `.env` and default model were left unchanged.
+OPENROUTER_MODEL accepts a bounded provider/model slug, including :free. Set OPENROUTER_UPSTREAM=auto to omit a specific upstream, and OPENROUTER_REASONING=default to let the model choose its reasoning default (enabled is also supported). Parameter support and no-fallback rules stay enforced. These settings enable testing, not a compatibility guarantee. The Gemma 4 31B free candidate returned HTTP 404 during a comparison under the strict settings; it is not a verified replacement. That historical comparison predates the current local Gemma `:free` override and does not verify the current endpoint. Code defaults remain unchanged; see PROGRESS.md for the loaded configuration and evidence.
 
-The live teacher now emits [generic keyed visual actions](docs/teaching-actions.md). Repeating an ensure reuses the same object; the server owns UUIDs, placement, updates and cue compilation. Graphs, workflows, geometric figures, equations and plots share one compiler. Breadth-first/depth-first traversal facts are computed from supplied graph data, without topic-name branches. Catalog bindings commit only with delivered segments. Unknown/conflicting/deleted keys, protected student work and blocked layouts fail explicitly. The browser renderer and fixture lessons remain unchanged.
+The live teacher uses [generic keyed visual actions and bounded semantic graph definitions](docs/teaching-actions.md). Repeating an ensure reuses the same object; the server owns UUIDs, placement, updates and cue compilation. Graphs, workflows, geometric figures, equations and plots share one compiler. Breadth-first/depth-first traversal facts are computed from supplied graph data, without topic-name branches. Catalog bindings commit only with delivered segments. Unknown/conflicting/deleted keys, protected student work and blocked layouts fail explicitly. The browser renderer and fixture lessons remain unchanged.
 
-Recent live checks completed interactive turns ending at a comprehension question; they do not prove complete lesson quality. The model can still choose unnecessary keys or omit appropriate computation actions, so human/content evaluation remains required. See PROGRESS for actual test counts and limitations.
+Recent live checks completed interactive turns ending at a comprehension question; they do not prove complete lesson quality. For legacy/non-graph intents the model can still choose unnecessary keys or omit appropriate computation actions. Bounded semantic BFS/DFS graphs advance automatically, but narration can still be wrong; human/content evaluation remains required. See PROGRESS for actual test counts and limitations.
 
 ## Text teaching demo (M2.1)
 

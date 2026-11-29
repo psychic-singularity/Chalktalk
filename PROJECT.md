@@ -1,6 +1,8 @@
 # ChalkTalk AI — product specification
 
-Updated: 2026-11-28. Positioning supplied for the **Scaler × Wispr Flow Build for Bharat hackathon, Inclusive Education theme**. M0/M1/layout/semantic readiness are implemented. Original M2.1 now supplies progressive bilingual text lessons, objectives/cues, contextual board reuse, checks and evidence-linked provisional adaptation, with mocked/fixture/browser evidence for all seven requested scenarios. OpenRouter Nemotron 3.5 Lightning is now the user-selected live default (D25), with a verified first-segment smoke; broader live quality and speech/synchronization remain pending.
+Updated: 2026-11-30. Positioning supplied for the **Scaler × Wispr Flow Build for Bharat hackathon, Inclusive Education theme**. M0/M1/layout/semantic readiness are implemented. Original M2.1 now supplies progressive bilingual text lessons, objectives/cues, contextual board reuse, checks and evidence-linked provisional adaptation, with mocked/fixture/browser evidence for all seven requested scenarios. OpenRouter Nemotron 3.5 Lightning remains the code default (D25), with recorded live visual-traversal evidence; broader live quality and speech/synchronization remain pending.
+
+Current runtime selection and verification scope are documented in the independent-session handoff in [PROGRESS.md](PROGRESS.md): the local Gemma 4 31B `:free` override is unverified, and M2 narration correctness remains open. Historical Nemotron evidence must not be attributed to Gemma.
 
 ## Product and learner
 

@@ -1,6 +1,8 @@
 # ChalkTalk AI — architecture and contracts
 
-Updated: 2026-11-28. M0/M1 and semantic readiness are implemented. Original M2.1 interactive text teaching now has mocked/fixture/browser acceptance evidence; OpenRouter Nemotron 3.5 Lightning is now the user-selected live default (D25), with first-segment live acceptance and broader quality evaluation pending. Audio, synchronization, interruption and PDF retrieval remain future milestones. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
+Updated: 2026-11-30. M0/M1 and semantic readiness are implemented. Original M2.1 interactive text teaching now has mocked/fixture/browser acceptance evidence; OpenRouter Nemotron 3.5 Lightning remains the code default (D25), with recorded live visual-traversal evidence and broader quality evaluation pending. Audio, synchronization, interruption and PDF retrieval remain future milestones. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
+
+Current runtime selection and verification scope are documented in the independent-session handoff in [PROGRESS.md](PROGRESS.md): the local Gemma 4 31B `:free` override is unverified, and M2 narration correctness remains open. Historical Nemotron evidence must not be attributed to Gemma.
 
 ## Bounded semantic graphs (D31)
 

@@ -1,5 +1,7 @@
 # Visual teaching evaluation
 
+Latest continuation evidence is summarized in the independent-session handoff in [PROGRESS.md](../PROGRESS.md). D31 recorded complete Nemotron BFS/DFS visual traversals and valid renderer snapshots, but incorrect generated narration. The current local Gemma 4 31B `:free` override has no verified live result. Historical fixture/model results below are not current full-suite or Gemma acceptance claims.
+
 This M2.1 refinement keeps one selected teaching planner (OpenRouter by default after user-authorized D25; optional explicit Gemini), the existing session/delivery API and the existing drawing protocol. It adds explicit visual intent, delivered prerequisite coverage, short-label checks and actionable feedback for the existing one-repair budget. No fine-tuning, multi-agent orchestration or audio scheduling is involved.
 
 ## OpenRouter follow-up, 2026-11-29
