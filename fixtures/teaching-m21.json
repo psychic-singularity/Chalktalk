@@ -1,0 +1,492 @@
+{
+  "provenance": "Original authored M2.1 protocol fixtures; no private student/provider data.",
+  "plan": {
+    "valid": [
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "narration": "Ask one question.",
+        "operations": [],
+        "isFinal": true,
+        "check": "Why?",
+        "continuation": "awaiting_answer"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue",
+        "teaching": {
+          "conceptId": "sorted_order",
+          "prerequisiteConceptIds": [],
+          "visualPurpose": "Inspect the midpoint"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "missing phrase",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [1]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "complete"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": true,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["same", "same"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [
+          {
+            "documentId": "notes",
+            "chunkId": "chunk",
+            "page": 0
+          }
+        ],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": [],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue"
+      },
+      {
+        "protocolVersion": "1.0",
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "narration": "Inspect the midpoint. Then check the right half.",
+        "operations": [
+          {
+            "type": "highlight_object",
+            "commandId": "highlight-fixture",
+            "objectId": "existing-cell",
+            "active": true
+          }
+        ],
+        "cues": [
+          {
+            "cueId": "cue-fixture",
+            "phrase": "midpoint",
+            "operationIndices": [0]
+          }
+        ],
+        "referencedObjectIds": ["existing-cell"],
+        "sourceReferences": [],
+        "isFinal": false,
+        "continuation": "continue",
+        "teaching": {
+          "conceptId": "sorted_order",
+          "prerequisiteConceptIds": [],
+          "visualPurpose": "this reason is not narrated"
+        }
+      }
+    ]
+  },
+  "context": {
+    "valid": [
+      {
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "turnId": "turn-fixture",
+        "topic": "Binary search",
+        "question": "Explain binary search in Hinglish.",
+        "studentMessageId": "student-fixture",
+        "responseToMessageId": null,
+        "segmentIndex": 0,
+        "remainingSegments": 8,
+        "board": {
+          "revision": 0,
+          "objects": [],
+          "layout": null
+        },
+        "messages": [],
+        "completedSegments": [],
+        "concepts": [],
+        "documentContext": [],
+        "drawingCommandSchema": {},
+        "commandExamples": [],
+        "glossary": ["midpoint"],
+        "summary": {},
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "beginner",
+        "academicTerminologyLanguage": "en"
+      }
+    ],
+    "invalid": [
+      {
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "turnId": "turn-fixture",
+        "topic": "Binary search",
+        "question": "Explain binary search in Hinglish.",
+        "studentMessageId": "student-fixture",
+        "responseToMessageId": null,
+        "segmentIndex": 0,
+        "remainingSegments": 8,
+        "board": {
+          "revision": 0,
+          "objects": [],
+          "layout": null
+        },
+        "messages": [],
+        "completedSegments": [],
+        "concepts": [],
+        "documentContext": [],
+        "drawingCommandSchema": {},
+        "commandExamples": [],
+        "glossary": ["midpoint"],
+        "summary": {},
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "fluent-English",
+        "academicTerminologyLanguage": "en"
+      },
+      {
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "turnId": "turn-fixture",
+        "topic": "Binary search",
+        "question": "Explain binary search in Hinglish.",
+        "studentMessageId": "student-fixture",
+        "responseToMessageId": null,
+        "segmentIndex": 0,
+        "remainingSegments": 8,
+        "board": {
+          "revision": 0,
+          "objects": [],
+          "layout": null
+        },
+        "messages": [],
+        "completedSegments": [],
+        "concepts": [],
+        "documentContext": [],
+        "drawingCommandSchema": {},
+        "commandExamples": [],
+        "glossary": ["midpoint"],
+        "summary": {},
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "beginner",
+        "academicTerminologyLanguage": "hi"
+      },
+      {
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "turnId": "turn-fixture",
+        "topic": "Binary search",
+        "question": "Explain binary search in Hinglish.",
+        "studentMessageId": "student-fixture",
+        "responseToMessageId": null,
+        "segmentIndex": 0,
+        "remainingSegments": 8,
+        "board": {
+          "revision": -1,
+          "objects": []
+        },
+        "messages": [],
+        "completedSegments": [],
+        "concepts": [],
+        "documentContext": [],
+        "drawingCommandSchema": {},
+        "commandExamples": [],
+        "glossary": ["midpoint"],
+        "summary": {},
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "beginner",
+        "academicTerminologyLanguage": "en"
+      },
+      {
+        "lesson": {
+          "lessonId": "lesson-fixture",
+          "topic": "Binary search",
+          "learningObjectives": ["Explain why sorted order permits halving."],
+          "outline": ["Inspect midpoint", "Discard one half", "Check reasoning"]
+        },
+        "turnId": "turn-fixture",
+        "topic": "Binary search",
+        "question": "Explain binary search in Hinglish.",
+        "studentMessageId": "student-fixture",
+        "responseToMessageId": null,
+        "segmentIndex": 0,
+        "remainingSegments": 0,
+        "board": {
+          "revision": 0,
+          "objects": [],
+          "layout": null
+        },
+        "messages": [],
+        "completedSegments": [],
+        "concepts": [],
+        "documentContext": [],
+        "drawingCommandSchema": {},
+        "commandExamples": [],
+        "glossary": ["midpoint"],
+        "summary": {},
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "beginner",
+        "academicTerminologyLanguage": "en"
+      }
+    ]
+  }
+}

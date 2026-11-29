@@ -1,0 +1,2258 @@
+{
+  "$defs": {
+    "AllowedOverlap": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "B",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "reason"
+      ],
+      "title": "AllowedOverlap",
+      "type": "object"
+    },
+    "Arrow": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "arrow",
+          "title": "Kind",
+          "type": "string"
+        },
+        "x1": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "x2": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X2",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y1",
+          "type": "number"
+        },
+        "y2": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "title": "Arrow",
+      "type": "object"
+    },
+    "Circle": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "circle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "radius": {
+          "exclusiveMinimum": 0,
+          "maximum": 400,
+          "title": "Radius",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "radius"
+      ],
+      "title": "Circle",
+      "type": "object"
+    },
+    "ClearBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "tutor",
+            "all"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "type": {
+          "const": "clear_board",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "scope"
+      ],
+      "title": "ClearBoard",
+      "type": "object"
+    },
+    "DrawArrow": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Arrow"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_arrow",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawArrow",
+      "type": "object"
+    },
+    "DrawCircle": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Circle"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_circle",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawCircle",
+      "type": "object"
+    },
+    "DrawLine": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Line"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_line",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawLine",
+      "type": "object"
+    },
+    "DrawPolygon": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Polygon"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_polygon",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawPolygon",
+      "type": "object"
+    },
+    "DrawRectangle": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Rectangle"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "draw_rectangle",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "DrawRectangle",
+      "type": "object"
+    },
+    "Equation": {
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": {
+          "enum": [
+            20,
+            28,
+            36,
+            48
+          ],
+          "title": "Fontsize",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "equation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "latex": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Latex",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "latex",
+        "fontSize"
+      ],
+      "title": "Equation",
+      "type": "object"
+    },
+    "EraseObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "erase_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type"
+      ],
+      "title": "EraseObject",
+      "type": "object"
+    },
+    "FunctionPlot": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "function",
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "xMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmax",
+          "type": "number"
+        },
+        "xMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmin",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "yMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymax",
+          "type": "number"
+        },
+        "yMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymin",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "expression",
+        "xMin",
+        "xMax",
+        "yMin",
+        "yMax"
+      ],
+      "title": "FunctionPlot",
+      "type": "object"
+    },
+    "HighlightObject": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "highlight_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type",
+        "active"
+      ],
+      "title": "HighlightObject",
+      "type": "object"
+    },
+    "LayoutConnector": {
+      "additionalProperties": false,
+      "properties": {
+        "fromId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Fromid",
+          "type": "string"
+        },
+        "fromSide": {
+          "enum": [
+            "auto",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Fromside",
+          "type": "string"
+        },
+        "gap": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Gap",
+          "type": "number"
+        },
+        "labelGap": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Labelgap",
+          "type": "number"
+        },
+        "labelId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Labelid"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "toId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Toid",
+          "type": "string"
+        },
+        "toSide": {
+          "enum": [
+            "auto",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "title": "Toside",
+          "type": "string"
+        }
+      },
+      "required": [
+        "objectId",
+        "fromId",
+        "toId",
+        "fromSide",
+        "toSide",
+        "gap",
+        "labelGap"
+      ],
+      "title": "LayoutConnector",
+      "type": "object"
+    },
+    "LayoutGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "objectIds": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Objectids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "objectIds"
+      ],
+      "title": "LayoutGroup",
+      "type": "object"
+    },
+    "LayoutLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "containerId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Containerid",
+          "type": "string"
+        },
+        "labelId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Labelid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "labelId",
+        "containerId"
+      ],
+      "title": "LayoutLabel",
+      "type": "object"
+    },
+    "LayoutMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedOverlaps": {
+          "items": {
+            "$ref": "#/$defs/AllowedOverlap"
+          },
+          "maxItems": 400,
+          "title": "Allowedoverlaps",
+          "type": "array"
+        },
+        "connectors": {
+          "items": {
+            "$ref": "#/$defs/LayoutConnector"
+          },
+          "maxItems": 200,
+          "title": "Connectors",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/LayoutGroup"
+          },
+          "maxItems": 100,
+          "title": "Groups",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "$ref": "#/$defs/LayoutLabel"
+          },
+          "maxItems": 200,
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "groups",
+        "labels",
+        "connectors",
+        "allowedOverlaps"
+      ],
+      "title": "LayoutMetadata",
+      "type": "object"
+    },
+    "LearnerUpdate": {
+      "additionalProperties": false,
+      "properties": {
+        "conceptId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Conceptid",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "evidenceMessageId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Evidencemessageid",
+          "type": "string"
+        },
+        "evidenceQuote": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidencequote"
+        },
+        "misconception": {
+          "anyOf": [
+            {
+              "enum": [
+                "suspected",
+                "addressed",
+                "dismissed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Misconception"
+        },
+        "understanding": {
+          "enum": [
+            "unknown",
+            "developing",
+            "demonstrated"
+          ],
+          "title": "Understanding",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conceptId",
+        "understanding",
+        "misconception",
+        "evidenceMessageId"
+      ],
+      "title": "LearnerUpdate",
+      "type": "object"
+    },
+    "Lesson": {
+      "additionalProperties": false,
+      "properties": {
+        "learningObjectives": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Learningobjectives",
+          "type": "array"
+        },
+        "lessonId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Lessonid",
+          "type": "string"
+        },
+        "outline": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outline"
+        },
+        "topic": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lessonId",
+        "topic",
+        "learningObjectives"
+      ],
+      "title": "Lesson",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "line",
+          "title": "Kind",
+          "type": "string"
+        },
+        "x1": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "x2": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X2",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y1",
+          "type": "number"
+        },
+        "y2": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "MoveObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "type": {
+          "const": "move_object",
+          "title": "Type",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type",
+        "x",
+        "y"
+      ],
+      "title": "MoveObject",
+      "type": "object"
+    },
+    "NarrationCue": {
+      "additionalProperties": false,
+      "properties": {
+        "cueId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Cueid",
+          "type": "string"
+        },
+        "edge": {
+          "default": "start",
+          "enum": [
+            "start",
+            "end"
+          ],
+          "title": "Edge",
+          "type": "string"
+        },
+        "occurrence": {
+          "default": 1,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Occurrence",
+          "type": "integer"
+        },
+        "operationIndices": {
+          "items": {
+            "maximum": 29,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Operationindices",
+          "type": "array"
+        },
+        "phrase": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Phrase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cueId",
+        "phrase",
+        "operationIndices"
+      ],
+      "title": "NarrationCue",
+      "type": "object"
+    },
+    "PlotFunction": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/FunctionPlot"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "plot_function",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "PlotFunction",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Polygon": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "polygon",
+          "title": "Kind",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "maxItems": 64,
+          "minItems": 3,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "points"
+      ],
+      "title": "Polygon",
+      "type": "object"
+    },
+    "Rectangle": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "rectangle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Rectangle",
+      "type": "object"
+    },
+    "SemanticMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "relationships": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SemanticRelationship"
+          },
+          "maxItems": 16,
+          "title": "Relationships",
+          "type": "array"
+        },
+        "role": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "role"
+      ],
+      "title": "SemanticMetadata",
+      "type": "object"
+    },
+    "SemanticRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "targetId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Targetid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "parent_of",
+            "child_of",
+            "part_of",
+            "labels",
+            "connects_to",
+            "explains"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "targetId"
+      ],
+      "title": "SemanticRelationship",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "chunkId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Chunkid",
+          "type": "string"
+        },
+        "documentId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "page": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "documentId",
+        "page",
+        "chunkId"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "enum": [
+            "none",
+            "ink",
+            "blue",
+            "red",
+            "green",
+            "purple",
+            "amber"
+          ],
+          "title": "Fill",
+          "type": "string"
+        },
+        "stroke": {
+          "enum": [
+            "ink",
+            "blue",
+            "red",
+            "green",
+            "purple",
+            "amber"
+          ],
+          "title": "Stroke",
+          "type": "string"
+        },
+        "strokeWidth": {
+          "enum": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "title": "Strokewidth",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stroke",
+        "fill",
+        "strokeWidth"
+      ],
+      "title": "Style",
+      "type": "object"
+    },
+    "TeachingStep": {
+      "additionalProperties": false,
+      "properties": {
+        "conceptId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Conceptid",
+          "type": "string"
+        },
+        "prerequisiteConceptIds": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Prerequisiteconceptids",
+          "type": "array"
+        },
+        "visualPurpose": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Visualpurpose",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conceptId",
+        "visualPurpose"
+      ],
+      "title": "TeachingStep",
+      "type": "object"
+    },
+    "Text": {
+      "additionalProperties": false,
+      "properties": {
+        "fontSize": {
+          "enum": [
+            20,
+            28,
+            36,
+            48
+          ],
+          "title": "Fontsize",
+          "type": "integer"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 800,
+          "title": "Height",
+          "type": "number"
+        },
+        "kind": {
+          "const": "text",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1200,
+          "title": "Width",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 1200,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 800,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height",
+        "text",
+        "fontSize"
+      ],
+      "title": "Text",
+      "type": "object"
+    },
+    "UpdateObject": {
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "anyOf": [
+            {
+              "discriminator": {
+                "mapping": {
+                  "arrow": "#/$defs/Arrow",
+                  "circle": "#/$defs/Circle",
+                  "equation": "#/$defs/Equation",
+                  "function": "#/$defs/FunctionPlot",
+                  "line": "#/$defs/Line",
+                  "polygon": "#/$defs/Polygon",
+                  "rectangle": "#/$defs/Rectangle",
+                  "text": "#/$defs/Text"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Rectangle"
+                },
+                {
+                  "$ref": "#/$defs/Circle"
+                },
+                {
+                  "$ref": "#/$defs/Line"
+                },
+                {
+                  "$ref": "#/$defs/Arrow"
+                },
+                {
+                  "$ref": "#/$defs/Polygon"
+                },
+                {
+                  "$ref": "#/$defs/Text"
+                },
+                {
+                  "$ref": "#/$defs/Equation"
+                },
+                {
+                  "$ref": "#/$defs/FunctionPlot"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data"
+        },
+        "expectedRevision": {
+          "anyOf": [
+            {
+              "ge": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expectedrevision"
+        },
+        "objectId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Objectid",
+          "type": "string"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "update_object",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "objectId",
+        "type"
+      ],
+      "title": "UpdateObject",
+      "type": "object"
+    },
+    "WriteEquation": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Equation"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "write_equation",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "WriteEquation",
+      "type": "object"
+    },
+    "WriteText": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "enum": [
+                "tutor",
+                "student"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "commandId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Commandid",
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/Text"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "ge": 0,
+              "le": 4000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Durationms"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sourceTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceturnid"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "const": "write_text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commandId",
+        "type",
+        "data"
+      ],
+      "title": "WriteText",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "check": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Check"
+    },
+    "continuation": {
+      "anyOf": [
+        {
+          "enum": [
+            "continue",
+            "awaiting_answer",
+            "complete"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Continuation"
+    },
+    "cues": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/NarrationCue"
+      },
+      "maxItems": 30,
+      "title": "Cues",
+      "type": "array"
+    },
+    "isFinal": {
+      "title": "Isfinal",
+      "type": "boolean"
+    },
+    "layout": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LayoutMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "learnerUpdate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LearnerUpdate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "lesson": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Lesson"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "narration": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Narration",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "clear_board": "#/$defs/ClearBoard",
+            "draw_arrow": "#/$defs/DrawArrow",
+            "draw_circle": "#/$defs/DrawCircle",
+            "draw_line": "#/$defs/DrawLine",
+            "draw_polygon": "#/$defs/DrawPolygon",
+            "draw_rectangle": "#/$defs/DrawRectangle",
+            "erase_object": "#/$defs/EraseObject",
+            "highlight_object": "#/$defs/HighlightObject",
+            "move_object": "#/$defs/MoveObject",
+            "plot_function": "#/$defs/PlotFunction",
+            "update_object": "#/$defs/UpdateObject",
+            "write_equation": "#/$defs/WriteEquation",
+            "write_text": "#/$defs/WriteText"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/DrawRectangle"
+          },
+          {
+            "$ref": "#/$defs/DrawCircle"
+          },
+          {
+            "$ref": "#/$defs/DrawLine"
+          },
+          {
+            "$ref": "#/$defs/DrawArrow"
+          },
+          {
+            "$ref": "#/$defs/DrawPolygon"
+          },
+          {
+            "$ref": "#/$defs/WriteText"
+          },
+          {
+            "$ref": "#/$defs/WriteEquation"
+          },
+          {
+            "$ref": "#/$defs/PlotFunction"
+          },
+          {
+            "$ref": "#/$defs/HighlightObject"
+          },
+          {
+            "$ref": "#/$defs/MoveObject"
+          },
+          {
+            "$ref": "#/$defs/UpdateObject"
+          },
+          {
+            "$ref": "#/$defs/EraseObject"
+          },
+          {
+            "$ref": "#/$defs/ClearBoard"
+          }
+        ]
+      },
+      "maxItems": 30,
+      "title": "Operations",
+      "type": "array"
+    },
+    "protocolVersion": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Protocolversion",
+      "type": "string"
+    },
+    "referencedObjectIds": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Referencedobjectids",
+      "type": "array"
+    },
+    "sourceReferences": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "maxItems": 5,
+      "title": "Sourcereferences",
+      "type": "array"
+    },
+    "teaching": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TeachingStep"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "narration",
+    "operations",
+    "isFinal"
+  ],
+  "title": "SegmentPlan",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+# Generic teaching-action compiler
+
+This is a provider-only M2 teaching format. The selected OpenRouter adapter generates semantic actions. The browser still receives the existing `SegmentPlan` and `DrawingCommand` schemas. Gemini's explicit legacy adapter and fixture lessons remain compatible.
+
+The compiler contains no question/topic routing. Graphs, workflows, geometric figures, equations and plots use the same actions, key registry and canonical renderer. BFS and DFS are selected algorithm parameters over supplied graph data, not special-cased questions.
+
+## Actions
+
+| Action            | Model supplies                                            | Backend owns                                                                                 |
+| ----------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ensure_node`     | key, label, optional shape/role/logical placement         | Stable primary/label IDs, bounded geometry, containment/group metadata                       |
+| `ensure_text`     | key, short text                                           | Existing-text update or one safe new text object                                             |
+| `ensure_equation` | key, LaTeX                                                | Canonical equation validation, placement and stable updates                                  |
+| `ensure_plot`     | key, bounded expression and axis ranges                   | Existing arithmetic parser, plot rectangle and stable updates                                |
+| `connect`         | key, fromKey, toKey, direction                            | Endpoint geometry, obstruction checks, relationships and connector metadata                  |
+| `highlight`       | catalog key, active                                       | Resolution to an existing object; no identity guessing                                       |
+| `traverse_graph`  | key, startKey, breadth_first/depth_first, zero-based step | Computed reachable-node order, frontier/visited facts, state text and current-node highlight |
+
+```json
+{
+  "narration": "The arrow shows how the two ideas relate.",
+  "visualActions": [
+    { "action": "ensure_node", "key": "cause", "label": "Cause" },
+    {
+      "action": "ensure_node",
+      "key": "effect",
+      "label": "Effect",
+      "placement": { "row": 1, "column": 1 }
+    },
+    {
+      "action": "connect",
+      "key": "causal-link",
+      "fromKey": "cause",
+      "toKey": "effect"
+    }
+  ],
+  "teaching": {
+    "conceptId": "causal_relation",
+    "prerequisiteConceptIds": [],
+    "visualPurpose": "Let's connect these ideas so the direction is visible."
+  },
+  "continuation": "continue"
+}
+```
+
+The model supplies a spoken visual reason once. The adapter includes it in narration and creates a matching batch cue. `continuation` is the single control value: continue, complete or awaiting_answer. The backend derives `isFinal`; awaiting_answer still requires a nonempty check. Server-generated lesson/turn/segment IDs remain unchanged.
+
+Connection reuse (D29): `{"action":"connect","key":"causal-link"}` reuses/highlights an existing edge. Omitted fromKey/toKey/directed values inherit its recorded identity. A new edge must supply both endpoint keys; omitted direction defaults to true. Undirected A-B and B-A are equivalent for reuse; directed reversal or explicit direction changes remain conflicts. Reuse preserves the original geometry and endpoint order.
+
+## Identity and transaction rules
+
+- Keys are case-sensitive lesson-scoped identifiers. Repeat an ensure with the same key to reuse its IDs. Text, equation, plot and node-label content updates use normal `update_object`; unchanged content needs no recreate. Unchanged ensures are no-ops; use highlight explicitly for emphasis. New objects and edges are not highlighted automatically.
+- Kind and node shape cannot change under a key. Connection endpoints/direction cannot change under an edge key. Placement is creation-only: existing objects never move because a repeated ensure suggests another position.
+- Identical display labels under distinct keys are distinct declared objects. No label-only deduplication or fuzzy key merging guesses identity. Unknown references fail with a focused repair instruction.
+- The compact `summary.visualCatalog` contains committed keys, content, endpoint keys and delivered computation facts. Bindings from queued or failed segments are absent. Unregistered scene objects receive `existing_` reference keys; these are for highlighting, not adopting or overwriting student work. Full-length canonical IDs remain referenceable.
+- The complete board snapshot goes to the local compiler as a separate backend argument, never as a model command journal. The model's visual context remains the committed scene. Earlier creates in the same atomic batch can be referenced; other unplayed segments cannot.
+- Compilation runs against a private copy. Canonical schemas, reducer, teaching checks, ownership, source/evidence rules and layout metadata validate before publication. Create aliases become reserved session UUIDs through the existing preparation path. The corresponding key delta publishes with the turn but commits only after ordered segment delivery under the existing lock/epoch guards.
+- Deleted keys cannot resurrect IDs. Expiry/failure leaves committed bindings unchanged. Request replay retains existing delivery idempotency. M3/M4 partial-audio-prefix reconciliation must explicitly handle partially applied visual bindings; it is not implemented here.
+
+## Layout and computation boundaries
+
+The small backend placement policy follows the existing 1200x800 canvas, 24-unit margins, explicit contained labels, flat groups and straight connectors described in [diagram-layout.md](diagram-layout.md). It reuses Python `data_bounds`, canonical command/data validators and the existing reducer. Frontend TypeScript layout helpers cannot be imported into Python; shared compiled fixtures run through the existing TypeScript layout inspector and SVG/KaTeX renderer to check the server subset. No second frontend layout engine or new renderer command exists.
+
+New nodes can request logical rows 0-5 and columns 0-4. Automatic placement avoids occupied shapes, labels and wires; a small initial spread avoids putting every node in one line. Circle, triangle, right-triangle and diamond labels are limited to five characters; use a box or separate short text for longer labels. The compiler never repositions raw commands. Blocked straight connectors, full scenes and oversized batches fail clearly. This is not a general graph-routing solver.
+
+Traversal uses ensured nodes and connections, sorted logical neighbor keys, directed/undirected edges and cycle-safe reachable-node visits. BFS and DFS produce deterministic traces for arbitrary supplied graphs. Repeating a step updates the same frontier/visited displays. A changed topology/start/strategy needs a new traversal key. These displays are not writable through `ensure_text` under the traversal key. Delivered facts are available to the next model segment. The compiler does not prove freeform narration mathematically true or force the model to request every appropriate computation.
+
+## Verification and extension
+
+`contracts/visual-actions.v1.schema.json` versions the private action grammar. Canonical browser teaching/board schemas are unchanged. `fixtures/visual-actions.json` contains authored graph, workflow, geometry, plot and traversal sequences; `visual-compiled.json` is the reviewed deterministic canonical output. Python tests prove identity reuse and delivery-only commit. TypeScript tests replay these commands, validate with Zod, check layout and render SVG/KaTeX.
+
+To regenerate the authored compiled fixture intentionally from `apps/api`:
+
+```powershell
+$env:UPDATE_VISUAL_FIXTURES='1'
+.\.venv\Scripts\python.exe -m pytest tests/test_visual_contract.py -q
+Remove-Item Env:UPDATE_VISUAL_FIXTURES
+```
+
+Normal tests never rewrite fixtures. Add a new typed intent only when an existing primitive composition cannot express the request. Compile it to the established command grammar, add provider-independent failure/identity tests and a shared browser fixture. Do not add topic-name branches or execute model code. Model selection and multilingual/pedagogical quality still require live evaluation.
+
+## D30 progression and label repairs
+
+New generated keys use kind prefixes node_, text_, equation_, plot_, edge_ and traversal_. The private request grammar also accepts delivered legacy keys for their original kind. Existing connections can still use key-only connect for emphasis; repeated emphasis is a no-op when already active. Canonical legacy drawing payloads remain supported.
+
+New traversals start at step zero; forward movement cannot skip states. summary.traversalPreviews and catalog.nextFacts are deterministic prospective calculations from the committed graph. They are not operations and do not imply playback or delivery. A traversal action reuses its state-label IDs and highlights only its current graph vertex.
+
+Non-box labels have 68-by-36 text bounds, with a contained offset for right triangles; the canonical font size remains 20. Labels exceeding the wrapping height reject for bounded repair. SVG text uses two-pixel ink padding. Browser tests measure real Start/Visit/Queue glyph bounds, alongside cross-language layout/reducer fixtures. Arbitrary glyph widths, all fonts and all regional scripts are not exhaustively proven by the estimate.
+
+Answer behavior is delivery-owned through pendingCheckId. The frontend sends intent=answer with the current check ID by default, or intent=question for a separate question. Other clients can explicitly use intent=auto. Omitting intent preserves the earlier API question behavior. Live answers must provide an evidence-linked assessment on the first segment; exact repeated checks reject with one repair. See D30 and PROGRESS for live limitations.

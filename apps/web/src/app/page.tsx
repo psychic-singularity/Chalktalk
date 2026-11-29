@@ -1,6 +1,6 @@
 import { BackendStatus } from "@/components/backend-status";
 import Link from "next/link";
-import { ClassroomBoard } from "@/features/board/classroom-board";
+import { TeachingClassroom } from "@/features/session/classroom";
 
 export default function ClassroomPage() {
   return (
@@ -10,7 +10,7 @@ export default function ClassroomPage() {
           ChalkTalk <span className="font-normal">AI</span>
         </p>
         <span className="rounded-full bg-white px-4 py-2 text-sm">
-          M1 · Whiteboard engine
+          M2 · Text teaching
         </span>
       </header>
       <section className="py-10">
@@ -22,17 +22,18 @@ export default function ClassroomPage() {
         </h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">
           A place to ask, listen, and learn visually. Your interactive board is
-          ready; AI teaching and voice will arrive in later milestones.
+          ready for incremental bilingual text teaching. Start a temporary
+          session below.
         </p>
       </section>
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
-        <ClassroomBoard />
+        <TeachingClassroom />
         <aside className="space-y-5">
           <BackendStatus />
           <section className="rounded-2xl border border-emerald-900/15 p-5">
             <h2 className="font-semibold">What comes next</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              AI teaching, voice, and synchronized playback build on this board.
+              Voice and synchronized playback build on text teaching in M3/M4.
             </p>
             {process.env.NODE_ENV === "development" && (
               <Link

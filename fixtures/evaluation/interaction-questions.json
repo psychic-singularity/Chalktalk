@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "provenance": "Authored synthetic interaction regressions; no student or provider data.",
+  "cases": [
+    {
+      "question": "Explain breadth first search in a graph",
+      "review": "Actual vertices and edges; a FIFO frontier; define discovery versus processing; use computed traversal states."
+    },
+    {
+      "question": "Explain depth first search in a graph",
+      "review": "Actual vertices and edges; depth before siblings; show a backtrack; use computed traversal states."
+    },
+    {
+      "question": "Explain process scheduling",
+      "review": "Separate processes from scheduler state; advance one concrete scheduling example."
+    },
+    {
+      "question": "Explain the labels of a triangle",
+      "review": "Labels fit inside their shapes; refer to the same triangle throughout the answer."
+    }
+  ],
+  "automatedProperties": [
+    "A queued check is not answerable until delivery.",
+    "An automatic answer links to the current delivered check.",
+    "Missing assessments and exact repeated checks receive one bounded repair.",
+    "Evidence comes from the current student answer and commits only on delivery.",
+    "Answering does not recreate the existing diagram.",
+    "Consumed checks cannot be answered again."
+  ],
+  "scope": "Mocked tests verify the interaction properties. Representation quality and conceptual truth require live and human review; these are not implied by mock success."
+}

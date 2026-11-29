@@ -6,6 +6,8 @@ import json
 from app.config import REPO_ROOT
 from app.schemas.board import BoardDocument, command_adapter
 from app.schemas.health import HealthResponse
+from app.schemas.teaching import SegmentPlan, SessionView, TeachingContext, TurnView
+from app.schemas.visual_actions import visual_actions_adapter
 
 
 def main() -> None:
@@ -16,6 +18,11 @@ def main() -> None:
         "health.v1": HealthResponse.model_json_schema(),
         "drawing-command.v1": command_adapter.json_schema(),
         "board-document.v1": BoardDocument.model_json_schema(),
+        "session.v1": SessionView.model_json_schema(),
+        "turn.v1": TurnView.model_json_schema(),
+        "segment-plan.v1": SegmentPlan.model_json_schema(),
+        "teaching-context.v1": TeachingContext.model_json_schema(),
+        "visual-actions.v1": visual_actions_adapter.json_schema(),
     }
     for name, schema in schemas.items():
         target = REPO_ROOT / "contracts" / f"{name}.schema.json"

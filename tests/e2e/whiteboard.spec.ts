@@ -1,5 +1,8 @@
 ﻿import { expect, test } from "@playwright/test";
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 test("playground is accessible only in a development server", async ({
   request,
 }) => {
@@ -14,6 +17,89 @@ test.describe("whiteboard development playground", () => {
     process.env.E2E_PRODUCTION === "1",
     "The playground intentionally returns 404 in production.",
   );
+
+  test("compiled five-letter node labels fit their SVG clipping bounds", async ({
+    page,
+  }) => {
+    const fixtures = JSON.parse(
+      readFileSync(resolve("fixtures/visual-compiled.json"), "utf8"),
+    );
+    const board = fixtures.cases.find(
+      (item: { id: string }) => item.id === "label-fit",
+    ).stages[0].board;
+    await page.goto("/dev/whiteboard");
+    await page.getByLabel("Board snapshot JSON").fill(JSON.stringify(board));
+    await page
+      .getByRole("button", { name: "Restore snapshot", exact: true })
+      .click();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.getByTestId("layout-summary")).toHaveText(
+      "No unintended overlaps.",
+    );
+    const labels = page.locator('[data-object-kind="text"] text');
+    await expect(labels).toHaveCount(3);
+    expect(await labels.allTextContents()).toEqual(["Start", "Visit", "Queue"]);
+    const fit = await labels.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const box = (node as SVGGraphicsElement).getBBox();
+        const clip = node
+          .closest("[data-object-id]")!
+          .querySelector("clipPath rect")!;
+        const x = Number(clip.getAttribute("x"));
+        const y = Number(clip.getAttribute("y"));
+        return {
+          text: node.textContent,
+          bounds: [box.x, box.y, box.width, box.height],
+          clip: [
+            x,
+            y,
+            Number(clip.getAttribute("width")),
+            Number(clip.getAttribute("height")),
+          ],
+          fits:
+            box.x >= x &&
+            box.y >= y &&
+            box.x + box.width <= x + Number(clip.getAttribute("width")) &&
+            box.y + box.height <= y + Number(clip.getAttribute("height")),
+        };
+      }),
+    );
+    expect(fit, JSON.stringify(fit)).toEqual(
+      fit.map((label) => ({ ...label, fits: true })),
+    );
+  });
+
+  test("compiled eight-node graph renders routed edges without layout collisions", async ({
+    page,
+  }) => {
+    const fixtures = JSON.parse(
+      readFileSync(resolve("fixtures/visual-compiled.json"), "utf8"),
+    );
+    const stages = fixtures.cases.find(
+      (item: { id: string }) => item.id === "routed-graph",
+    ).stages;
+    await page.goto("/dev/whiteboard");
+    for (const stage of stages) {
+      await page
+        .getByLabel("Board snapshot JSON")
+        .fill(JSON.stringify(stage.board));
+      await page
+        .getByRole("button", { name: "Restore snapshot", exact: true })
+        .click();
+      await expect(page.locator("[data-object-id]")).toHaveCount(
+        stage.board.objects.length,
+      );
+      await expect(page.getByTestId("layout-summary")).toHaveText(
+        "No unintended overlaps.",
+      );
+    }
+    await expect(page.locator('[data-object-kind="circle"]')).toHaveCount(8);
+    await expect(page.locator('[data-object-kind="arrow"]')).toHaveCount(8);
+    await expect(page.locator('[data-object-kind="line"]')).toHaveCount(8);
+    await page
+      .getByLabel("Interactive whiteboard")
+      .screenshot({ path: ".cache/routed-graph.png" });
+  });
 
   test("layout gallery renders five diagram families with explicit intent and visible bounds", async ({
     page,

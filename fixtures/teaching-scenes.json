@@ -1,0 +1,899 @@
+{
+  "binary_search": [
+    {
+      "operations": [
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-0",
+          "id": "search-cell-0",
+          "data": {
+            "kind": "rectangle",
+            "x": 101.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-0",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-0-label",
+          "id": "search-cell-0-label",
+          "data": {
+            "kind": "text",
+            "x": 144.3,
+            "y": 276,
+            "width": 14.4,
+            "height": 31,
+            "text": "2",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-0-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-0"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-1",
+          "id": "search-cell-1",
+          "data": {
+            "kind": "rectangle",
+            "x": 224.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-1",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-1-label",
+          "id": "search-cell-1-label",
+          "data": {
+            "kind": "text",
+            "x": 267.3,
+            "y": 276,
+            "width": 14.4,
+            "height": 31,
+            "text": "4",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-1-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-1"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-2",
+          "id": "search-cell-2",
+          "data": {
+            "kind": "rectangle",
+            "x": 347.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-2",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-2-label",
+          "id": "search-cell-2-label",
+          "data": {
+            "kind": "text",
+            "x": 390.3,
+            "y": 276,
+            "width": 14.4,
+            "height": 31,
+            "text": "6",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-2-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-2"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-3",
+          "id": "search-cell-3",
+          "data": {
+            "kind": "rectangle",
+            "x": 470.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-3",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-3-label",
+          "id": "search-cell-3-label",
+          "data": {
+            "kind": "text",
+            "x": 513.3,
+            "y": 276,
+            "width": 14.4,
+            "height": 31,
+            "text": "8",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-3-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-3"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-4",
+          "id": "search-cell-4",
+          "data": {
+            "kind": "rectangle",
+            "x": 593.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-4",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-4-label",
+          "id": "search-cell-4-label",
+          "data": {
+            "kind": "text",
+            "x": 630.1,
+            "y": 276,
+            "width": 26.8,
+            "height": 31,
+            "text": "10",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-4-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-4"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-5",
+          "id": "search-cell-5",
+          "data": {
+            "kind": "rectangle",
+            "x": 716.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-5",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-5-label",
+          "id": "search-cell-5-label",
+          "data": {
+            "kind": "text",
+            "x": 753.1,
+            "y": 276,
+            "width": 26.8,
+            "height": 31,
+            "text": "12",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-5-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-5"
+              }
+            ]
+          }
+        },
+        {
+          "type": "draw_rectangle",
+          "commandId": "search-cell-6",
+          "id": "search-cell-6",
+          "data": {
+            "kind": "rectangle",
+            "x": 839.5,
+            "y": 251.5,
+            "width": 100,
+            "height": 80
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-6",
+            "role": "binary_search"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "search-cell-6-label",
+          "id": "search-cell-6-label",
+          "data": {
+            "kind": "text",
+            "x": 876.1,
+            "y": 276,
+            "width": 26.8,
+            "height": 31,
+            "text": "14",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "search-cell-6-label",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "search-cell-6"
+              }
+            ]
+          }
+        }
+      ],
+      "layout": {
+        "groups": [
+          {
+            "id": "search-cell-0-group",
+            "objectIds": ["search-cell-0", "search-cell-0-label"]
+          },
+          {
+            "id": "search-cell-1-group",
+            "objectIds": ["search-cell-1", "search-cell-1-label"]
+          },
+          {
+            "id": "search-cell-2-group",
+            "objectIds": ["search-cell-2", "search-cell-2-label"]
+          },
+          {
+            "id": "search-cell-3-group",
+            "objectIds": ["search-cell-3", "search-cell-3-label"]
+          },
+          {
+            "id": "search-cell-4-group",
+            "objectIds": ["search-cell-4", "search-cell-4-label"]
+          },
+          {
+            "id": "search-cell-5-group",
+            "objectIds": ["search-cell-5", "search-cell-5-label"]
+          },
+          {
+            "id": "search-cell-6-group",
+            "objectIds": ["search-cell-6", "search-cell-6-label"]
+          }
+        ],
+        "labels": [
+          {
+            "labelId": "search-cell-0-label",
+            "containerId": "search-cell-0"
+          },
+          {
+            "labelId": "search-cell-1-label",
+            "containerId": "search-cell-1"
+          },
+          {
+            "labelId": "search-cell-2-label",
+            "containerId": "search-cell-2"
+          },
+          {
+            "labelId": "search-cell-3-label",
+            "containerId": "search-cell-3"
+          },
+          {
+            "labelId": "search-cell-4-label",
+            "containerId": "search-cell-4"
+          },
+          {
+            "labelId": "search-cell-5-label",
+            "containerId": "search-cell-5"
+          },
+          {
+            "labelId": "search-cell-6-label",
+            "containerId": "search-cell-6"
+          }
+        ],
+        "connectors": [],
+        "allowedOverlaps": []
+      }
+    },
+    {
+      "operations": [
+        {
+          "type": "highlight_object",
+          "commandId": "highlight-search-cell-3-true",
+          "objectId": "search-cell-3",
+          "active": true
+        }
+      ]
+    },
+    {
+      "operations": [
+        {
+          "type": "highlight_object",
+          "commandId": "highlight-search-cell-3-false",
+          "objectId": "search-cell-3",
+          "active": false
+        },
+        {
+          "type": "highlight_object",
+          "commandId": "highlight-search-cell-5-true",
+          "objectId": "search-cell-5",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "pythagoras": [
+    {
+      "operations": [
+        {
+          "type": "draw_polygon",
+          "commandId": "right-triangle",
+          "id": "right-triangle",
+          "data": {
+            "kind": "polygon",
+            "points": [
+              {
+                "x": 800,
+                "y": 100
+              },
+              {
+                "x": 800,
+                "y": 400
+              },
+              {
+                "x": 1100,
+                "y": 400
+              }
+            ]
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "right triangle",
+            "role": "pythagoras"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "leg-a",
+          "id": "leg-a",
+          "data": {
+            "kind": "text",
+            "x": 690,
+            "y": 230,
+            "width": 85,
+            "height": 45,
+            "text": "a=3",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "leg-a",
+            "role": "side_label"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "leg-b",
+          "id": "leg-b",
+          "data": {
+            "kind": "text",
+            "x": 910,
+            "y": 425,
+            "width": 85,
+            "height": 45,
+            "text": "b=4",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "leg-b",
+            "role": "side_label"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "side-c",
+          "id": "side-c",
+          "data": {
+            "kind": "text",
+            "x": 1000,
+            "y": 190,
+            "width": 85,
+            "height": 45,
+            "text": "c=?",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "side-c",
+            "role": "side_label"
+          }
+        }
+      ],
+      "layout": null
+    },
+    {
+      "operations": [
+        {
+          "type": "write_equation",
+          "commandId": "py-rule",
+          "id": "py-rule",
+          "data": {
+            "kind": "equation",
+            "x": 650,
+            "y": 500,
+            "width": 500,
+            "height": 100,
+            "latex": "a^2+b^2=c^2",
+            "fontSize": 36
+          },
+          "semantic": {
+            "label": "Pythagoras rule",
+            "role": "equation"
+          }
+        }
+      ]
+    },
+    {
+      "operations": [
+        {
+          "type": "write_equation",
+          "commandId": "py-example",
+          "id": "py-example",
+          "data": {
+            "kind": "equation",
+            "x": 650,
+            "y": 650,
+            "width": 500,
+            "height": 100,
+            "latex": "3^2+4^2=5^2",
+            "fontSize": 36
+          },
+          "semantic": {
+            "label": "Pythagoras example",
+            "role": "equation"
+          }
+        }
+      ]
+    }
+  ],
+  "tcp_congestion_control": [
+    {
+      "operations": [
+        {
+          "type": "plot_function",
+          "commandId": "tcp-curve",
+          "id": "tcp-curve",
+          "data": {
+            "kind": "function",
+            "x": 100,
+            "y": 160,
+            "width": 750,
+            "height": 420,
+            "expression": "2^x",
+            "xMin": 0,
+            "xMax": 5,
+            "yMin": 0,
+            "yMax": 40
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "congestion window curve",
+            "role": "tcp_congestion_control"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "tcp-axes",
+          "id": "tcp-axes",
+          "data": {
+            "kind": "text",
+            "x": 100,
+            "y": 610,
+            "width": 850,
+            "height": 50,
+            "text": "x: time (round trips); y: congestion window (segments), simplified",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "TCP graph axes",
+            "role": "axis_label"
+          }
+        }
+      ],
+      "layout": null
+    },
+    {
+      "operations": [
+        {
+          "type": "update_object",
+          "commandId": "linear-growth",
+          "objectId": "congestion window curve",
+          "data": {
+            "kind": "function",
+            "x": 100,
+            "y": 160,
+            "width": 750,
+            "height": 420,
+            "expression": "4*x",
+            "xMin": 0,
+            "xMax": 5,
+            "yMin": 0,
+            "yMax": 40
+          }
+        }
+      ]
+    }
+  ],
+  "gradient_descent": [
+    {
+      "operations": [
+        {
+          "type": "plot_function",
+          "commandId": "loss",
+          "id": "loss",
+          "data": {
+            "kind": "function",
+            "x": 100,
+            "y": 160,
+            "width": 650,
+            "height": 420,
+            "expression": "(x-3)^2",
+            "xMin": 0,
+            "xMax": 6,
+            "yMin": 0,
+            "yMax": 10
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "quadratic loss valley",
+            "role": "gradient_descent"
+          }
+        },
+        {
+          "type": "draw_circle",
+          "commandId": "iterate",
+          "id": "iterate",
+          "data": {
+            "kind": "circle",
+            "x": 950,
+            "y": 200,
+            "radius": 30
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "iterate",
+            "role": "iterate"
+          }
+        },
+        {
+          "type": "draw_circle",
+          "commandId": "lower-loss",
+          "id": "lower-loss",
+          "data": {
+            "kind": "circle",
+            "x": 950,
+            "y": 500,
+            "radius": 30
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "lower-loss",
+            "role": "iterate"
+          }
+        },
+        {
+          "type": "draw_arrow",
+          "commandId": "downhill-path",
+          "id": "downhill-path",
+          "data": {
+            "kind": "arrow",
+            "x1": 950,
+            "y1": 239.5,
+            "x2": 950,
+            "y2": 460.5
+          },
+          "style": {
+            "stroke": "blue",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "downhill-path",
+            "role": "gradient_descent"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "gradient-axes",
+          "id": "gradient-axes",
+          "data": {
+            "kind": "text",
+            "x": 100,
+            "y": 610,
+            "width": 850,
+            "height": 55,
+            "text": "x: parameter; y: loss. Walker moves downhill.",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "gradient analogy",
+            "role": "axis_label"
+          }
+        }
+      ],
+      "layout": {
+        "groups": [],
+        "labels": [],
+        "connectors": [
+          {
+            "objectId": "downhill-path",
+            "fromId": "iterate",
+            "toId": "lower-loss",
+            "fromSide": "auto",
+            "toSide": "auto",
+            "gap": 8,
+            "labelGap": 10
+          }
+        ],
+        "allowedOverlaps": []
+      }
+    },
+    {
+      "operations": [
+        {
+          "type": "move_object",
+          "commandId": "descent-step-move-1",
+          "objectId": "iterate",
+          "expectedRevision": 1,
+          "x": 920,
+          "y": 320
+        },
+        {
+          "type": "update_object",
+          "commandId": "descent-step-edge-0",
+          "objectId": "downhill-path",
+          "expectedRevision": 1,
+          "data": {
+            "kind": "arrow",
+            "x1": 950,
+            "y1": 389.5,
+            "x2": 950,
+            "y2": 460.5
+          }
+        }
+      ]
+    }
+  ],
+  "binary_tree_counterexample": [
+    {
+      "operations": [
+        {
+          "type": "draw_circle",
+          "commandId": "counterexample-leaf",
+          "id": "counterexample-leaf",
+          "data": {
+            "kind": "circle",
+            "x": 1060,
+            "y": 680,
+            "radius": 35
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "leaf with zero children",
+            "role": "counterexample"
+          }
+        },
+        {
+          "type": "write_text",
+          "commandId": "leaf-zero",
+          "id": "leaf-zero",
+          "data": {
+            "kind": "text",
+            "x": 1052.8,
+            "y": 664.5,
+            "width": 14.4,
+            "height": 31,
+            "text": "0",
+            "fontSize": 20
+          },
+          "style": {
+            "stroke": "ink",
+            "fill": "none",
+            "strokeWidth": 3
+          },
+          "semantic": {
+            "label": "leaf-zero",
+            "role": "node_label",
+            "relationships": [
+              {
+                "type": "labels",
+                "targetId": "counterexample-leaf"
+              }
+            ]
+          }
+        }
+      ],
+      "layout": {
+        "groups": [],
+        "labels": [
+          {
+            "labelId": "leaf-zero",
+            "containerId": "counterexample-leaf"
+          }
+        ],
+        "connectors": [],
+        "allowedOverlaps": []
+      }
+    }
+  ]
+}

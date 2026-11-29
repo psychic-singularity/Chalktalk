@@ -19,6 +19,17 @@ CREATE_TYPES = {
 DEFAULT_STYLE = {"stroke": "ink", "fill": "none", "strokeWidth": 3}
 
 
+def prune_semantic_references(objects):
+    ids = {o["id"] for o in objects}
+    for obj in objects:
+        semantic = obj.get("semantic")
+        if semantic and "relationships" in semantic:
+            relationships = [r for r in semantic["relationships"] if r["targetId"] in ids]
+            if len(relationships) != len(semantic["relationships"]):
+                semantic["relationships"] = relationships
+                obj["revision"] += 1
+
+
 def prune_layout(layout, objects):
     ids = {o["id"] for o in objects}
     groups = [
@@ -96,6 +107,7 @@ def execute_commands(document: dict, inputs: list, make_id=lambda: str(uuid4()))
                     "highlighted": False,
                     "style": command.get("style") or deepcopy(DEFAULT_STYLE),
                     "data": command["data"],
+                    **({"semantic": command["semantic"]} if "semantic" in command else {}),
                 }
             )
         elif kind == "clear_board":
@@ -128,6 +140,8 @@ def execute_commands(document: dict, inputs: list, make_id=lambda: str(uuid4()))
                         obj["data"] = command["data"]
                     if command.get("style"):
                         obj["style"] = command["style"]
+                    if "semantic" in command:
+                        obj["semantic"] = command["semantic"]
                 elif kind == "move_object":
                     data = obj["data"]
                     x, y, _, _ = data_bounds(data)
@@ -146,6 +160,8 @@ def execute_commands(document: dict, inputs: list, make_id=lambda: str(uuid4()))
                         data["y"] += dy
                 obj["revision"] += 1
         result["revision"] += 1
+        if kind in ("erase_object", "clear_board"):
+            prune_semantic_references(result["objects"])
         result["appliedCommands"].append(command)
         if result.get("layout") is not None:
             result["layout"] = prune_layout(result["layout"], result["objects"])

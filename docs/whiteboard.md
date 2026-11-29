@@ -4,6 +4,8 @@ The engine is local and provider-free. It implements structured commands and det
 
 ## Public boundaries
 
+Optional `semantic` metadata now carries a human label, role and bounded object relationships through existing create/update commands and snapshots. Legacy input remains valid. See ARCHITECTURE.md for the readiness contract; natural-language/voice reference resolution is not implemented yet.
+
 The optional layout extension is documented in [diagram-layout.md](diagram-layout.md): painted bounds, collision diagnostics, flat groups, row/column/alignment helpers and labeled connectors. It compiles to the existing drawing commands and introduces no graph-layout dependency.
 
 - `apps/web/src/features/board/schema.ts`: strict Zod schemas and inferred discriminated TypeScript unions (`DrawingCommand`, `BoardData`, `BoardObject`, `BoardDocument`).
@@ -51,22 +53,22 @@ Commands are a JSON array of 1–200 strict objects. Every command requires a un
 ]
 ```
 
-Create commands accept optional/null `id`, `style`, `author`, `sourceTurnId`, `durationMs`. Defaults: generated UUID, ink/no-fill/width 3, tutor, null, 700 ms. Styles are complete objects: `stroke` is `ink|blue|red|green|purple|amber`, `fill` adds `none`, and `strokeWidth` is `2|3|4|6`. They are palette tokens, not arbitrary CSS.
+Create commands accept optional/null `id`, `style`, `author`, `sourceTurnId`, `durationMs`, and `semantic`. Defaults: generated UUID, ink/no-fill/width 3, tutor, null, 700 ms, no semantic metadata. Styles are complete objects: `stroke` is `ink|blue|red|green|purple|amber`, `fill` adds `none`, and `strokeWidth` is `2|3|4|6`. They are palette tokens, not arbitrary CSS.
 
-| Type                      | Payload                                                                                                                     |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `draw_rectangle`          | `data: {kind: "rectangle", x, y, width, height}`                                                                            |
-| `draw_circle`             | `data: {kind: "circle", x, y, radius}`; x/y are center                                                                      |
-| `draw_line`, `draw_arrow` | `data: {kind: "line"                                                                                                        | "arrow", x1, y1, x2, y2}` with matching kind  |
-| `draw_polygon`            | `data: {kind: "polygon", points: [{x,y}, ...]}`; 3–64 points                                                                |
-| `write_text`              | `data: {kind: "text", x, y, width, height, text, fontSize}`                                                                 |
-| `write_equation`          | `data: {kind: "equation", x, y, width, height, latex, fontSize}`                                                            |
-| `plot_function`           | `data: {kind: "function", x, y, width, height, expression, xMin, xMax, yMin, yMax}`                                         |
-| `highlight_object`        | `objectId`, `active`; persistent until explicitly changed                                                                   |
-| `move_object`             | `objectId`, `x`, `y`; new **top-left bounding-box** position, including for circles/lines/polygons                          |
-| `update_object`           | `objectId`, at least one of complete `data` replacement or complete `style` replacement; cannot change kind/identity/author |
-| `erase_object`            | `objectId`; removes object and reserves its ID as a tombstone                                                               |
-| `clear_board`             | `scope: "tutor"                                                                                                             | "all"`; tutor clear preserves student objects |
+| Type                      | Payload                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `draw_rectangle`          | `data: {kind: "rectangle", x, y, width, height}`                                                                                                                          |
+| `draw_circle`             | `data: {kind: "circle", x, y, radius}`; x/y are center                                                                                                                    |
+| `draw_line`, `draw_arrow` | `data: {kind: "line"                                                                                                                                                      | "arrow", x1, y1, x2, y2}` with matching kind  |
+| `draw_polygon`            | `data: {kind: "polygon", points: [{x,y}, ...]}`; 3–64 points                                                                                                              |
+| `write_text`              | `data: {kind: "text", x, y, width, height, text, fontSize}`                                                                                                               |
+| `write_equation`          | `data: {kind: "equation", x, y, width, height, latex, fontSize}`                                                                                                          |
+| `plot_function`           | `data: {kind: "function", x, y, width, height, expression, xMin, xMax, yMin, yMax}`                                                                                       |
+| `highlight_object`        | `objectId`, `active`; persistent until explicitly changed                                                                                                                 |
+| `move_object`             | `objectId`, `x`, `y`; new **top-left bounding-box** position, including for circles/lines/polygons                                                                        |
+| `update_object`           | `objectId`, at least one complete `data`/`style` replacement or explicit `semantic` value; omission preserves meaning, null clears it; cannot change identity/kind/author |
+| `erase_object`            | `objectId`; removes object and reserves its ID as a tombstone                                                                                                             |
+| `clear_board`             | `scope: "tutor"                                                                                                                                                           | "all"`; tutor clear preserves student objects |
 
 All ID mutations accept optional/null `expectedRevision` for optimistic conflict detection. Creates start at object revision 1; highlight/move/update increment it. Every new accepted command increments board revision, including an erase or empty clear. Repeating identical command content under the same `commandId` is a no-op; conflicting ID reuse fails. Deleted IDs cannot be reused within a board's lifetime. Tutor mutation commands cannot modify/delete student objects; highlight is allowed. Explicit all-board clear is reserved for direct controls/future authorization, not autonomous tutor generation.
 

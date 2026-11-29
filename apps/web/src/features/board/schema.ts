@@ -3,6 +3,7 @@ import { parseExpression } from "./expression";
 import { validateLatex } from "./equation";
 import { identifierSchema } from "./identifiers";
 import { layoutMetadataSchema, layoutReferenceErrors } from "./layout-schema";
+import { semanticMetadataSchema, semanticReferenceErrors } from "./semantics";
 export { identifierSchema } from "./identifiers";
 
 export const BOARD_WIDTH = 1200;
@@ -175,6 +176,7 @@ const create = {
   author: z.enum(["tutor", "student"]).nullish(),
   sourceTurnId: identifierSchema.nullish(),
   durationMs: finite.int().min(0).max(4000).nullish(),
+  semantic: semanticMetadataSchema.nullish(),
 };
 const existing = {
   ...common,
@@ -236,10 +238,11 @@ export const drawingCommandSchema = z.discriminatedUnion("type", [
       type: z.literal("update_object"),
       data: boardDataSchema.nullish(),
       style: styleSchema.nullish(),
+      semantic: semanticMetadataSchema.nullish(),
     })
     .refine(
-      (c) => c.data != null || c.style != null,
-      "Update needs data or style.",
+      (c) => c.data != null || c.style != null || c.semantic !== undefined,
+      "Update needs data, style or an explicit semantic value.",
     ),
   z.strictObject({ ...existing, type: z.literal("erase_object") }),
   z.strictObject({
@@ -287,6 +290,7 @@ export const boardObjectSchema = z.strictObject({
   highlighted: z.boolean(),
   style: styleSchema,
   data: boardDataSchema,
+  semantic: semanticMetadataSchema.nullish(),
 });
 export type BoardObject = z.infer<typeof boardObjectSchema>;
 
@@ -300,6 +304,8 @@ export const boardDocumentSchema = z
     layout: layoutMetadataSchema.nullish(),
   })
   .superRefine((doc, ctx) => {
+    for (const message of semanticReferenceErrors(doc.objects))
+      ctx.addIssue({ code: "custom", path: ["objects"], message });
     if (doc.layout)
       for (const message of layoutReferenceErrors(doc.layout, doc.objects))
         ctx.addIssue({ code: "custom", path: ["layout"], message });

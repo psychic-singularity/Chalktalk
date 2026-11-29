@@ -1,68 +1,78 @@
 # ChalkTalk AI — product specification
 
-Updated: 2026-11-28. Status: M0 initialization and M1 local whiteboard engine are implemented; AI teaching, voice and contextual session behavior remain planned.
+Updated: 2026-11-28. Positioning supplied for the **Scaler × Wispr Flow Build for Bharat hackathon, Inclusive Education theme**. M0/M1/layout/semantic readiness are implemented. Original M2.1 now supplies progressive bilingual text lessons, objectives/cues, contextual board reuse, checks and evidence-linked provisional adaptation, with mocked/fixture/browser evidence for all seven requested scenarios. OpenRouter Nemotron 3.5 Lightning is now the user-selected live default (D25), with a verified first-segment smoke; broader live quality and speech/synchronization remain pending.
 
-## Purpose and experience
+## Product and learner
 
-ChalkTalk AI mimics a human teacher: it listens to a student's question, speaks an explanation, and progressively constructs a whiteboard containing diagrams, equations, graphs, and illustrations. Students can stop the explanation, ask a contextual doubt, and continue learning from the objects already on the board.
+ChalkTalk is a voice-first, multilingual, adaptive AI teacher for Indian students who are more comfortable learning in their native language while studying English-medium academic resources. It reduces linguistic and conceptual barriers through spoken explanations, synchronized whiteboard diagrams, contextual interruptions and misconception-aware teaching.
 
-The core asset is a versioned teaching protocol containing narration and structured board operations. Speech alignment becomes a media timeline; a deterministic renderer applies operations at actual playback timestamps. The LLM proposes content, not executable rendering code.
+The initial language modes remain **Hindi, Hinglish and English**. Explain concepts naturally in Hindi/Hinglish while retaining examination-relevant English academic terms in narration, captions and board labels. Broader Indian-language coverage is a later validation task, not a shipped claim. Language preference, accent or English fluency must never be treated as evidence of conceptual weakness.
 
-Primary journey:
+## Primary experience
 
-1. Open a session and choose English, Hindi, or Hinglish.
-2. Press Record, ask a question, stop, and review/edit the transcription. Text entry remains available.
-3. Request an explanation. The first short segment becomes playable while later segments are prepared.
-4. Press Play. Hear narration and see incremental board objects and transcript highlighting.
-5. Press Interrupt or start recording a doubt. Speech and pending drawings stop immediately; completed objects remain. After state reconciliation, ask about the current board.
-6. The tutor answers in context and explicitly updates, highlights, or extends existing objects using their IDs. The interrupted explanation is not automatically resumed.
-7. Optionally attach a lecture PDF, ask a document-grounded question, and inspect page citations.
-8. Explore an allowlisted simulation or draw an answer and request feedback.
+1. Start a temporary session; choose language, captions and explanation pace.
+2. Ask a spoken question, with editable transcription and text input as a fallback.
+3. Hear the first short teaching segment and watch validated drawings appear against actual audio time. Generate following segments incrementally, with at most a small ready lead.
+4. Interrupt or record a contextual doubt. Stop speech/pending drawings immediately and preserve applied objects. Reconcile the applied prefix before generating a replacement turn.
+5. Refer naturally to the board: “Explain the left node”, “Highlight the second equation”, or “Remove the right subtree”. Resolve stable IDs from semantic labels/roles, geometry, order and relationships; clarify ambiguity before a destructive action.
+6. Answer a brief concept check or explain reasoning. The tutor updates session-local evidence of understanding, weak concepts and suspected misconceptions, then adjusts the next segment.
+7. Upload an English-medium lecture PDF and request a bilingual explanation with document/page citations.
+8. When no secret keys are configured, choose a **clearly labeled demonstration mode** with predefined examples/audio and scripted teaching branches. Never imply prerecorded/demo output was generated or transcribed live.
 
-## Scope and priority
+## Scope and priorities
 
-All requested capabilities remain on the roadmap. Deliver them in reliable increments rather than claiming the entire platform at the first demo.
+| Boundary                          | Required outcome                                                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Completed baseline                | M0/M1: custom SVG, validated commands, stable object IDs, KaTeX, restricted plotting, layout/groups/connectors, snapshots and provider-free playground                    |
+| Semantic readiness (delivered)    | Optional validated semantic label/role/relationships and backward-compatible serialization                                                                                |
+| M2 text slice (fixture verified)  | Incremental bilingual text sessions, bounded references and scripted student evidence; OpenRouter first-segment live smoke verified; broader quality pending              |
+| Core teaching gate, M2–M5         | Incremental bilingual teaching, captions/pace/preferences, semantic references, adaptive evidence/misconception tracking, spoken input/output and turn-safe interruptions |
+| Hackathon MVP completion, M6 + M9 | Session-local lecture grounding plus reliable demo/live modes, accessibility, integration verification and authorized deployment/handoff                                  |
+| Optional/deferred M7              | Deterministic interactive simulation only after core teaching is reliable                                                                                                 |
+| Deferred M8                       | Student input/advanced drawing assessment; not a release dependency                                                                                                       |
 
-| Delivery boundary         | Required behavior                                                                                                                                                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core hackathon MVP, M0–M5 | Custom SVG board, validated Gemini lessons, Sarvam voice input, ElevenLabs aligned narration, English/Hindi/Hinglish, incremental short segments, synchronization, interruption, conversation and board awareness |
-| Extended demo, M6         | Text-based lecture PDF ingestion and session-scoped Qdrant retrieval with page citations                                                                                                                          |
-| Extended demo, M7         | One deterministic interactive simulation; extensible allowlist                                                                                                                                                    |
-| Extended demo, M8         | Student pen/eraser interaction, persisted stroke IDs, contextual feedback; narrow interpretation scope                                                                                                            |
-| Release gate, M9          | Integrated tests, accessibility, setup/demo documentation, measured performance, authorized deployment                                                                                                            |
+Adaptive learning is **core**, not a stretch goal. Session-scoped memory is sufficient: do not add Qdrant, authentication, persistent user databases, long-term learner profiles, distributed queues or complex infrastructure to the MVP. Preserve the chosen frontend/backend/provider stack; Qdrant is deferred rather than replaced by another database. PyMuPDF remains the planned PDF parser.
 
-M6–M8 are product requirements, not deleted scope. If the hackathon ends after M5, report the delivered core and incomplete extensions explicitly. Realtime hands-free barge-in, arbitrary simulations, general handwriting recognition, accounts, collaboration, durable cross-device history, OCR, and production-scale infrastructure are deferred unless separately requested.
+Hands-free always-listening barge-in, broad handwriting recognition, scanned-PDF OCR, arbitrary generated simulations, collaboration and general graph layout remain deferred. Push-to-talk/button interruption is the initial interaction assumption.
 
-## Functional requirements
+## Functional requirements and evidence
 
-| ID                  | Requirement and acceptance evidence                                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| F01 Voice input     | Record a bounded utterance, transcribe through Sarvam, edit it, and submit. Denied permissions, silence, and unsupported formats offer text recovery.                                                                                |
-| F02 Teaching        | Gemini produces schema-valid short narration segments with meaningful board operations. Invalid output never reaches playback.                                                                                                       |
-| F03 Synchronization | ElevenLabs alignment resolves speech anchors. Over 20 fixture events in a foreground tab, drawing dispatch differs from its scheduled audio time by at most 150 ms. Review semantic alignment separately on live lessons.            |
-| F04 Board           | Render text, shapes, arrows, equations, sampled graphs, and composed illustrations. Objects have stable IDs; updates preserve identity; existing objects survive a contextual doubt.                                                 |
-| F05 Interrupt       | Interrupt stops local speech and event dispatch within a target 150 ms of the UI action; no later stale segment/event mutates the board. Applied operations survive, with server reconciliation verified by race tests.              |
-| F06 Context         | The next doubt receives bounded conversation history and the reconciled board snapshot. A demonstrated answer correctly refers to and updates an existing object.                                                                    |
-| F07 Languages       | Three curated questions each in English, Hindi, and Hinglish complete capture-to-explanation with reviewed pronunciation, readable text, and meaningful timing. Hinglish is a product language mode, not an assumed provider locale. |
-| F08 PDFs            | Upload an allowed text PDF, index it, and answer with document/page citations scoped to the session. An unsupported scanned PDF yields a clear limitation; an unrelated document cannot leak into retrieval.                         |
-| F09 Simulations     | A registered simulation exposes bounded controls and changes visual state through deterministic calculations. No generated code is evaluated.                                                                                        |
-| F10 Student work    | Student strokes/erasures retain IDs and attribution. Feedback uses the selected work and current lesson context; unsupported interpretation is stated rather than guessed.                                                           |
-| F11 Resilience      | Fixture mode, loading, retries, audio failure, buffering, expiration, and provider failures are visible and recoverable. Pausing does not advance drawings.                                                                          |
-| F12 Handoff         | A new developer can install, run, test, and demonstrate the implemented milestone using repository docs and safe environment examples.                                                                                               |
+| ID                               | Requirement / acceptance evidence                                                                                                                                                                                                                                                        |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 Voice entry                  | Bounded recording → Sarvam transcription → editable question. Permission denial, silence and format failures have text recovery.                                                                                                                                                         |
+| F02 Incremental teaching         | OpenRouter/optional Gemini/fixture planner emits short validated narration/drawing segments. First segment is usable while subsequent segments are pending; no detailed full-lesson instruction batch is awaited upfront.                                                                |
+| F03 Synchronization              | ElevenLabs alignment resolves drawing anchors; the active audio media clock drives dispatch. Foreground fixture test: at least 20 events within 150 ms of scheduled media time; review semantic timing separately.                                                                       |
+| F04 Semantic board               | Relevant teaching objects have stable IDs, labels and roles, with optional directed relationships. Identity survives moves, updates, doubts and serialization. Rendering remains deterministic and code-free.                                                                            |
+| F05 Interruption safety          | Stop local audio/events promptly (target 150 ms), commit only applied operations, invalidate pending work using turn ID plus epoch, and reject late responses. Completed objects survive.                                                                                                |
+| F06 Diagram references           | Demonstrate the left-node, second-equation and right-subtree requests. Resolve known IDs; explain/clarify ambiguous references. Validate a bounded target set before erase; do not infer a subtree from mere visual proximity.                                                           |
+| F07 Bilingual scaffolding        | Curated Hindi/Hinglish explanations retain English academic terminology needed for examinations. Review comprehension, pronunciation, captions and terminology; English fallback remains available.                                                                                      |
+| F08 Lecture grounding            | Upload text PDFs, extract page-aware chunks into session memory, retrieve only requested documents, and cite valid pages. Include a Hindi/Hinglish query against an English source. Unsupported scans/encryption fail clearly.                                                           |
+| F09 Optional simulations         | Registered deterministic calculations and bounded controls, after the core is reliable. No generated executable code.                                                                                                                                                                    |
+| F10 Deferred student assessment  | Preserve the future boundary; no general drawing/handwriting assessment is required for the hackathon MVP.                                                                                                                                                                               |
+| F11 Resilience and demonstration | Recover from provider, buffering and expiry failures. Keyless demonstration is explicit, includes scripted adaptive behavior and known audio/drawing timing, and makes no live-generation claim.                                                                                         |
+| F12 Handoff                      | A fresh developer can install/run/test from docs, distinguish implemented vs planned features, and run demonstration mode without secrets once its milestones are delivered.                                                                                                             |
+| F13 Adaptive learning — core     | Track demonstrated understanding, weak concepts and suspected misconceptions within the session, linked to student-message/check evidence. A misconception triggers a targeted explanation/check; later evidence can revise or dismiss it. Do not infer mastery from tutor output alone. |
+| F14 Accessibility                | Visible captions/transcript, keyboard controls, adjustable pace and language preferences. Natural voice commands cover pause/resume, pace/language changes and diagram references, subject to transcription/reference validation.                                                        |
 
-## Technical and quality constraints
+## Current capabilities versus future behavior
 
-- Required stack is recorded in `AGENTS.md` and `ARCHITECTURE.md`. The M0 frontend/backend scaffold is verified; no provider account or live teaching integration is verified yet.
-- REST first; one long-running FastAPI worker for the MVP. No distributed job queue or application database initially. Qdrant is introduced at M6 for retrieval, not conversation storage.
-- Single active browser writer per session. Refresh can recover a retained session; process restart may lose sessions. Persistent IDs mean stable within session lifetime, not promised durable storage.
-- Proposed segment size: 1–3 sentences, usually 4–12 seconds of speech, up to 20 seconds hard limit. Provisional first-playable-segment target: 8 seconds after accepted text submission, excluding STT; measure P50/P95 before committing a guarantee.
-- Maximum eight segments per turn and 120 seconds total audio. Favor one visual idea per segment; split/replan overlong speech rather than truncate spoken audio.
-- Never expose provider credentials to the browser. Treat questions, PDFs, transcripts, and model output as untrusted data.
-- Provide transcript, keyboard controls, visible recording state, and explicit playback gestures. Use readable Devanagari/Latin fonts and a responsive SVG viewport.
-- Educational content and pronunciation require review; schema correctness is not pedagogical correctness.
+The board supplies geometry/order, groups/containment/connectors, labels/roles and validated relationships. M2.1 adds bounded text references/subtree enumeration, progressive lesson metadata/cues, incremental fixture/OpenRouter teaching (optional explicit Gemini), a disclosed rubric and provisional model estimates linked to delivered checks and student quotes. Arbitrary natural-language resolution, general learner assessment and live interruption remain unimplemented. A live OpenRouter first-segment smoke is verified; broad multilingual lesson behavior remains unverified.
 
-## Assumptions and open questions
+Legacy fixtures/snapshots may lack semantic metadata and remain valid. M2 validates annotations on created teaching objects; do not invent meaning for legacy shapes. Equation kind provides an explicit ordinal fallback; missing node semantics clarify. The development playground remains local; the classroom uses server sessions.
 
-Assume a controlled hackathon audience, a desktop Chromium demo browser, push-to-talk interruptions, and local development initially. These are proposals. Provider model/voice choices, embedding model, deployment host, available budget, multilingual alignment quality, and student-work interpretation are unresolved. M0 tooling versions and runnable local commands are recorded in `README.md` and lockfiles.
+## Constraints and targets
 
-The authoritative technical contracts are in `ARCHITECTURE.md`; work sequencing is in `ROADMAP.md`; actual status and next task are in `PROGRESS.md`; tradeoffs are in `DECISIONS.md`.
+- Existing stack and working components remain intact: Next.js/TypeScript/Tailwind/Zustand, FastAPI/Python/Pydantic, SVG/KaTeX, Zod, Gemini, Sarvam and ElevenLabs. D25 records the subsequent user-authorized teaching switch to OpenRouter Nemotron 3.5 Lightning; the other providers remain unchanged.
+- REST and polling first, one long-running API process for the controlled demo. Streaming/WebSockets require measured necessity.
+- Proposed speech segments: 1–3 sentences, usually 4–12 seconds, hard limit 20 seconds; at most eight segments/120 seconds per turn. A brief outline is permitted, not full upfront detailed teaching.
+- Provisional first-playable-segment target remains 8 seconds after accepted text input, excluding STT. Measure latency/cost rather than promise unverified performance.
+- Captions follow delivered narration. Pace changes must preserve audio-time authority; proposed playback-rate controls are validated in M3/M4.
+- All learning, conversation, board and PDF context is session-scoped and expires. Process restart may lose it. No persistent student profile is implied.
+- No secrets in browser code or logs; uploaded data/provider output is untrusted. PDF/LLM text never becomes executable code or markup.
+- Existing layout limits, command validation, idempotence, tombstones, source attribution and deterministic calculations remain in force.
+
+## Assumptions and unresolved choices
+
+The target browser remains desktop Chromium for initial evidence. Model/voice access, pronunciation/normalization/alignment quality, pace settings, multilingual PDF query expansion, hosting and spending cap need verification. M2 text/session/reference/learner contracts are executable with fixture evidence; richer audio and assessment contracts remain design targets.
+
+The supplied hackathon positioning is product context, not a claim that submission rules were independently verified. Use PROJECT for scope, ARCHITECTURE for contracts, ROADMAP for sequence, PROGRESS for evidence and DECISIONS for rationale.

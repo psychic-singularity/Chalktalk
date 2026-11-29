@@ -1,6 +1,8 @@
 # Implementation roadmap
 
-Updated: 2026-11-28. M0 and M1 are implemented and verified; M2–M9 have not started. Implement only the milestone requested by the user; dependency order is a plan, not automatic authorization.
+Updated: 2026-11-28. M0/M1, layout and semantic readiness are verified. M2 text teaching is implemented with verified keyless acceptance; the user-selected OpenRouter Nemotron 3.5 Lightning adapter now passes a live first-segment smoke (D25); broad multilingual/lesson-quality acceptance remains open. M3–M9 have not started. Implement only the requested milestone; dependency order is not automatic authorization.
+
+Current requested subset: correct M2 connection reuse (D29). Existing edge fields inherit when omitted, undirected reversal reuses identity and genuine graph changes remain rejected. Offline regressions pass; the user's non-reloading API needs a manual restart. Next task: replay a complete live graph lesson with key-only reuse after restart and inspect any genuine remaining identity conflicts. Broad live/multilingual acceptance and M3 remain open.
 
 ## M0 — Project initialization
 
@@ -30,70 +32,103 @@ Tasks: discriminated commands/object models, object IDs/revisions/tombstones, pu
 
 Acceptance: JSON fixtures render all requested primitives and diagrams; stroke animations work and respect reduced motion; existing IDs can be modified; delete prevents reuse and clear respects scope; malformed commands/equations fail safely; state serializes/restores atomically; shared reducer snapshots agree across languages; development playground is unavailable in production. Student capture, LLM and voice remain unimplemented. Covers F04 foundation.
 
-## M2 — AI teaching engine
+## Readiness refinement after Prompt 1.2
 
-Dependencies: M1 and Gemini credentials for live validation.
+Status: **implemented, scoped to metadata/serialization and planning**. Reused IDs, geometry/order, source attribution, revisions, layout relationships and existing snapshots. Added optional semantic label/role/relationships through create/update commands and matching schemas; valid meaning survives serialization, and deletion prunes stale references. No renderer/layout rewrite, LLM integration, voice feature or adaptive runtime was added. PROGRESS records regression evidence.
 
-Tasks: structured segment planning, prompt/context construction, local alias-to-ID reservation, operation-sequence validation against projected board, turn coordinator skeleton, fixture planner, one bounded repair and provider error normalization. Add REST session/turn status contracts needed for text-driven planning.
+## M2 — Incremental bilingual adaptive teaching engine
 
-Acceptance: a text question produces incremental validated segment plans with stable object references and a final marker; malformed/unknown operations never publish; existing-object questions preserve IDs; provider timeout/error is visible. Plans can be inspected/rendered manually in developer fixtures; do not claim synchronized teaching before M4. Covers F02 foundation.
+### Original M2.1 alignment — current checkpoint
 
-## M3 — Voice pipeline
+D31: bounded semantic graph compilation now completes live BFS/DFS visual traversals with stable IDs and validated highlighting. Narration/frame agreement still fails human review, so M2 teaching acceptance remains open. Local rejected-plan diagnostics are opt-in; see PROGRESS.
 
-Dependencies: M2, Sarvam and ElevenLabs credentials/model/voice selection.
+D30 follow-up: answer lifecycle, current-check UI routing, evidence-required answer generation, bounded repeated-check repair and measured SVG label fitting are implemented. Offline/browser regressions pass. A live answer against a disclosed authored graph/check passes; fully generated BFS/DFS conversations still fail quality/contract checks. M2 live acceptance remains open. The next task is two complete generated graph lessons and answer continuations with correct computed steps, object reuse and no repeated checks; M3 remains unstarted.
 
-Tasks: bounded microphone capture, transcription review, text fallback, language modes, timestamped speech adapter, playable audio routes/ranges, duration inspection and original/normalized alignment mapping. Validate Unicode code-point indexing and bounded cleanup. Keep provider calls server-side.
+Visual-coherence follow-up implemented: explicit narrated visual purpose, delivery-derived prerequisite coverage, topic-specific terminology and actionable bounded repair. Eight authored evaluation questions now pass all automated fixture criteria; the baseline lacked explicit purpose coverage and contained one long board label. Existing visual-order/reuse checks already passed. This is fixture/mocked evidence, not a live-model quality comparison. See `docs/teaching-evaluation.md`, D24 and the current PROGRESS section. Exact next gate is full OpenRouter Nemotron lesson evaluation and human multilingual/conceptual review; no M3 work is authorized by this refinement.
 
-Acceptance: English, Hindi and Hinglish sample questions transcribe and synthesize audibly; returned alignments map to the submitted text or fail explicitly; audio has verified MIME/duration; unsupported codecs/denied permission/silence recover through text. Uploaded audio is removed on every terminal path. No synchronized drawing claim yet. Covers F01/F07 foundation.
+Status: **M2.1 implementation delivered; mocked/fixture/browser acceptance verified; OpenRouter first-segment live smoke and browser rendering verified; broad live quality pending**. Existing session/turn/delivery endpoints now expose lesson identity, topic/objectives/optional outline, narration/phrase cues, validated existing drawing commands, source/object references, optional checks/understanding updates and continuation. Typed teaching context includes the committed rendered scene, acknowledged segments, conversation, proficiency/preferences and optional provided excerpts. OpenRouter reuses the dedicated teacher instruction, direct structured command schema and one repair; Gemini is retained as an explicit legacy choice.
 
-## M4 — Synchronization engine
+All seven user-requested scenarios have mocked/API evidence; binary search, stepwise Pythagoras, TCP graph updates and gradient-descent analogy additionally pass browser rendering journeys. Contextual turns and semantic highlighting preserve existing IDs. Student check replies support quote-linked, explicitly provisional model assessments alongside the disclosed visual binary-tree counterexample rubric. See PROGRESS and D23 for evidence, compatibility and limitations. No audio synthesis, scheduling or new infrastructure was added.
+
+Exact next gate: full multilingual/scenario lesson quality review using the selected OpenRouter model. A first-segment live smoke and browser-rendered action passed; this does not establish complete lesson acceptance. M3 remains unstarted. The earlier M2 checkpoint below is retained for historical scope.
+
+### Historical narrower M2 checkpoint
+
+The following checkpoint predates D25; its Gemini credential gate is superseded by the selected OpenRouter adapter and verification above.
+
+Status: **implementation delivered; fixture acceptance verified; live provider verification pending**. Implemented bounded in-memory REST sessions, preferences, questions/status and ordered text-delivery acknowledgement; one next segment at a time; committed/projected state; reserved stable IDs; validated plans; Pydantic/Zod/versioned schemas and shared fixtures. A Gemini REST adapter has bounded repair, transport/coordinator timeouts and sanitized failures. No dependency changes.
+
+The classroom labels Demo/Live, offers binary tree/Pythagoras, and discloses the exact scripted student answers. Tests demonstrate all three reference examples, ambiguity/invalid hierarchy protection, protected ownership, and a suspected misconception revised to dismissed with retained student evidence. The same deterministic check rubric gates updates in live mode; arbitrary provider claims cannot establish mastery. Reference intents are an explicit English vocabulary; general multilingual intent parsing is not implemented. Tree fixture geometry is authored through existing layout helpers.
+
+`PROGRESS.md` records actual checks. **Remaining M2 evidence: configure an account-supported Gemini model/key and verify its structured-output transport and Hindi/Hinglish/English plans.** Both configuration values are currently absent. Mock transport checks establish adapter behavior, not account compatibility or teaching quality. Do this verification before claiming the live portion complete or starting M3; no speech/audio/PDF work was added.
+
+Dependencies: completed whiteboard/layout/semantic foundation; explicit M2 request. Fixture development needs no keys; live verification requires Gemini access.
+
+Tasks:
+
+- Build a bounded in-memory session/turn foundation and REST text-question/status APIs; keep authoritative committed vs projected board state distinct.
+- Build fixture and Gemini structured-output adapters with one bounded repair, timeouts and sanitized failures. Do not implement STT/TTS yet.
+- Generate the next short narration/drawing segment from delivered context and a small outline; prepare only a bounded lead, not an entire detailed lesson.
+- Include semantic label/role on relevant teaching objects; reserve IDs before publication and validate relationships/references against active/projected state.
+- Add bounded text-intent/reference resolution for spatial (“left node”), ordinal (“second equation”) and topology (“right subtree”) requests. Clarify ties/unknowns; enumerate and validate destructive targets before commands.
+- Add core session-local concept evidence: demonstrated understanding, weak concepts and suspected misconceptions, linked to student/check message IDs. Update only from evidence and use it to adapt/check subsequent segments.
+- Apply bilingual scaffolding: Hindi/Hinglish explanations with English academic terminology retained. Persist language/caption/pace preferences as planned session data.
+- Clearly label fixture lessons and scripted adaptive branches; arbitrary unsupported demo questions receive honest limitations.
+
+Acceptance: a text question produces incremental valid plans; the three reference examples resolve known IDs or clarify ambiguity; a scripted misconception triggers targeted remediation and can later be revised using new evidence. Existing board identity remains intact. Fixture mode uses no secrets and is visibly distinct from live output. No claim of spoken/synchronized tutoring before M3/M4.
+
+## M3 — Multilingual voice and accessibility pipeline
+
+Dependencies: M2; Sarvam/ElevenLabs choices and credentials for live checks.
+
+Tasks: bounded recording/transcription review, text fallback, Hindi/Hinglish/English modes, timestamped speech, decoded duration, Unicode/original-normalized alignment mapping, captions and adjustable playback pace. Add natural spoken command intents (pause/resume, slower/faster, language change, diagram references) as validated bounded actions, not code. Their turn-safe execution is completed with M5.
+
+Create a visibly labeled keyless audio/transcript fixture path with known provenance. Prerecorded/demo transcription is not presented as live recognition.
+
+Acceptance: curated multilingual utterances transcribe/synthesize with reviewed terminology and pronunciation; captions match narration; pace controls work on the demo device; denied permission/invalid media/failed providers recover. Keyless sample audio works without secret APIs. No synchronized drawing claim until M4.
+
+## M4 — Audio-driven synchronization
 
 Dependencies: M1–M3.
 
-Tasks: compile phrase anchors, stable event sequence, active-audio scheduler, incremental ready-segment polling, two-segment lead bound, preload/buffering controls, transcript progression and playback acknowledgements. Test zero-time/equal-time events, pause/resume, end flush, late frames, background return and audio failure.
+Tasks: resolve phrase anchors against actual TTS alignment, stable event sequence, media-clock scheduler, bounded segment polling/preload, captions, pace-safe progress and playback acknowledgements. Adapt the existing cosmetic stroke/reveal driver; preserve deterministic rendering.
 
-Acceptance: at least 20 fixture events dispatch within 150 ms of scheduled media time in a foreground tab; semantic review passes curated live lessons; no duplicate ops after pause/retry; first segment can play while later generation remains pending. Measure first-segment P50/P95 and compare with provisional 8-second target, rather than asserting it. Covers F03/F11.
+Acceptance: at least 20 foreground fixture events dispatch within 150 ms of media timestamps; pause, buffering, rate changes and resume do not advance an independent drawing clock or duplicate operations. First segment plays while later generation is pending. Measure latency P50/P95 against the provisional 8-second target.
 
-## M5 — Interruptions and session management
+## M5 — Interruption safety and contextual adaptive sessions
 
-Dependencies: M4.
+Dependencies: M4; extends the minimal M2 in-memory session foundation.
 
-Tasks: immediate local stop, applied-prefix cursor reconciliation, per-session locks, epoch cancellation, stale response guards, idempotent mutations, history of delivered speech, contextual doubts, refresh recovery, conflicts and idle expiry. Recording gesture interrupts; continuous hands-free VAD remains deferred.
+Tasks: immediate local stop, applied-prefix reconciliation, per-session locks, turn IDs/epochs, stale-completion guards, idempotent mutations, delivered history, contextual doubts, refresh/expiry and evidence continuity. Preferences/voice commands must be applied through the active-turn rules. Interrupted unseen content never becomes learner evidence or committed board state.
 
-Acceptance: F05/F06 pass. Test interrupts before first segment, mid-segment, at a segment boundary, during synthesis, while acknowledgement is in flight, and after a delayed network response. Applied objects remain; unplayed creates/updates/deletes never commit; repeating an interrupt is safe. Refresh shows canonical state. Three curated end-to-end questions per language pass with evidence. This is the core hackathon MVP gate, not completion of M6–M8.
+Acceptance: tests interrupt before first audio, mid-segment, during synthesis, at transition and with acknowledgement/network responses in flight. Completed objects and learner evidence survive; unplayed operations do not commit; old turn results cannot resume playback. Demonstrate a bilingual doubt referencing an existing object and a misconception-aware follow-up. This is the **core teaching gate**.
 
-## M6 — PDF RAG pipeline
+## M6 — Session-scoped lecture PDF grounding
 
-Dependencies: M5, embedding-model/dimension decision, Qdrant availability.
+Dependencies: reliable M5 core and PyMuPDF; **no Qdrant or application database**.
 
-Tasks: upload limits, bounded PyMuPDF extraction, page-aware chunking, embedding adapter, indexing status, scoped retrieval, citation validation/display, document deletion and expiry cleanup. Distinguish text PDFs from scans/encrypted documents; no silent OCR assumption.
+Tasks: bounded upload/extraction in a worker, page-aware chunks in a session-owned in-memory index, explicit document filters, simple ranked text retrieval, citation validation/display, deletion/expiry cleanup. Normalize Hindi/Hinglish queries to English academic terms using the session glossary/query-expansion strategy. Choose in-memory embeddings only if tests establish a need; do not add an embedding service/database by default.
 
-Acceptance: two safe lecture PDFs index and answer known questions with correct page citations; irrelevant questions disclose insufficient evidence; session/document filters prevent cross-session retrieval; malformed/oversized/scanned/encrypted files fail clearly; deletion removes vectors/files. Covers F08.
+Acceptance: two safe text PDFs support cited known answers and at least one Hindi/Hinglish question over English material. Insufficient evidence is disclosed; another session's material cannot appear. Unsupported/scanned/encrypted files fail clearly. Uploaded temporary files are removed after extraction; in-memory chunks disappear on deletion/expiry/restart. Measure memory/latency. M6 remains part of the hackathon MVP after the core teaching gate.
 
-## M7 — Interactive simulations
+## M7 — Interactive simulations (optional, deferred until core reliability)
 
-Dependencies: M5; M6 is not technically required, but remain within the requested milestone.
+Dependencies: reliable M5 core and explicit request. Not required for the MVP gate.
 
-Tasks: allowlisted simulation schema/registry, projectile-motion implementation, deterministic equations and fixed-step animation, bounded sliders, board-revision integration, explicit narration interruption on parameter changes.
+Retain the registered deterministic projectile-motion proposal and bounded controls. No generated simulation code. If requested, verify known calculations and ensure parameter changes follow interruption/revision rules.
 
-Acceptance: known trajectory values match reference calculations; same parameters yield same trajectory; invalid parameters and unknown simulation types are rejected; changing a slider cannot race with old tutor drawings. No generated source/expression evaluation. Covers F09.
+## M8 — Student whiteboard interaction / assessment (deferred)
 
-## M8 — Student whiteboard interaction
+Advanced drawing/handwriting assessment is outside the hackathon MVP. Preserve the existing author/ID boundary. Basic pen/selection or constrained feedback may be scoped separately after the core is reliable; vision-model assessment, general recognition and persistent student profiles are not prerequisites.
 
-Dependencies: M5/M1; M7 only when feedback targets simulation state.
+## M9 — Accessibility, testing, demo and authorized deployment
 
-Tasks: pointer pen capture, point simplification/limits, stable student IDs, whole-stroke eraser, selection, canonical board commit, feedback turns and a clearly bounded interpretation approach. Choose/document any vision adapter before using it.
+Dependencies: M2–M6 MVP scope; optional M7/M8 do not block release.
 
-Acceptance: strokes/erasures persist through a doubt; tutor cannot overwrite student work without action; feedback references selected IDs and lesson context; constrained plotted-point task receives deterministic assessment. Unsupported freehand recognition is disclosed. Tests cover revision conflicts and limits. Covers F10.
+Tasks: keyboard/caption/language/pace audit, regression/race tests, bilingual terminology and adaptive-evidence review, latency/cost measurements, clean-checkout setup, explicit demonstration/live modes, session retention/privacy checks and demo rehearsal. Select hosting/spending/access controls before any authorized publication; do not introduce authentication/databases as default hackathon work.
 
-## M9 — UI polish, testing and deployment
-
-Dependencies: chosen release scope complete; list incomplete extensions explicitly.
-
-Tasks: keyboard/transcript/accessibility work, readable multilingual layout, API/browser regression tests, latency/cost measurements, fixture/live distinction, setup and demo rehearsal, retention/access checks and deployment target validation. Choose public-access controls and authorize publication before deploying.
-
-Acceptance: release's applicable F01–F12 pass with test commands/results and manual evidence in `PROGRESS.md`; clean checkout setup works; demo runs without concealed fixture substitution; hosted worker/storage lifecycle matches the architecture or a revised decision. Deployment can remain explicitly unperformed when not authorized.
+Acceptance: applicable PROJECT criteria pass with recorded evidence. A secret-free scripted teaching demo is reproducible, labeled and pedagogically reviewed. Live provider claims have actual evidence. Production exposure/access is an explicit decision; deployment remains unperformed unless authorized.
 
 ## Delivery discipline
 
-Keep the fixture path operational at every milestone. Reduce UI decoration, example breadth and lesson length before weakening cancellation, validation or timing. Do not add WebSockets, a distributed queue, OCR or an expression evaluator to compensate for unmeasured issues. A failed provider spike should revise the decision and milestone evidence, not produce a false completion claim.
+Protect incremental teaching, conceptual scaffolding, evidence-based adaptation, reference safety and cancellation before optional polish/simulations. Keep deterministic fixtures operational; never silently substitute them for live generation. Use REST until measured streaming needs justify a change. Defer Qdrant, authentication, persistent user databases, distributed queues, OCR and complex assessment. Implement only the requested task/milestone.

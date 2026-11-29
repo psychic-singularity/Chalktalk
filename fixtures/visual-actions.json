@@ -1,0 +1,484 @@
+{
+  "version": "1.0",
+  "provenance": "Authored generic compiler cases; no provider output or student data.",
+  "cases": [
+    {
+      "id": "graph",
+      "question": "Explain a dependency graph",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "a",
+            "label": "A",
+            "shape": "circle",
+            "placement": {
+              "row": 0,
+              "column": 0
+            }
+          },
+          {
+            "action": "ensure_node",
+            "key": "b",
+            "label": "B",
+            "shape": "circle",
+            "placement": {
+              "row": 1,
+              "column": 1
+            }
+          },
+          {
+            "action": "connect",
+            "key": "a-b",
+            "fromKey": "a",
+            "toKey": "b",
+            "directed": false
+          }
+        ],
+        [
+          {
+            "action": "ensure_node",
+            "key": "a",
+            "label": "A",
+            "placement": {
+              "row": 4,
+              "column": 4
+            }
+          },
+          {
+            "action": "ensure_text",
+            "key": "frontier",
+            "text": "Frontier: B"
+          }
+        ],
+        [
+          {
+            "action": "ensure_text",
+            "key": "frontier",
+            "text": "Frontier: empty"
+          },
+          {
+            "action": "highlight",
+            "key": "b"
+          },
+          {
+            "action": "connect",
+            "key": "a-b"
+          }
+        ]
+      ],
+      "objectCounts": [5, 6, 6]
+    },
+    {
+      "id": "workflow",
+      "question": "Explain a decision process",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "start",
+            "label": "Start",
+            "placement": {
+              "row": 0,
+              "column": 0
+            }
+          },
+          {
+            "action": "ensure_node",
+            "key": "decision",
+            "label": "Ready",
+            "shape": "diamond",
+            "placement": {
+              "row": 1,
+              "column": 1
+            }
+          },
+          {
+            "action": "connect",
+            "key": "start-decision",
+            "fromKey": "start",
+            "toKey": "decision"
+          }
+        ],
+        [
+          {
+            "action": "ensure_node",
+            "key": "decision",
+            "label": "Ready"
+          },
+          {
+            "action": "ensure_text",
+            "key": "outcome",
+            "text": "Outcome: yes"
+          }
+        ],
+        [
+          {
+            "action": "ensure_text",
+            "key": "outcome",
+            "text": "Outcome: no"
+          },
+          {
+            "action": "ensure_node",
+            "key": "start",
+            "label": "Start"
+          }
+        ]
+      ],
+      "objectCounts": [5, 6, 6]
+    },
+    {
+      "id": "geometry",
+      "question": "Explain a geometric relationship",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "triangle",
+            "label": "ABC",
+            "shape": "right_triangle"
+          },
+          {
+            "action": "ensure_equation",
+            "key": "rule",
+            "latex": "a^2+b^2=c^2"
+          }
+        ],
+        [
+          {
+            "action": "ensure_node",
+            "key": "triangle",
+            "label": "ABC"
+          },
+          {
+            "action": "ensure_equation",
+            "key": "rule",
+            "latex": "3^2+4^2=5^2"
+          }
+        ],
+        [
+          {
+            "action": "ensure_text",
+            "key": "result",
+            "text": "Hypotenuse = 5"
+          },
+          {
+            "action": "highlight",
+            "key": "triangle"
+          }
+        ]
+      ],
+      "objectCounts": [3, 3, 4]
+    },
+    {
+      "id": "plot",
+      "question": "Explain how a loss curve shifts",
+      "stages": [
+        [
+          {
+            "action": "ensure_plot",
+            "key": "loss",
+            "expression": "x^2",
+            "xMin": -3,
+            "xMax": 3,
+            "yMin": 0,
+            "yMax": 9
+          }
+        ],
+        [
+          {
+            "action": "ensure_plot",
+            "key": "loss",
+            "expression": "(x-1)^2",
+            "xMin": -3,
+            "xMax": 3,
+            "yMin": 0,
+            "yMax": 16
+          },
+          {
+            "action": "ensure_text",
+            "key": "iteration",
+            "text": "Iteration 1"
+          }
+        ],
+        [
+          {
+            "action": "ensure_text",
+            "key": "iteration",
+            "text": "Iteration 2"
+          },
+          {
+            "action": "highlight",
+            "key": "loss"
+          }
+        ]
+      ],
+      "objectCounts": [1, 2, 2]
+    },
+    {
+      "id": "traversal",
+      "question": "Explain a graph walk",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "a",
+            "label": "A",
+            "placement": {
+              "row": 0,
+              "column": 0
+            }
+          },
+          {
+            "action": "ensure_node",
+            "key": "b",
+            "label": "B",
+            "placement": {
+              "row": 1,
+              "column": 0
+            }
+          },
+          {
+            "action": "ensure_node",
+            "key": "c",
+            "label": "C",
+            "placement": {
+              "row": 0,
+              "column": 1
+            }
+          },
+          {
+            "action": "ensure_node",
+            "key": "d",
+            "label": "D",
+            "placement": {
+              "row": 1,
+              "column": 1
+            }
+          },
+          {
+            "action": "connect",
+            "key": "a-b",
+            "fromKey": "a",
+            "toKey": "b"
+          },
+          {
+            "action": "connect",
+            "key": "a-c",
+            "fromKey": "a",
+            "toKey": "c"
+          },
+          {
+            "action": "connect",
+            "key": "b-d",
+            "fromKey": "b",
+            "toKey": "d"
+          },
+          {
+            "action": "connect",
+            "key": "c-d",
+            "fromKey": "c",
+            "toKey": "d"
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 0
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 1
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 2
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 3
+          }
+        ]
+      ],
+      "objectCounts": [12, 14, 14, 14, 14]
+    },
+    {
+      "id": "label-fit",
+      "question": "Explain labelled states",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "start",
+            "label": "Start",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "visit",
+            "label": "Visit",
+            "shape": "diamond"
+          },
+          {
+            "action": "ensure_node",
+            "key": "queue",
+            "label": "Queue",
+            "shape": "right_triangle"
+          }
+        ]
+      ],
+      "objectCounts": [6]
+    },
+    {
+      "id": "routed-graph",
+      "question": "Explain a graph with eight vertices",
+      "stages": [
+        [
+          {
+            "action": "ensure_node",
+            "key": "a",
+            "label": "A",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "b",
+            "label": "B",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "c",
+            "label": "C",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "d",
+            "label": "D",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "e",
+            "label": "E",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "f",
+            "label": "F",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "g",
+            "label": "G",
+            "shape": "circle"
+          },
+          {
+            "action": "ensure_node",
+            "key": "h",
+            "label": "H",
+            "shape": "circle"
+          }
+        ],
+        [
+          {
+            "action": "connect",
+            "key": "a-b",
+            "fromKey": "a",
+            "toKey": "b"
+          },
+          {
+            "action": "connect",
+            "key": "a-c",
+            "fromKey": "a",
+            "toKey": "c"
+          },
+          {
+            "action": "connect",
+            "key": "b-d",
+            "fromKey": "b",
+            "toKey": "d"
+          },
+          {
+            "action": "connect",
+            "key": "b-e",
+            "fromKey": "b",
+            "toKey": "e"
+          }
+        ],
+        [
+          {
+            "action": "connect",
+            "key": "c-f",
+            "fromKey": "c",
+            "toKey": "f"
+          },
+          {
+            "action": "connect",
+            "key": "c-g",
+            "fromKey": "c",
+            "toKey": "g"
+          },
+          {
+            "action": "connect",
+            "key": "g-h",
+            "fromKey": "g",
+            "toKey": "h"
+          },
+          {
+            "action": "connect",
+            "key": "a-h",
+            "fromKey": "a",
+            "toKey": "h"
+          }
+        ],
+        [
+          {
+            "action": "highlight",
+            "key": "a-h"
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 0
+          }
+        ],
+        [
+          {
+            "action": "traverse_graph",
+            "key": "walk",
+            "startKey": "a",
+            "strategy": "breadth_first",
+            "step": 1
+          }
+        ]
+      ],
+      "objectCounts": [16, 20, 32, 32, 34, 34]
+    }
+  ]
+}

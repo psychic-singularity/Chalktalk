@@ -1,10 +1,385 @@
 # Current project progress
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-30.
 
-## Actual state
+## M2 graph diagnostics and bounded semantic compilation - current task
 
-Latest authorized task: **lightweight diagram layout extension complete**. Existing drawing commands are preserved; M2 and later milestones remain unstarted. The development playground now has five additional Layout examples (flowchart, binary tree, array, geometric figure and neural network), live diagnostics and a bounds overlay.
+Added opt-in TEACHING_DIAGNOSTICS (default false) for the selected OpenRouter adapter. Rejected plans write ignored local .cache/teaching-diagnostics JSON with raw model output, compiled/partial commands, stage and full loc/type/msg errors. Request context is excluded; configured credentials and complete unrelated history strings are redacted. Diagnostic regressions capture an exact data-level canvas-bounds error without changing the validator. That synthetic error is not a reproduction of the user's lost data failure.
+
+The first live BFS reproduction instead failed at visualActions.1 with visual_layout_full: the model created new visited-node boxes at fixed logical cells after rendering the original nodes and frontier labels. Both candidates were retained locally. Geometry therefore justified the minimal graph-scoped solution. A 3-5-node semantic graph definition supplies graph/node/edge IDs, start, strategy and layered/grid preference; the existing compiler chooses and validates the whole layout before delivery. Existing line/arrow routing, canonical commands, bounds/reference checks, binding registry and ordered delivery remain in use. Later segments deterministically advance one graph frame, without model coordinates or regenerated vertices. BFS/DFS capability routing selects an algorithm parameter, not an authored graph or narration. Other diagram paths remain unchanged. Unintroduced prerequisites stay forbidden and the private request schema now restricts references to delivered concepts.
+
+Actual final live results: dynamically generated BFS and DFS each delivered six segments (graph plus five traversal frames), reached an empty frontier and preserved vertex IDs/positions. The live snapshots pass the existing TypeScript board/layout checks, including exact current-node highlighting. Targeted backend regressions: 45 passed, 2 opt-in live tests skipped; targeted renderer tests: 13 passed. Python lint, frontend lint/typecheck and canonical schema export checks pass. No exhaustive suite/build/browser run was performed for this backend/test change.
+
+Limitations: the original invalid_schema at data did not recur in this run, so its exact rule remains unconfirmed. The new diagnostics will capture a recurrence. Geometric/traversal execution now completes, but generated narration still sometimes lags the frame or misstates DFS stack order; broad teaching acceptance is NOT complete. Graphs are introductory, bounded, reachable and static after creation; edits/deletions require a fresh lesson. No narration synchronization refactor, extra model retries, dependency or model change was added.
+
+Exact next task: correct narration/frontier-order agreement, particularly DFS, and verify the content of one complete live BFS/DFS pair without increasing retries.
+
+## M2.1 answer progression and visible labels - previous task
+
+Implemented the reported interaction/rendering repairs within M2. The server exposes delivery-owned pendingCheckId; the classroom automatically links the next answer to that check, offers an explicit separate-question mode, hides obsolete answer buttons and clears accepted input. Consumed/superseded checks reject. Omitted intent remains compatible with legacy question callers; explicit auto/answer selects pending-check behavior. Failed or queued output does not consume a check or commit evidence.
+
+The first live answer segment must assess the actual student answer, with the existing quote-linked LearnerUpdate. OpenRouter now requires that field in the root schema, constrains its evidence message ID and, for answers up to 500 code points, its quote. Exact normalized repeated checks and no-op continuations of an already introduced concept receive bounded repair. Check text is not appended a second time when narration already contains a question. These guards do not detect all semantic paraphrases or prove correct assessment.
+
+Node labels now have space for five code points and real glyph padding, including right-triangle containment. The backend mirrors the existing text wrapping estimate and rejects overflowing node labels. SVG text gets two-pixel ink padding. Chromium measured Start, Visit and Queue glyph bounds inside their clipping rectangles; this caught a real font-ascent clipping bug that numeric height checks missed. Ensures/new edges no longer highlight every object; explicit focus remains available, traversal focuses its current vertex, and repeated highlights/unchanged ensures no longer create fake visual work. Existing IDs, locations and edge direction remain preserved.
+
+The OpenRouter prompt now uses one visual-intent teaching policy instead of instructions to generate raw drawing commands followed by overrides. New provider keys use kind prefixes; delivered legacy keys remain valid for their original kind. Calculated traversal previews and nextFacts are distinguished from the committed board. New traversals start at zero and forward steps cannot skip prerequisite states. The compiler is still generic: no BFS question branches or authored live fallback.
+
+Verified: API pytest **226 passed, 3 skipped** (the three credential-gated live tests are normally off); frontend **115 passed**; browser **16 passed** against isolated fixture servers, including automatic answer request linkage and real SVG glyph bounds. Python lint and contract export checks pass; TypeScript/lint/build checks pass. Authored lesson evaluation remains **8/8**. See D30 and docs/teaching-evaluation.md for commands and the new interaction dataset. No backend static type checker is configured.
+
+Live evidence is narrower: the opt-in OpenRouter answer smoke passes with a disclosed authored graph/check followed by a real generated answer, validated evidence and delivery. Initial trials failed because learnerUpdate was constrained but not required; adding it to root required fixed that observed failure. Separate fully generated BFS/DFS trials still showed redundant setup, invalid connection declarations/completion and weak correspondence between narration and computed steps. They are failures, not acceptance. The latest successful live answer smoke does not establish a complete generated lesson or broad multilingual quality. Existing malformed session diagrams are not automatically rebuilt; restart the apps and begin a fresh session when testing these changes.
+
+Exact next task: reproduce a complete generated BFS and DFS lesson plus a student-answer continuation on the configured Nemotron endpoint, inspect the remaining representation/connection and factual-narration failures, and make both pass the interaction criteria before expanding live acceptance or starting M3.
+
+## M2.1 connection reuse correction - previous task
+
+Reproduced three code-level causes of the reported visual_key_conflict with red regression tests: an existing undirected edge was accidentally treated as directed when directed was omitted; reversed endpoint order on an undirected edge was treated as a different edge; and key-only reuse unnecessarily required endpoint declarations. The reported runtime graph was not captured/replayed, so these are reproductions of concrete causes of that error category rather than a claim about the exact hidden model payload.
+
+Connect fields fromKey/toKey/directed are now optional in the private action grammar. For an existing edge, omissions inherit the stored endpoint/direction values. The model can emit connect plus key only to reuse/highlight it. Reversed endpoint order is equivalent only for undirected edges. Original IDs, geometry, layout metadata and stored endpoint order are preserved. New edges still require both endpoint keys and default to directed; genuine endpoint/direction changes on an existing key remain rejected with repair guidance to use key-only reuse or a fresh edge key. No graph mutation or invalid-plan dropping was added. The prompt and schema field descriptions explain those rules.
+
+Verification: three new cases failed before the patch and pass afterward. API pytest: **187 passed, 2 skipped**; regressions also prove explicit direction changes/directed reversals remain blocked, new endpoints remain required and new directed defaults stay compatible. Root npm test: **109 passed**; typecheck and lint passed. The shared graph service/renderer fixture now uses key-only edge reuse and produces the same frozen canonical output, including IDs and geometry. Canonical browser schemas are unchanged; the private visual-actions export was regenerated. Ruff lint/format, eight contract exports, scoped project Prettier and repository diff whitespace checks passed. Build and the full browser suite were not rerun for this backend-only correction; no live provider replay was performed.
+
+The user's running API was inspected read-only: it is Uvicorn without auto-reload. It was not stopped or restarted, preserving the current in-memory board until the user chooses to restart. Restart the backend, refresh and start a fresh session to load this patch. Existing process-held sessions are not migrated. Credentials/model and root .env were unchanged. D29 documents the private-contract semantics.
+
+Remaining limitations: genuinely conflicting edge declarations from the model are still invalid. This patch does not establish full live BFS or multilingual lesson quality, and narration coherence remains a separate quality gate.
+
+Exact next task: after restarting the API, replay a complete live graph lesson with repeated key-only edge reuse and inspect any remaining genuine endpoint/direction conflicts.
+
+## M2.1 generic keyed teaching actions - current task
+
+Implemented the user's requested backend-owned, idempotent visual-action boundary without topic-name branches. The selected OpenRouter adapter now generates ensure_node, ensure_text, ensure_equation, ensure_plot, connect, highlight and traverse_graph actions with lesson-scoped keys. The backend owns IDs, geometry, placement, content updates, edge endpoints, canonical commands and cue compilation. Repeated ensures reuse IDs and positions; content updates use the established update_object grammar. Conflicting kinds/shapes/endpoints, deleted or unknown keys, protected student work, blocked connectors and invalid arithmetic fail before publication. Distinct declared keys remain distinct even when display labels match; there is no unsafe label-only merging.
+
+A session-local key registry commits only with acknowledged text delivery. Pending deltas follow existing publication/epoch checks and never appear as committed model context. The compiler previews against a full private board snapshot passed as a backend-only argument; command journals and binding internals are excluded from the model prompt. The model sees a compact committed catalog plus the current scene. Compiler operations pass existing Pydantic command, scene, teaching, ownership, provenance and reducer validation; the browser receives the unchanged board/SegmentPlan/Zod contracts. A private versioned visual-actions JSON Schema and authored shared compiled fixtures were added. No infrastructure, dependency or renderer replacement was introduced.
+
+Nodes support boxes, circles, triangles, right triangles and diamonds; text/equations/plots update in place. Placement uses the existing 1200x800 bounds and metadata conventions, with logical creation-only rows/columns and conservative collision checks. Python reuses canonical data_bounds/validators/reducer; shared output fixtures run through the existing TypeScript layout inspector and SVG/KaTeX renderer. The compiler does not import or replace the existing frontend layout helpers. See docs/teaching-actions.md and D28 for the boundary and extension rules.
+
+Graph traversal is data-driven: breadth_first and depth_first compute reachable-node order, queue/stack frontier and visited state from supplied ensured nodes/connections, with cycle handling and deterministic neighbor order. Repeated steps reuse the same computed state visuals. Changed graph/start/strategy requires a fresh traversal key. Facts become model context only after delivery. This is not a BFS question special case or a general symbolic-reasoning engine. The live model can still omit appropriate computation actions; freeform narration is not mathematical proof.
+
+An additional generic continuation bug was fixed: an initial topic mentioning a curve can start on an empty scene, and the same original question is not reinterpreted as an existing-object reference after every teaching segment. Explicit references still clarify when missing. The provider now emits one continuation status; isFinal is derived for new intent plans, eliminating inconsistent duplicate completion flags. Legacy explicit full plans remain subject to their original validation.
+
+### Verified results
+
+- API `.\.venv\Scripts\pytest.exe -q --tb=short`: **180 passed, 2 skipped**; opt-in legacy/provider smokes remain skipped by default. New tests cover graph/workflow/geometry/plot/traversal sequences, idempotent keys/updates/positions, delivery-only registry commit, failed partial compilation, stale-epoch/expired deliveries, deleted/unknown/conflicting keys, namespaces, full-length legacy IDs, ownership, blocked/self/changed connections, cycle/disconnected BFS/DFS facts and unchanged legacy behavior.
+- Root `npm test`: **109 passed** across eight files. Five new shared-fixture cases replay canonical commands through Zod/reducer, validate layout and render actual SVG/KaTeX. No layout issues were accepted for those fixtures.
+- Root `npm run typecheck`, `npm run lint`, `npm run build`: **passed**. API Ruff lint/format: **passed**, 33 files. `python -m app.export_contracts --check`: **passed**, eight exports; canonical browser contracts unchanged and one private visual-actions export added.
+- Isolated fixture API 8001 / Next dev 3001, workspace Chromium cache, `E2E_BASE_URL=http://127.0.0.1:3001 npm run test:e2e`: **15 passed**. Temporary fixture servers were stopped. Restored only the Next-generated development type-import paths introduced by this test run; unrelated user edits were preserved.
+- Initial live intent trial delivered seven steps but exhausted completion validation on the last; this prompted the single-status provider format. A subsequent unchanged-Nemotron Hinglish service turn completed **four delivered segments**, ending awaiting_answer, with object counts **8,8,8,9**. That run selected no traverse_graph action, so it is not evidence of grounded live BFS correctness.
+- Final cold-start production frontend/live API Chromium journey, exact question Explain bfs in graph: **three delivered segments**, **13,19,19 SVG objects**, then awaiting_answer with a comprehension check. This is a completed interactive text turn, not a complete BFS curriculum or a reliability benchmark.
+- Shared fixtures have authored provenance; deterministic fixture IDs use a fixed test namespace. Regeneration is explicit via UPDATE_VISUAL_FIXTURES. Root `.env`, credentials and the selected model/upstream were unchanged. Standard logs retain only safe categories/counts. Scoped project Prettier and `git -c core.safecrlf=false diff --check`: **passed**. Unrelated installed skill formatting was left untouched.
+
+Remaining limitations: finite canvas/straight connectors, short shape labels and conservative geometry checks can reject dense diagrams. The compiler respects explicit keys and cannot detect every unnecessary new object declared under a different key. Narration accuracy, model selection of computation actions, cross-language naturalness and broad live acceptance remain unverified. Future M3/M4 partial audio-prefix reconciliation must handle partially applied key bindings; no audio/scheduling/interruption or later milestone work was added.
+
+Exact next task: evaluate complete multi-topic English/Hindi/Hinglish lessons, including whether the model selects grounded computation actions and correctly explains their delivered facts, using the existing evaluation criteria plus the new intent cases.
+
+## M2.1 precise diagnostics and integration repair - current task
+
+Implemented the requested code repair while preserving the selected Nemotron model and root `.env` credentials. Reproduced three previously hidden scene failures through the real planner/service: unprovided source citations, unsupported student-evidence updates and stale object revisions. Added specific code/path/hint feedback for these and the other known session/reducer limits. Schema feedback includes bounded canonical field paths/error types without raw values or unknown extra keys. Final API error codes now preserve the actual rejection category instead of collapsing to provider_failure/invalid_plan. Standard logs contain only provider/stage/code/path/attempt metadata; prompts, keys and rejected plans are not logged.
+
+Unexpected programming errors are reported as teaching_internal_error without a second model call. Unknown validation failures stop as unclassified_validation instead of pretending the model received a useful repair instruction. Coordinator timeouts have their own category. The existing one validation repair, request bounds, board authority and publication checks remain enforced. Repair-exhaustion messages retain their precise rule/path; invalid attempts never publish or commit.
+
+Generation now excludes citations without provided excerpts, learner updates without a linked answer/after the first segment, lesson metadata changes after the first segment and destructive model commands. It observes the remaining command budget and forces final-segment completion. A live run reached five deliveries before exposing model-guessed expectedRevision as the next failure. OpenRouter generation now permits only omitted/null expectedRevision: server base revisions/epochs still own concurrency, and the canonical reducer/wire revision checks remain intact. No invalid revision is stripped from a received plan. Duplicate-visual feedback now points to the actual committed object or earlier create by safe context path, without echoing labels/IDs.
+
+Added explicit configuration for OPENROUTER_MODEL, OPENROUTER_UPSTREAM (Fireworks default or explicit auto/other upstream), and OPENROUTER_REASONING (disabled/enabled/default). Model IDs are bounded provider/model slugs. Defaults remain Nemotron 3.5 Lightning, Fireworks and disabled reasoning; no active model, key or root `.env` was changed. Every route still requires parameter support, with no fallback, schema downgrade or fixture substitution.
+
+### Actual verification
+
+- Red regression run: **7 failed** before repair, covering real source/evidence/revision failures and a programming error incorrectly retried as model output.
+- Final API `pytest -q --tb=short`: **151 passed, 2 skipped** (opt-in provider smokes). Regressions cover one successful repair and exhausted repair for each real scene failure; unchanged board before delivery; safe logging/error contents; internal-error single attempt; exact duplicate-object paths; configured routing; state-aware generation constraints and unchanged canonical revision grammar. An initial strict-boolean test expectation was corrected from bool_parsing to the actual bool_type.
+- Ruff lint/format: **passed**, 28 Python files. `python -m app.export_contracts --check`: **passed**, seven canonical exports unchanged.
+- Root `npm test`: **104 passed**; `npm run typecheck` and `npm run lint`: **passed**. Frontend code did not change, so production build was not rerun for this backend fix.
+- Bounded live Nemotron trials identified a stale object revision after five delivered steps and repeated duplicate-visual output. After the final safeguards, a cold-start Chromium journey rendered **three successive segments** (7, 10 and 13 SVG objects), then correctly rejected a repeated visual at operations.2, identifying board.objects.11.id. **No complete live BFS turn passed.** This establishes improved diagnostics/state safety, not teaching reliability.
+- A separate comparison-only request to google/gemma-4-31b-it:free with explicit auto upstream/default reasoning returned **OpenRouter HTTP 404** under the strict request settings; no segment was produced, no fallback occurred and the active model stayed unchanged. This candidate is not verified compatible. The official catalog listing alone did not establish endpoint eligibility for this integration.
+- Restarted only the verified task-owned local API to load the patch; existing in-memory sessions reset. Scoped project Prettier and repository `git -c core.safecrlf=false diff --check`: **passed**; unrelated installed skills were left untouched. No full fixture browser-suite run, model-quality benchmark, deployment or new dependency was added.
+
+Remaining limitations: Nemotron still produces duplicate visuals despite precise repair instructions; full BFS lesson correctness, queue/visited-node progression, multilingual quality and model-comparison acceptance remain open. Better diagnostics do not establish better model quality. Alternative-model configuration does not establish provider/schema compatibility; HTTP/account/rate failures remain visible.
+
+Exact next task: verify an eligible alternative model's JSON Schema endpoint, then compare a complete BFS teaching turn and contextual object reuse using the new explicit settings. Keep the current default until a replacement has actual acceptance evidence and user selection.
+
+## M2.1 BFS validation fix - current task
+
+Reproduced `Explain bfs in graph` in a fresh Hinglish session. Live output first conflicted on continuation/isFinal, then failed creation ID/semantic requirements. Generic feedback did not identify those rules. Additional attempts exposed missing/mismatched trigger phrases and unsupported actions. One root-level schema-composition experiment produced incomplete envelopes and was removed. A local reload worker also stalled; it was replaced with a clean task-owned API process before final browser checks. Existing temporary sessions reset during that restart.
+
+The OpenRouter generation projection now requires non-null fresh creation IDs and canonical semantic metadata, binds lesson IDs to the current lesson and gives explicit completion guidance. Repairs receive the same bounded rejected candidate plus sanitized, rule-specific feedback; final failures include a safe category instead of only a generic message. The selected model remains `nvidia/nemotron-3.5-lightning`; OpenRouter routing is explicitly pinned to the Fireworks endpoint that documents enforced JSON Schema, with no upstream fallback. HTTP/account failures remain visible.
+
+To remove the unreliable duplication of narration/purpose/trigger text, this adapter asks for one declared visual batch and one model-authored `teaching.visualPurpose`. It places that spoken reason before the explanation when absent and compiles a single exact-phrase cue covering that batch. It never invents the reason, changes commands or IDs, overwrites invalid explicit cues, truncates narration or skips canonical validation. The provider explanation budget is 299 code points plus at most 300 for the reason, fitting the unchanged 600-code-point wire limit. Existing full plans, Gemini, M1, fixture mode, Pydantic/Zod contracts and renderer behavior remain compatible. D26 records this localized provider-format decision.
+
+### Actual verification
+
+- API `.\.venv\Scripts\pytest.exe -q`: **139 passed, 2 skipped** (both opt-in provider smokes). Added red/green feedback regression, reason/cue compilation and no-invention/no-truncation checks, plus four mocked BFS repair/delivery journeys proving no pre-delivery commit and stable IDs on highlight continuation.
+- API Ruff lint/format and `python -m app.export_contracts --check`: **passed**; seven canonical exports unchanged.
+- Root `npm test`: **104 passed**. `npm run typecheck` and `npm run lint`: **passed**. Frontend code did not change; build was not rerun for this backend fix (the prior provider-switch build passed).
+- Live service investigation delivered two BFS steps with seven then five commands before the final adapter refinement. A Fireworks comparison accepted its first five-command step but rejected a duplicate visual in continuation; this remains a quality limitation, not evidence of a full lesson.
+- **Final cold-start Chromium checks, exact reported question, default Hinglish:** two separate fresh sessions both reached ready and delivered to the existing renderer, producing **12 and 1 SVG objects** respectively. First session's subsequent generation returned **HTTP 429** after the live investigation burst; second session had no turn error during the check. This is initial Ask/delivery evidence, not a reliability benchmark or complete BFS acceptance.
+- Earlier browser failures during refinement and the stalled-reload/session-reset issue are not counted as passing. No credentials or runtime/provider response artifacts were committed. Scoped project Prettier and `git -c core.safecrlf=false diff --check`: **passed**. Unrelated installed skill formatting was left untouched.
+
+Remaining limitations: model content, diagram usefulness, duplicate visuals and full queue/visited-node progression still require live acceptance. Provider rate limits and invalid output can still end a turn visibly after the existing bounded budget. The rejected candidate stays only in the current request's repair conversation; it is not logged, persisted or returned to the browser. No new dependencies, speech, scheduling, PDF or infrastructure work was added.
+
+Exact next task: verify a complete live BFS lesson through queue/visited-node updates and contextual highlights on the same diagram, including a focused comprehension check.
+
+## M2.1 OpenRouter Nemotron provider switch - current task
+
+Implemented the user's explicit provider selection: live teaching now defaults to OpenRouter `nvidia/nemotron-3.5-lightning` using the existing root `.env` server-only `OPENROUTER_API_KEY`. Root credentials were not edited or printed. `TEACHING_PROVIDER=gemini` retains the legacy adapter explicitly; fixture mode remains labeled/keyless. No silent provider/model/free-tier fallback, new dependencies or later milestone features were added.
+
+The OpenRouter adapter reuses the existing teacher prompt, canonical command union, quality/reducer validation, one repair budget, retained worker slots and session/turn lifecycle. Added bounded chat-completion parsing, incomplete/refusal rejection and sanitized actionable HTTP/account/credit errors. The frontend Live label is provider-neutral. Configuration examples, evaluator selection, README, architecture, roadmap and D25 now document the switch.
+
+Actual live investigation: outbound calls in the default tool sandbox failed with WinError 10013, so authorized verification ran outside that socket restriction. OpenRouter accepted the existing key/model. Initial generations were incomplete or failed cue validation, including empty cues, mismatched operation indices and absent phrases. Disabled optional reasoning and supplied required cue/intent generation fields plus a complete tested canonical-command example. Subsequent live service smoke passed; no invalid plan was published or guessed into validity.
+
+### Verification for this provider switch
+
+- API `.\.venv\Scripts\pytest.exe -q`: **131 passed, 2 skipped**; both provider live smokes are opt-in.
+- API `RUN_OPENROUTER_SMOKE=1` and `pytest tests/test_openrouter.py -k optional_live -q -p no:cacheprovider`: **1 passed, 17 deselected**, using the real model/key and an authored English binary-search question. Earlier failures informed the documented prompt fixes; this is not a stability benchmark.
+- Actual Chromium check against local production frontend/API: **Start session -> Ask -> Show next segment** produced one ready validated segment, one drawing action and one rendered SVG object, with no turn error. A separate page check confirmed the Live teaching label. The initial browser attempt found stopped local servers; task-owned local servers were then started for verification.
+- Root `npm test`: **104 passed**; `npm run typecheck`, `npm run lint`, `npm run build`: **passed**.
+- API Ruff lint/format: **passed**, 27 Python files; one import-order issue was fixed and lint rerun. `python -m app.export_contracts --check`: **passed**, unchanged canonical schemas.
+- Scoped project Prettier and `git -c core.safecrlf=false diff --check`: **passed**. The known unrelated installed-skill formatting issue was not changed. No new full fixture browser-suite run was needed for this transport-only switch; prior fixture browser evidence remains historical.
+
+Limitations: one accepted service segment and one rendered browser action establish basic live integration only. The visual may still be simplistic; full lessons, reliable continuation/contextual reuse, all eight evaluation questions and Hindi/Hinglish quality have not been accepted live. Invalid output can still exhaust the single repair and show a retryable failure. No voice/scheduling/PDF behavior was implemented. Legacy Gemini live access was not tested.
+
+Exact next task: run the existing eight-question evaluation against OpenRouter Nemotron, inspect complete lesson continuations/reused IDs and conduct the documented human conceptual/multilingual review. Refine only failures observed there before claiming broad M2 live acceptance or starting M3.
+
+The sections below retain earlier task evidence; older statements about absent Gemini credentials and unpaid-only verification are historical and superseded by this provider switch.
+
+## M2.1 visual teaching coherence — current task
+
+**Implemented and verified offline: explicit visual intent, delivered prerequisite coverage, speech/label guidance, bounded quality validation and specific repair feedback. Live Gemini comparison remains blocked by absent key/model.** Existing uncommitted work and unrelated skill files were preserved. No dependency, infrastructure, multi-agent orchestration, fine-tuning, paid call or deployment was added.
+
+Review findings: existing examples already had valid incremental action sequences, object reuse and matching published cues. They lacked explicit narrated-purpose links; the gradient axis caption exceeded the new 12-word label criterion; repair feedback was generic and the context glossary was unrelated to some topics. The prompt/fixtures now explain why each visual batch helps before drawing it, preserve technical terms, work through examples progressively and prefer existing-object highlights/updates.
+
+Added optional `TeachingStep` metadata with a concept ID, declared prerequisites and an exact narration span explaining the visual purpose. Context adds topic-specific `teachingFocus` and `introducedConceptIds`, derived only from acknowledged tutor segments in the current lesson. This is tutor coverage, **not** learner mastery. Five authored sequences support current demo topics; other topics remain model-planned with delivered declared prerequisites.
+
+Model-generated visual segments now require explicit matching cues/purpose. Teaching policy rejects missing or out-of-order triggers, duplicate semantic visuals, long board paragraphs, oversized equations, obvious speech markup and skipped declared prerequisites. Existing reducer/schema validation still handles references, actions, geometry, revisions, ownership and provenance. Repair feedback now provides sanitized code/path/hint for a single retry; invalid attempts never publish or commit. Legacy M2 payloads and the M1 whiteboard remain compatible.
+
+### Evaluation and actual verification
+
+The eight-question authored dataset and frozen before/after fixture reports are under `fixtures/evaluation/`. The actual session/delivery evaluation found **0/8 → 8/8 cases passing all newly defined automated criteria**. The baseline failures were explicit purpose coverage in eight cases and a long label in one; existing action order/reuse/cue/terminology checks already passed. This is an offline contract/content comparison, **not** a measured live-model quality improvement. See [docs/teaching-evaluation.md](docs/teaching-evaluation.md) for per-criterion counts, provenance, commands and human-review limitations.
+
+| Check                                                                                          | Actual result                                                                 |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| API `python -m app.evaluate_teaching --output ../../fixtures/evaluation/teaching-refined.json` | **8/8 fixture cases pass**, prompt version visual-coherence-1                 |
+| API `.\.venv\Scripts\python.exe -m pytest -q`                                                  | **114 passed, 1 skipped** (opt-in live smoke)                                 |
+| Root `npm test`                                                                                | **104 passed**, seven files                                                   |
+| Root `npm run test:e2e`, fixture API 8000 / Next dev 3001                                      | **15 passed**, Chromium                                                       |
+| Root `npm run typecheck`, `npm run lint`, `npm run build`                                      | Passed                                                                        |
+| API Ruff lint / format check                                                                   | Passed, 25 Python files                                                       |
+| API `python -m app.export_contracts --check`                                                   | Passed, seven exports; Pydantic/Zod shared fixtures cover new intent spans    |
+| Scoped project Prettier and `git -c core.safecrlf=false diff --check`                          | Passed                                                                        |
+| Root `npm run format:check`                                                                    | Existing unrelated installed skill formatting failures remain; left untouched |
+
+Tests exercise actionable repairs for unknown references, unsupported/destructive commands, missing/mismatched triggers, duplicates, paragraphs, skipped prerequisites and speech markup, plus bounded retry exhaustion. The actual delivery test verifies that publishing a queued concept does not advance prerequisite coverage. Initial lint/format issues from new code were corrected before final checks. The existing session/board/rendering/browser regressions remain passing.
+
+### Remaining limitations and exact next task
+
+Presence-only checks show GEMINI_API_KEY and GEMINI_MODEL absent. No real model generations or before/after live prompt comparison were possible. The added prompt version, fixture evaluation and mocked repair tests do not establish live quality, model schema compatibility, pronunciation or comprehension. Exact purpose/trigger spans can still be semantically poor, declared prerequisites can omit real dependencies, and brief-label/markup rules are heuristics. Unknown-topic curricula, mathematical correctness, layout quality and multilingual naturalness require human evaluation. No audio or later milestone behavior was implemented.
+
+**Exact next task: configure server-only Gemini key/model, run `python -m app.evaluate_teaching --mode live` against the same eight-question dataset, inspect every failed criterion and the separate human-review checklist in all three languages, then revise the prompt from those actual model failures before starting M3.** Save only safe summaries locally; never commit credentials/private provider data. D24 records the changes and tradeoffs.
+
+## M2.1 — original AI Teaching Engine requirements aligned
+
+**Current implementation: M2.1 interactive text teaching protocol delivered; mocked/fixture/browser acceptance verified. Live Gemini quality/account/schema compatibility remains unverified.** This section supersedes the earlier narrower M2 handoff below. Existing uncommitted semantic/M2 work and unrelated installed skills were preserved. No application dependencies or infrastructure changed; no paid provider call, commit or deployment was performed.
+
+The original requirements are implemented through the existing `/sessions/{sid}/turns` and text-delivery API, rather than a second lesson endpoint. Added lesson ID/topic/objectives/optional outline, segment lesson/turn IDs, phrase cues linked to existing command indices, existing-object/source references, comprehension checks, optional evidence-backed understanding updates and continuation status. Pydantic, TypeScript/Zod and versioned exports share the existing DrawingCommand/BoardDocument/layout definitions. Legacy envelopes still validate with additive defaults.
+
+TeachingContext now includes the current **committed rendered scene**, layout/semantics, student question or transcript text, lesson/topic, recent history, completed acknowledged segments, self-reported proficiency, explanation language, English terminology language, pace, concepts/misconceptions and bounded optional caller-provided excerpts. Queued operations are excluded. A dedicated Gemini system instruction describes progressive teaching, diagram reuse, regional-language terminology, difficulty/checks, visual counterexamples, reference clarification, no executable code and no invented citations. Structured output now contains the actual command array, not an encoded JSON string; one bounded validation repair remains.
+
+| Original M2.1 scenario           | Verified evidence                                                                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Binary search in Hinglish        | Three mocked-Gemini/API segments; sorted array → midpoint → target; actual browser rendering with stable IDs and contextual follow-up.                                              |
+| Step-by-step Pythagorean theorem | Triangle/side labels → rule → numerical equation; shared renderer/KaTeX, without an upfront complete illustration.                                                                  |
+| TCP congestion control           | Simplified exponential-to-linear curve update on the same function object; semantic description resolves and highlights that same ID afterward.                                     |
+| Gradient descent analogy         | Quadratic loss valley plus downhill walker; move existing iterate and update its registered connector. This is an analogy, not an optimizer/simulator.                              |
+| Contextual diagram question      | Delivered history/completed segments and current topic/scene reach the mocked adapter; follow-up reuses existing objects and lesson ID.                                             |
+| Highlight by spoken description  | Text/transcript phrase “curve showing congestion window” resolves a real semantic ID; no speech recognition is claimed.                                                             |
+| Misconception correction         | Existing binary-tree rubric adds a visible zero-child leaf counterexample. Separate mocked check replies demonstrate quote-linked provisional model assessments and later revision. |
+
+The frontend displays lesson objectives/outline, starting level, optional topic, delivered comprehension-check reply controls, provided-source labels and provisional model assessments. It continues using the existing Zustand board and renderer. A serialization regression discovered during verification was corrected: omitted command metadata stays omitted through publication/API serialization, so geometry updates preserve semantic meaning instead of clearing it via expanded null defaults.
+
+### Actual verification for M2.1
+
+| Directory | Command/check                                                                               | Result                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Root      | `npm test`                                                                                  | **104 passed**, seven files                                                                               |
+| Root      | `npm run typecheck`                                                                         | Passed                                                                                                    |
+| Root      | `npm run lint`                                                                              | Passed, zero warnings                                                                                     |
+| Root      | `npm run build`                                                                             | Passed                                                                                                    |
+| Root      | `npm run test:e2e` with `E2E_BASE_URL=http://127.0.0.1:3000` and workspace Playwright cache | **15 passed**, Chromium; four new progressive renderer journeys plus prior regressions                    |
+| API       | `.\.venv\Scripts\python.exe -m pytest -q`                                                   | **101 passed, 1 skipped**; the skipped test is the explicit opt-in live Gemini smoke                      |
+| API       | `.\.venv\Scripts\ruff.exe check .` and `format --check .`                                   | Passed; 22 files formatted                                                                                |
+| API       | `.\.venv\Scripts\python.exe -m app.export_contracts --check`                                | Passed; seven canonical exports including TeachingContext                                                 |
+| Root      | `npm run format:check`                                                                      | Fails on unrelated installed skill files; scoped project formatting passes. Those files remain untouched. |
+| Root      | `git -c core.safecrlf=false diff --check`                                                   | Passed                                                                                                    |
+
+Mocks exercise the real Gemini adapter, Pydantic validation, routes and reducers; they do not establish generated teaching quality. Shared valid/invalid M2.1 plan/context fixtures cover cue phrases/coverage, completion, references, sources and language/proficiency bounds across Python and Zod. Rejection tests prove unknown IDs, invented citations, fabricated quotes, tutor-message evidence, unlinked answers and invalid cues cannot publish or commit. Completed response parsing ignores thought/tool output and rejects incomplete/failed envelopes. Existing legacy, semantic, layout and renderer checks remain passing.
+
+The initial new-scene layout test detected a side-label overlap and was corrected through fixture placement before acceptance. Early mocked transport tests exposed optional-default metadata clearing; fixed at serialization boundaries, then the full suites passed. A second Next dev launch found an already-running user server on 3000; that server was preserved and used for browser checks. A task-owned fixture API ran on 8000. No unrelated process was stopped.
+
+### Remaining limitations and exact next task
+
+Both **GEMINI_API_KEY and GEMINI_MODEL remain absent**, verified by presence booleans only. The live test intentionally skips without `RUN_GEMINI_SMOKE=1` plus credentials/model. The full constrained drawing/layout union may hit provider schema complexity limits; actual account/model support, geometry quality, multilingual teaching and live latency/cost need evidence. No silent fixture fallback is implemented.
+
+Demo lessons and follow-up branches are authored examples, not arbitrary-question understanding. Deterministic description matching is bounded label/role/text matching and clarifies ties; broader live language interpretation is unverified. Model understanding estimates require explicit delivered-check replies and literal student quotes, and remain provisional/revisable rather than independently proven correctness. Provided excerpt citations validate document/page/chunk labels only; source authenticity and faithfulness are not established. PDF parsing/retrieval remains M6. Raw model drawings are bounded/validated but not automatically laid out. Voice synthesis/capture, phrase-to-audio alignment, interruption scheduling/reconciliation and M3+ remain unimplemented. Sessions remain ephemeral and single-process.
+
+**Exact next task: configure server-only GEMINI_API_KEY/GEMINI_MODEL and explicitly run the M2.1 live smoke test, then review the seven scenario outputs and English/Hindi/Hinglish quality against the same validation/rendering gates before starting M3.** From `apps/api`, use `$env:RUN_GEMINI_SMOKE='1'; .\.venv\Scripts\python.exe -m pytest tests/test_teaching_m21.py::test_optional_live_gemini_smoke -q`; remove the flag afterward. The test uses safe authored input and does not save provider payloads.
+
+See D23, ARCHITECTURE's M2.1 protocol section and ROADMAP for the implemented boundaries. All sections below are earlier task evidence.
+
+## Historical M2 development — text teaching delivered, live verification pending
+
+**Current status: M2 implementation and keyless acceptance delivered. M2 live Gemini compatibility remains unverified; M3–M9 have not started.** This section supersedes the historical handoff below. The user authorized the next incomplete milestone; inspection confirmed M0/M1/layout/semantic code and the existing uncommitted refinement. Those changes were preserved. No application dependencies, deployment, commits or paid provider calls were added/performed. Unrelated `.agents/skills` and `skills-lock.json` appeared during this task and were left untouched.
+
+Delivered:
+
+- Bounded, single-process FastAPI session/turn resources, preferences, question/status polling and ordered whole-text-segment delivery. Locks, UUID retries, revisions/epochs, scoped turn lookup, admission limits and expiry are executable. Polling never counts as delivery or renews idle retention.
+- One next validated short segment at a time. Future board operations remain projected until the client acknowledges the server manifest. Final delivery releases the turn. Existing reducers, board schemas, SVG renderer and Zustand board store are reused; create aliases/command IDs are reserved before publication.
+- Explicit Demo/Live classroom with Hindi/Hinglish/English preferences, binary-tree/Pythagoras examples, delivered transcript/checks, stored pace/caption preferences, recovery and start-fresh controls. No audio or timing claim. Tree fixture geometry is authored through existing layout helpers; its provenance is regression-tested.
+- Bounded explain/highlight/remove intents for left node, second equation and right subtree. Clarify missing/tied targets, disconnected/cyclic/multi-parent hierarchies, protected ownership and oversized target sets. Enumerate subtree nodes and explicit attached edges/labels before erase. Identity remains stable.
+- Student-message-linked binary-tree misconception rubric: a disclosed wrong claim triggers targeted remediation/check and developing/weak/suspected state; explicit corrected reasoning revises it to demonstrated/dismissed with both evidence IDs. The same evidence gate applies in live mode. Arbitrary provider mastery assertions, tutor output, silence and language preference cannot establish learner evidence.
+- Gemini structured-output REST adapter, one application-validation repair, bounded timeouts/actual transport slots, sanitized errors and no fixture fallback. Server-only optional key/model settings; no default model/account compatibility claim. Canonical session/turn/segment-plan JSON Schemas, explicit Zod counterparts and shared valid/invalid fixtures.
+
+### Verification from this task
+
+| Directory | Command/check                                                                             | Actual result                                                           |
+| --------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Root      | `npm test`                                                                                | **102 passed**, six files                                               |
+| Root      | `npm run typecheck`                                                                       | Passed                                                                  |
+| Root      | `npm run lint`                                                                            | Passed, zero warnings                                                   |
+| Root      | `npm run build`                                                                           | Passed                                                                  |
+| Root      | `npm run format:check`                                                                    | Fails on 20 unrelated new skill files; scoped project formatting passes |
+| Root      | `npm run test:e2e` with E2E_BASE_URL=http://127.0.0.1:3001 and workspace Playwright cache | **11 passed**, Chromium development journey and all prior regressions   |
+| API       | `.\.venv\Scripts\python.exe -m pytest -q`                                                 | **81 passed**                                                           |
+| API       | `.\.venv\Scripts\ruff.exe check .` / `format --check .`                                   | Passed                                                                  |
+| API       | `.\.venv\Scripts\python.exe -m app.export_contracts --check`                              | Passed, all six canonical exports                                       |
+
+Acceptance evidence includes incremental availability before later generation, no projected-state commits on polling, delivery idempotence/order/stale rejection, semantic target safety and ID preservation, bilingual fixture output, isolated/revisable learner evidence, capacity/expiry/late-work guards, body/question bounds, mocked provider repair/failure behavior, and an actual browser journey through teaching/removal/remediation/correction. Provider transport tests use mocks, never secrets. No fresh dependency installation, microphone, speech, audio alignment, provider latency/cost, PDF retrieval, production browser exposure or deployment was verified.
+
+Intermediate failures were corrected: Vitest needed relative feature imports; a newly added backend test lacked its Delivery import; the first root npm development-port command forwarded the argument incorrectly. No acceptance result is based on those failed attempts. Repository-wide Prettier reports 20 unrelated newly appeared skill files; these were not reformatted. Scoped application/docs/fixture formatting passed. Initial Get-NetTCPConnection inventory was denied; netstat and known task-owned process IDs were used instead. Build/dev may regenerate next-env.d.ts; the final build restores its production type references.
+
+### Limitations and exact next task
+
+Local configuration presence was checked without printing values: **GEMINI_API_KEY absent; GEMINI_MODEL absent**. Live request/response shape, account/model/schema compatibility, model-generated geometry, bilingual quality and pronunciation have no live evidence. M2 is not declared fully verified. Demo questions are keyword-selected topics and disclosed exact-answer branches, not arbitrary understanding. Reference vocabulary is English and intentionally narrow; missing semantics/ambiguous trees clarify. Only the binary-tree check has learner inference; broader assessment is not implemented. Pace/caption settings are preferences only until M3. Sessions are single-process and lost on restart; reload starts a new session. Text acknowledgement commits whole segments and does not implement M5 partial-playback reconciliation. The API is for the controlled local demo, not authenticated public deployment.
+
+**Exact next task: configure an account-supported GEMINI_MODEL and server-only GEMINI_API_KEY, then run a bounded M2 live compatibility/quality check in English, Hindi and Hinglish, including application validation/repair and delivered-state behavior; record actual responses and sanitized failures without retaining student/private data.** Do not start M3 until this M2 evidence gap is resolved or explicitly accepted. No credential contents should enter version control/logs. Sarvam/ElevenLabs/audio/PDF/simulation work remains untouched.
+
+Contract/decision details are in ARCHITECTURE's implemented M2 slice and D22. Historical evidence below describes earlier tasks, not current availability.
+
+## Historical independent-session handoff — 2026-11-28
+
+**Current milestone: completed M0/M1, layout extension and semantic readiness (the user's baseline through Prompt 1.2). M2 is next and has not started.** This handoff changes documentation only. The sections below retain implementation evidence; checks re-run for this handoff are distinguished here.
+
+### Completed and partially completed tasks
+
+Completed: initialization, health/proxy/environment setup, all 13 drawing commands, safe SVG/KaTeX/function plotting, pan/zoom, cosmetic animations, Zustand snapshots, lightweight diagram layout, shared Python/TypeScript reducers and optional semantic metadata. Details and earlier acceptance evidence follow below.
+
+No scoped whiteboard/layout/semantic acceptance item is blocked. Broader requirements have foundations only:
+
+| Requirement                    | Existing foundation                                                   | Remaining work                                                                    |
+| ------------------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Semantic diagram references    | IDs, geometry/order, labels/roles, directed links and layout topology | M2 resolver, clarification, hierarchy/cycle checks and safe destructive targets   |
+| Keyless teaching demonstration | Fixture health and provider-free playground                           | M2 teaching/adaptive branches, M3 sample audio, M4 scheduling and M5 interruption |
+| Progressive teaching           | Cosmetic stroke/reveal animations                                     | Incremental planner and actual audio-clock synchronization/cancellation           |
+| Session authority              | Reference reducer, snapshots and revisions                            | M2 REST in-memory session/turn foundation; M5 applied-prefix reconciliation       |
+| Multilingual accessibility     | Latin/Devanagari fonts, keyboard viewport controls, reduced motion    | Bilingual generation, captions, pace/language preferences and voice commands      |
+| Adaptive understanding         | Documented evidence/revision proposals                                | Learner-state runtime, evidence-linked updates and remediation tests              |
+
+### Important files created or modified
+
+Four semantic-readiness files are new and currently untracked: `apps/web/src/features/board/semantics.ts`, its `semantics.test.ts`, `apps/api/tests/test_semantics.py`, and `fixtures/board/semantics.json`. They contain schema/reference/pruning helpers, 15 frontend/13 backend cases and shared multilingual valid/invalid data. Include them with the related schema/reducer commit.
+
+Modified source: frontend board `schema.ts`/`reducer.ts`; backend `app/schemas/board.py`/`app/board/reducer.py`. Modified exports: `contracts/drawing-command.v1.schema.json` and `board-document.v1.schema.json`. Version `1.0` is retained for additive optional metadata; strict older consumers must update schemas. No dependency or renderer/layout rewrite was needed.
+
+Related documentation changes: AGENTS, PROJECT, ARCHITECTURE, ROADMAP, DECISIONS, PROGRESS, README and `docs/whiteboard.md`. This handoff additionally corrects obsolete Git status and README's stale claim that Qdrant configuration arrives at M6.
+
+Navigation: board `store.ts` owns snapshots; `whiteboard.tsx`/`object-view.tsx` render; `layout.ts`, `layout-geometry.ts`, `layout-schema.ts`, `layout-examples.ts` and `layout-inspector.tsx` implement layout. See `docs/diagram-layout.md`. Backend `main.py`/`config.py`/`api/health.py`, frontend `next.config.ts` and root `playwright.config.ts` define runtime/test boundaries. `app/export_contracts.py` checks schemas; lockfiles are root `package-lock.json` and `apps/api/uv.lock`.
+
+### Commands and results re-run during handoff
+
+These commands completed successfully on 2026-11-28 with existing installed dependencies. Backend commands ran from `apps/api`.
+
+| Directory | Exact command                                                | Result                              |
+| --------- | ------------------------------------------------------------ | ----------------------------------- |
+| Root      | `npm test`                                                   | **96 passed**, four files           |
+| Root      | `npm run typecheck`                                          | Passed                              |
+| Root      | `npm run lint`                                               | Passed, zero warnings               |
+| API       | `.\.venv\Scripts\python.exe -m pytest`                       | **59 passed**                       |
+| API       | `.\.venv\Scripts\ruff.exe check .`                           | Passed                              |
+| API       | `.\.venv\Scripts\ruff.exe format --check .`                  | Passed, 14 files already formatted  |
+| API       | `.\.venv\Scripts\python.exe -m app.export_contracts --check` | All exported schemas match Pydantic |
+
+Build and 10 browser regressions passed during semantic readiness, **not re-run for this documentation-only handoff**. Production/visual results below are historical evidence. No fresh install, provider call, deployment or publication was performed. README contains equivalent locked uv commands. After editing, `npx prettier --write PROGRESS.md ROADMAP.md DECISIONS.md README.md`, `npm run format:check` and `git -c core.safecrlf=false diff --check` passed. An initial attempt to run an editing script via bare `python` failed because it is not on PATH; the backend virtual-environment executable was used instead. No files were changed by the failed attempt.
+
+### Known limitations and unresolved decisions
+
+No known failing regression or scoped blocker. Existing rendering/layout limitations are detailed below. Semantic relationships may contain cycles or contradictory hierarchy: schema validity does not prove a tree. Natural-language resolution, cascade deletion, learner runtime and a complete keyless teaching demo do not exist. Passing suites do not establish every possible cross-language edge case.
+
+M2 must finalize executable session/turn/segment/learner-update contracts, including acknowledgement of text-only delivery before audio exists. Keep committed/projected state distinct and preserve M5's reconciliation boundary. Bound ambiguity/ownership checks and context projection. Choose Gemini model/schema subset/SDK using current official docs; live access and quality remain unverified.
+
+M3 must select Sarvam model/mode, ElevenLabs model/voice, codec, duration tooling and mixed-script original/normalized alignment mapping, then verify playback/pace. M6 must test bilingual retrieval over English chunks before considering optional in-memory embeddings. PyMuPDF licensing suitability remains a setup/release review item. Audio provenance, terminology/pronunciation, latency/spend and hosting/access/HTTPS also need evidence. Architecture numeric limits are proposals, not measured guarantees. See D09, D13–D14 and D19–D21.
+
+Qdrant, authentication, persistent databases and advanced drawing assessment are deliberately deferred, not missing prerequisites. Simulations are optional. This handoff introduces no new runtime architecture decision.
+
+### Context not obvious from source
+
+- The hackathon positioning is user-supplied; submission rules were not independently verified. Hindi/Hinglish explanations retain English examination terms. English fluency is not conceptual evidence.
+- Adaptation/misconceptions are now core and session-local. Tutor output or silence cannot establish understanding; updates require student-message/check evidence.
+- Batches validate after each operation and commit atomically. Create targets before adding semantic links via updates; later creation cannot rescue a forward reference.
+- Semantic updates replace the complete value. Omission preserves, explicit null clears. Deletion can increment survivor revisions through pruning: simulate the sequence before assigning later expectedRevision values.
+- Existing snapshots carry geometry/layout/meaning. Project bounded agent context at M2 without UI animation/viewport or unnecessary journal; do not infer subtree topology from proximity or invent legacy semantics.
+- Python validates/preserves/prunes layout; placement/intersection calculations are TypeScript-only. Raw moves do not rerun layout or reconnect edges; use explicit helpers.
+- FastAPI registers only `GET /api/v1/health` as an application API. Teaching/session/audio examples in ARCHITECTURE and reserved feature directories are plans. APP_MODE=live is a configuration value, not an integration claim.
+- Root `.env` is ignored and shared by both apps. Only mode/origins/internal URL are configured; do not overwrite existing configuration. Restart apps after changes, rebuild production for changed rewrite destinations; CORS currently allows GET only.
+- Playwright requires separately started apps. Prior ports 3001/8000/3002 are historical, not verified active processes here; README defaults to frontend 3000. Do not terminate unrelated listeners. Keep the workspace `.cache/playwright` path and unset E2E_PRODUCTION for development tests.
+- Future session/learner/PDF memory assumes one API process and is lost on restart. Multiworker/serverless hosting requires a new storage decision.
+
+### Git review and commit guidance
+
+Git is now available with baseline **3277014 (`whiteboard done`)**. Earlier Git-unavailable reports below are superseded. Reviewed status including untracked files, diff statistics/source changes, whitespace, log, staged names, tracked environment filenames and ignore coverage. Pending changes comprise semantic source/tests/fixture/contracts plus scope/handoff docs; no later milestone functionality.
+
+Nothing is staged (`git diff --cached --name-only` is empty). Only `.env.example` matches tracked `.env` patterns. `git check-ignore` confirms `.env`, `.data`, `.cache`, `apps/api/.venv` and node_modules are ignored. No credentials or unrelated files were staged; no commit or initialization was performed. LF-to-CRLF notices reflect local Git configuration, not whitespace failures. This review is not a full secret audit.
+
+Suggested commit for the entire pending refinement: **`feat(board): add semantic metadata and document adaptive MVP handoff`**. Include the four untracked semantic files with schema/reducer/export changes and related docs; review explicit paths before staging.
+
+### Exact next implementation task
+
+**When explicitly requested, implement M2 — Incremental bilingual adaptive teaching engine.** Start with a bounded fixture-first REST text-question session/turn slice and shared versioned Pydantic/Zod contracts, reusing existing DrawingCommand/BoardDocument/reducers. Produce one validated short next segment, separate committed/projected context, label demo output and test reference ambiguity plus evidence-linked learner updates. Then finish M2's Gemini adapter, bounded spatial/ordinal/topological resolution and scripted misconception-remediation acceptance cases in ROADMAP.
+
+Annotate relevant teaching objects; preserve English terms within Hindi/Hinglish teaching. Exclude STT/TTS, audio scheduling, M5 audio-prefix reconciliation, PDFs, optional simulations and assessment. This handoff itself does not authorize starting M2.
+
+## Previous implementation state and evidence
+
+Latest authorized task: **Bharat / Inclusive Education readiness audit complete**. The user identifies the completed baseline as through Prompt 1.2 (M0/M1 and layout in repository milestone names). Only minimal semantic metadata/serialization support was added; M2 and later teaching milestones remain unstarted.
+
+### Audit findings and changes
+
+- Already present: stable IDs/tombstones, geometry and creation order, object/board revisions, author/sourceTurnId, groups, contained labels, connector topology, strict commands, deterministic SVG/KaTeX/plots and full JSON snapshots.
+- Missing: object-level semantic meaning. A circle's geometric kind is not a conceptual role, and a separate visible text object is not necessarily its semantic label.
+- Implemented optional `semantic: {label,role,relationships?}` on existing create/object/update schemas in Zod/Pydantic. Nonblank labels support Hindi/English; roles are bounded slugs; directed links have an allowlisted type and active target ID. No new command family, store, renderer, layout algorithm or serialization service was needed.
+- Geometry/style moves and snapshots preserve semantic fields. Metadata-only update increments ordinary revisions; omission preserves meaning and explicit null clears it. Unknown/self/duplicate links are rejected atomically.
+- Erase/clear prune stale active links and increment affected survivor object revisions once per command, preserving geometry/identity/source. No subtree resolver or cascade-delete action was implemented.
+- Legacy fixtures and metadata-free snapshots still pass the original regressions. The shared `fixtures/board/semantics.json` verifies labels, roles, topology, equation ordering and invalid input across languages.
+
+### Semantic-readiness verification (previous implementation task)
+
+| Command/check                                | Result                                                      |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| `npm test`                                   | **96 passed**: existing 81 plus 15 semantic readiness cases |
+| API `python -m pytest`                       | **59 passed**: existing 46 plus 13 semantic readiness cases |
+| `npm run test:e2e`, development port 3001    | **10 passed**: existing engine/layout/browser regressions   |
+| `npm run typecheck`, `npm run build`         | Passed                                                      |
+| `npm run lint`, `npm run format:check`       | Passed                                                      |
+| API `ruff check .`, `ruff format --check .`  | Passed                                                      |
+| API `python -m app.export_contracts --check` | Passed: canonical drawing/object metadata exports updated   |
+
+Backend commands ran from `apps/api` using its existing virtual environment; README's equivalent locked uv commands remain valid. No provider calls, package additions or deployment were performed. Git was reported unavailable during that earlier task; the successful Git review in the handoff above supersedes that report. No Git initialization was performed during this handoff.
+
+### Refined scope and unimplemented behavior
+
+PROJECT/ARCHITECTURE/ROADMAP/DECISIONS now prioritize native-language conceptual access to English-medium resources, incremental teaching, English academic terminology, evidence-based adaptation and accessibility. Adaptive understanding/weak-concept/misconception tracking is core planned M2–M5 work; it is **not implemented by this task**. PDF grounding is planned in session memory, with Qdrant/authentication/persistent user databases deferred. Simulations are optional after core reliability, and advanced drawing assessment is deferred.
+
+Semantic/voice reference resolution (“left node”, “second equation”, “right subtree”), bilingual generation, learner-state updates, captions/pace controls, spoken commands and turn-safe interruptions remain future milestones. The current fixture health/playground is provider-free; a finished, clearly labeled keyless teaching/audio/adaptive demonstration is still planned at M2–M5. Semantic labels are descriptive, not proof of a valid hierarchy; future destructive traversal must validate topology/ambiguity/ownership and account for deletion-driven revisions.
+
+No unresolved readiness blocker remains. Remaining assumptions are in DECISIONS: provider/model/voice access, mixed-script alignment, pace behavior, cross-language PDF retrieval and hosting/spending. Exact next milestone is **M2 — incremental bilingual adaptive teaching engine**, only when explicitly requested.
+
+## Previous task — diagram layout evidence
+
+Previous completed task: **lightweight diagram layout extension complete**. Existing drawing commands are preserved; M2 and later milestones remain unstarted. The development playground now has five additional Layout examples (flowchart, binary tree, array, geometric figure and neural network), live diagnostics and a bounds overlay.
 
 Delivered painted bounds (including strokes/arrowheads), shape-aware overlap/containment checks, explicit intentional-overlap reasons, flat groups, horizontal/vertical placement, alignment, translation-to-fit, contained labels and labeled boundary arrows. Group movement emits ordinary move/update commands and refreshes registered connectors. Oversized/blocked layouts fail clearly. Text wrapping is shared with the renderer and measured approximately; no large graph framework or new dependency was introduced.
 
@@ -63,22 +438,22 @@ Manual visual evidence: full completed screenshots of all three diagrams were in
 
 Verification fixes: internal navigation switched to Next Link for lint compliance; playground controls/editors are disabled until hydration to prevent early edits mixing with server-rendered textarea content; browser assertions scope out Next's route-announcer alert and parse CSS stroke offsets correctly. Invalid/nonfinite arithmetic intermediates propagate consistently as gaps in both implementations.
 
-All M1 acceptance criteria have evidence above. No unresolved M1 blocker remains. No git repository was present, so git diff/status was unavailable; no commits were made.
+All M1 acceptance criteria have evidence above. No unresolved M1 blocker remains. Git was reported unavailable during the original task; it is available at this handoff. No commits were made by this task.
 
 ## Milestone status
 
-| Milestone                 | Status      | Next dependency                                                   |
-| ------------------------- | ----------- | ----------------------------------------------------------------- |
-| M0 Initialization         | Complete    | M0 regression checks remain passing                               |
-| M1 Whiteboard             | Complete    | Engine/command documentation in docs/whiteboard.md                |
-| M2 Teaching engine        | Not started | Explicit request; use M1 contracts; Gemini access for live checks |
-| M3 Voice                  | Not started | Sarvam/ElevenLabs models, codec and alignment evidence            |
-| M4 Synchronization        | Not started | Audio-driven scheduling and animation adaptation                  |
-| M5 Interruptions/sessions | Not started | Authoritative session state and applied-prefix reconciliation     |
-| M6 PDF RAG                | Not started | Embeddings and Qdrant                                             |
-| M7 Simulations            | Not started | Registered deterministic simulations and session mutation rules   |
-| M8 Student interaction    | Not started | Pointer/freehand capture, selection and feedback                  |
-| M9 Polish/deployment      | Not started | Release scope and hosting/access decisions                        |
+| Milestone                 | Status            | Next dependency                                                                                 |
+| ------------------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| M0 Initialization         | Complete          | M0 regression checks remain passing                                                             |
+| M1 Whiteboard             | Complete          | Engine/command documentation in docs/whiteboard.md                                              |
+| M2 Teaching engine        | Not started       | Explicit request; incremental bilingual planning, semantic references and core learner evidence |
+| M3 Voice                  | Not started       | Sarvam/ElevenLabs models, codec and alignment evidence                                          |
+| M4 Synchronization        | Not started       | Audio-driven scheduling and animation adaptation                                                |
+| M5 Interruptions/sessions | Not started       | Authoritative session state and applied-prefix reconciliation                                   |
+| M6 PDF grounding          | Not started       | PyMuPDF and session-scoped in-memory retrieval; no Qdrant prerequisite                          |
+| M7 Simulations            | Optional/deferred | Only after core teaching reliability and an explicit request                                    |
+| M8 Student assessment     | Deferred          | Advanced drawing/handwriting assessment is outside MVP                                          |
+| M9 Polish/deployment      | Not started       | Release scope and hosting/access decisions                                                      |
 
 ## Current limits and unresolved future decisions
 
@@ -90,15 +465,15 @@ All M1 acceptance criteria have evidence above. No unresolved M1 blocker remains
 - Browser evidence is Chromium; other-browser foreignObject/font/animation behavior remains untested.
 - No student drawing tools, selection handles, simulations, live providers, speech alignment, PDF ingestion or deployment are implemented.
 
-Provider models/voices, mixed-script speech alignment, audio duration probe, embeddings, spending cap, student-work vision strategy and hosting remain open in `DECISIONS.md`. The M1 user request explicitly expanded the initial grammar and expression/animation scope; D16–D17 record those choices.
+Provider/model/voice access, mixed-script alignment, audio duration/pace behavior, bilingual PDF retrieval, spending and hosting remain unresolved. Qdrant/authentication/persistent user databases and advanced assessment are deferred. D19–D21 record the refined core adaptive scope and semantic readiness; no learner runtime was implemented.
 
-## Exact next task
+## Historical exact next task
 
-**When explicitly requested to implement M2, build the Gemini/fixture short-segment planning adapter and bounded turn coordinator, reusing M1 DrawingCommand/BoardDocument schemas. Validate object references and planned sequences against projected board state; add the minimum planned text/session/turn status API foundation and provider failure handling.** Do not add STT/TTS, audio synchronization or interruption/session reconciliation from later milestones.
+**When explicitly requested to implement M2 — Incremental bilingual adaptive teaching engine: build the fixture/Gemini next-segment planner and minimal REST in-memory session/turn foundation, reusing existing DrawingCommand/BoardDocument schemas. Require semantic labels/roles for relevant teaching objects; validate spatial/ordinal/topological references, projected sequences and evidence-linked understanding/weak-concept/misconception updates. Preserve English academic terms within Hindi/Hinglish explanations and visibly label keyless fixture branches.** Do not implement STT/TTS, audio synchronization, M5 reconciliation, PDF retrieval or optional simulations/assessment in that milestone.
 
 ## Local review
 
-The existing development server uses port **3001**, API health is on **8000**, and the M1 production smoke server uses **3002**. Review the playground at `http://127.0.0.1:3001/dev/whiteboard`; production `http://127.0.0.1:3002/dev/whiteboard` is intentionally 404. Processes may need restarting in a later session; use README commands rather than assuming these ports remain active.
+Previous sessions used development port **3001**, API port **8000**, and production smoke port **3002**. These are historical addresses, not verified active processes at handoff. Review the playground at `http://127.0.0.1:3001/dev/whiteboard`; production `http://127.0.0.1:3002/dev/whiteboard` is intentionally 404. Processes may need restarting in a later session; use README commands rather than assuming these ports remain active.
 
 ## Future updates
 

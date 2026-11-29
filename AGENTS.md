@@ -9,15 +9,15 @@ ChalkTalk AI is a voice-first AI tutor with synchronized narration and a structu
 3. Identify the milestone requested by the user. Implement only that milestone or explicitly requested subset. Do not automatically proceed to the next milestone or substitute roadmap work for the user's request.
 4. Check prerequisites and existing implementations before adding dependencies. Document missing credentials or unresolved compatibility; do not claim a provider integration works without evidence.
 
-M0 initialization and M1 whiteboard are implemented. Work remains limited to the milestone or subset requested by the user; the roadmap does not authorize automatically starting later milestones. See `PROGRESS.md` for evidence and the next task. Provider provisioning and deployment are not part of M1.
+M0 initialization and M1 whiteboard are implemented. M2 text teaching has fixture acceptance evidence; OpenRouter Nemotron 3.5 Lightning is the user-selected live default (D25); a live first-segment smoke passed, with broader quality evaluation pending. Work remains limited to the milestone or subset requested by the user; the roadmap does not authorize automatically starting later milestones. See `PROGRESS.md` for evidence and the next task. Provider provisioning and deployment are not part of M1.
 
 ## Required stack
 
 - Frontend: Next.js, TypeScript, Tailwind CSS, Zustand.
 - Backend: FastAPI, Python, Pydantic.
 - Whiteboard: custom SVG renderer; KaTeX for mathematical content.
-- Providers: Gemini structured outputs, Sarvam AI STT, ElevenLabs timestamped TTS.
-- Documents: PyMuPDF and Qdrant; embedding model is unresolved.
+- Providers: OpenRouter Nemotron 3.5 Lightning structured outputs (user-authorized D25), optional explicit legacy Gemini, Sarvam AI STT, ElevenLabs timestamped TTS.
+- Documents: PyMuPDF and session-scoped in-memory retrieval for the hackathon MVP. Qdrant, embedding infrastructure, authentication and persistent user databases are deferred by the product refinement (see DECISIONS.md).
 - Browser contracts: Zod validation, aligned with Pydantic protocol schemas.
 
 Do not substitute a different stack without an explicit decision and user authorization when it changes the required stack. Preserve the versions selected in manifests/lockfiles unless an intentional dependency change is needed and verified.
@@ -26,6 +26,7 @@ Do not substitute a different stack without an explicit decision and user author
 
 - Never execute LLM-generated code, scripts, HTML, raw SVG, or unrestricted expressions. Plotting uses only the bounded arithmetic grammar in `docs/whiteboard.md`; simulations use an allowlist. KaTeX-generated trusted-library output is distinct from raw model markup.
 - Every board object has a session-persistent unique ID. Preserve IDs on updates, never reuse deleted IDs, and track author/source and revisions.
+- Relevant teaching objects need semantic labels/roles and validated optional relationships; preserve them through existing commands/snapshots. Adaptive evidence/misconception tracking is core planned M2–M5 work, not implemented by the metadata-readiness task.
 - Use `docs/diagram-layout.md` helpers for structured spacing/groups/connectors. Group membership alone never declares overlap intentional; use contained-label relations or explicit reasoned pairs. Layout plans compile to existing commands; do not silently reposition raw commands.
 - Audio playback time is the synchronization authority. Resolve drawing anchors from actual TTS alignment; no independent drawing timers or text-length timing estimates.
 - Short independently playable segments allow low latency. Future segments are prepared incrementally, not all awaited before first playback.
@@ -49,4 +50,4 @@ Do not substitute a different stack without an explicit decision and user author
 
 ## Completion
 
-A milestone is complete only when its exit criteria are demonstrated and documentation matches the code. Explain partial completion candidly. M0 and M1 are verified; teaching, voice, timing, session reconciliation and other M2–M9 behavior remain future work.
+A milestone is complete only when its exit criteria are demonstrated and documentation matches the code. Explain partial completion candidly. M0/M1 are verified. M2 text fixture acceptance is verified; OpenRouter first-segment live compatibility is verified, while broad multilingual lesson quality remains open. Voice, timing, audio-prefix reconciliation and M3–M9 remain future work.

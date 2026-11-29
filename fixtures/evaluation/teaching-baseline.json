@@ -1,0 +1,163 @@
+{
+  "datasetVersion": "1.0",
+  "mode": "fixture",
+  "scope": "Automated checks only; conceptual correctness/naturalness require human review.",
+  "passed": 0,
+  "total": 8,
+  "cases": [
+    {
+      "id": "search-en",
+      "segments": 3,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 2
+        }
+      ],
+      "humanReview": "Establish sorted order before midpoint comparison; explain why half can be discarded."
+    },
+    {
+      "id": "search-hinglish",
+      "segments": 3,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 2
+        }
+      ],
+      "humanReview": "Use natural Hinglish with English terms; connect each highlight to the comparison."
+    },
+    {
+      "id": "pythagoras-en",
+      "segments": 3,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 2
+        }
+      ],
+      "humanReview": "Identify the right angle and hypotenuse before the squared relation, then derive the 3-4-5 example."
+    },
+    {
+      "id": "pythagoras-hi",
+      "segments": 3,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 2
+        }
+      ],
+      "humanReview": "Conversational Hindi; retain accurate English academic terms and explain equations aloud without raw LaTeX."
+    },
+    {
+      "id": "tcp-en",
+      "segments": 2,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        }
+      ],
+      "humanReview": "Explain axes/window before comparing growth modes; reuse one curve and disclose this is a simplified illustration."
+    },
+    {
+      "id": "gradient-hinglish",
+      "segments": 2,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "brief_board_labels",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        }
+      ],
+      "humanReview": "Establish loss and slope before the downhill step; distinguish analogy from a convergence guarantee."
+    },
+    {
+      "id": "counterexample-hi",
+      "segments": 1,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        }
+      ],
+      "humanReview": "State the at-most rule, draw a zero-child leaf and explain why it disproves exactly two; ask a focused check."
+    },
+    {
+      "id": "contextual-search",
+      "segments": 4,
+      "passed": false,
+      "failures": [
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 0
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 1
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 2
+        },
+        {
+          "criterion": "explicit_visual_purpose",
+          "segment": 3
+        }
+      ],
+      "humanReview": "Answer using the delivered array; preserve IDs and highlight an existing cell rather than creating a second array."
+    }
+  ],
+  "promptVersion": "M2.1-before-visual-coherence",
+  "generator": "authored_fixture"
+}

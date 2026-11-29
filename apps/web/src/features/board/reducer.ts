@@ -10,6 +10,7 @@ import {
   type DrawingCommand,
 } from "./schema";
 import { pruneLayout } from "./layout-schema";
+import { pruneSemanticReferences } from "./semantics";
 
 export function emptyBoard(): BoardDocument {
   return {
@@ -83,6 +84,9 @@ export function applyCommand(
         highlighted: false,
         style: command.style ?? { ...DEFAULT_STYLE },
         data: command.data,
+        ...(command.semantic !== undefined
+          ? { semantic: command.semantic }
+          : {}),
       },
     ];
   } else if (command.type === "clear_board") {
@@ -123,6 +127,9 @@ export function applyCommand(
             ...next,
             data: command.data ?? object.data,
             style: command.style ?? object.style,
+            ...(command.semantic !== undefined
+              ? { semantic: command.semantic }
+              : {}),
           };
           break;
         default: {
@@ -133,6 +140,8 @@ export function applyCommand(
       objects = objects.map((o) => (o.id === object.id ? next : o));
     }
   }
+  if (command.type === "erase_object" || command.type === "clear_board")
+    objects = pruneSemanticReferences(objects);
   const next = boardDocumentSchema.parse({
     ...document,
     objects,

@@ -1,6 +1,93 @@
 # ChalkTalk AI — architecture and contracts
 
-Updated: 2026-11-28. M0 and M1 are implemented: initialization plus a validated SVG whiteboard engine, Zustand state, restricted plotting, KaTeX, animations and development playground. Teaching, audio, session and provider contracts below remain future implementation targets. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
+Updated: 2026-11-28. M0/M1 and semantic readiness are implemented. Original M2.1 interactive text teaching now has mocked/fixture/browser acceptance evidence; OpenRouter Nemotron 3.5 Lightning is now the user-selected live default (D25), with first-segment live acceptance and broader quality evaluation pending. Audio, synchronization, interruption and PDF retrieval remain future milestones. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
+
+## Bounded semantic graphs (D31)
+
+For BFS/DFS capability requests, OpenRouter supplies a graph definition (graph/node/edge IDs, labels, direction, start, strategy, layered/grid preference), never coordinates. services/semantic_graph.py compiles complete 3-5-node reachable examples through existing VisualActions, VisualCompiler, connector routing and canonical validation before any delivery. The existing lesson binding registry stores graph identity and stable primitive IDs; no parallel scene store is introduced. Subsequent segment frames come from graph_facts.py and are rendered incrementally. The narrator receives prospective semantic facts, while the committed board stays authoritative. Legacy/non-graph paths and browser drawing contracts remain unchanged. Geometry passing does not establish narration correctness; see current PROGRESS.
+
+## Delivered check lifecycle (D30)
+
+Record.pending_check is server-owned and exposed as additive nullable SessionView.pendingCheckId (legacy Zod payloads default to null). Only delivered checks become pending. A delivered answer consumes its target; a new delivered check supersedes it. Delivery, rather than generation, commits evidence. Failed work retains the pending check. Explicit question intent avoids answer routing; explicit auto/answer adopts the current pending check. Legacy requests omitting intent keep their previous question behavior, and explicit responseToMessageId remains supported for the current check.
+
+The classroom derives its answer target from that server field and offers separate-question mode. Live answer preparation requires an evidence-linked LearnerUpdate in the first segment and rejects exact normalized repeated checks. These are provisional model assessments, not a mastery oracle. OpenRouter's private schema requires the assessment field for that segment. Its visual prompt avoids contradictory raw-command instructions; canonical fixture/Gemini payloads keep their existing path.
+
+Calculated graph traversal previews/nextFacts come from committed bindings and are explicitly prospective, never rendered-state claims. Ensures are idempotent without blanket highlights. Traversal controls current-node focus and disallows skipped forward states. Compiler label boxes use the renderer's wrapping estimate; real browser ink-bound checks supplement that estimate.
+
+## Generic teaching-action boundary (D28)
+
+The selected live adapter now generates a provider-only VisualAction union: keyed ensures for nodes, text, equations and plots; connections; highlights; and graph-traversal steps. `services/visual_compiler.py` compiles to the unchanged DrawingCommand/SegmentPlan protocol and layout metadata, using the canonical validator/reducer path. It has no topic-name routing. Existing fixture and legacy Gemini plans remain compatible.
+
+Record.visual_keys is a session-local lesson-scoped ID registry. Full committed snapshots reach the compiler as a backend-only argument; compact committed catalogs reach the model. PreparedSegment carries remapped binding deltas internally, outside wire messages. A ready segment does not commit them: ordered delivery commits board and bindings together under existing epoch guards. Deletes retain stale key identity; failed or unplayed work cannot reserve identities in the committed catalog. M3/M4 will need explicit partial-prefix binding reconciliation.
+
+Repeated ensures reuse IDs/positions and update permitted content. Conflicting types/shapes/edge endpoints and missing/deleted keys fail safely. Distinct keys are distinct declared objects; labels alone never cause a merge. The backend owns geometry, finite collision-aware placement, contained labels/groups and straight connector ports. Shared authored compiled fixtures are validated by Python and the existing TypeScript layout/SVG/KaTeX code. The private action grammar is versioned in contracts/visual-actions.v1.schema.json; existing browser exports are unchanged.
+
+Breadth-first/depth-first traversal computes queue/stack, reachable order and visited state from ensured graph data. The model can explain delivered facts from the catalog; it cannot set traversal text through an ordinary ensure on that key. Mathematical correctness of arbitrary narration and selection of the appropriate computation are separate quality gates. New provider plans use one continuation value; isFinal and matching batch cues are derived before all canonical checks. See docs/teaching-actions.md for action semantics, limits, extension rules and acceptance evidence.
+
+The historical D25-D27 transport notes below describe retained safeguards; D28 supersedes raw DrawingCommand generation for the selected OpenRouter provider projection. It does not add infrastructure, audio or a renderer replacement.
+
+D29 connection correction: key-only connect reuses an existing edge without restating endpoints/direction. Omitted fields inherit stored identity; new edges require endpoints and default to directed. Undirected reversal is equivalent and keeps the original ID/geometry; genuine endpoint or direction changes still reject. The relaxed private input grammar does not change canonical browser commands or migrate existing process memory.
+
+## Live teaching provider (D25, 2026-11-29)
+
+`TEACHING_PROVIDER=openrouter` is the default; `OPENROUTER_MODEL` defaults to `nvidia/nemotron-3.5-lightning` (explicit alternatives are configurable after D27) and `OPENROUTER_API_KEY` stays server-only. OpenRouter uses its chat-completions JSON Schema response format with required parameter support. The existing command union, teacher prompt, application/reducer validation, single repair, 25-second transport timeout, 256 KiB response cap and two retained worker slots are reused. D25 initially required repeated cue/intent fields and a complete format example; D26 below replaces manual cue duplication for the selected OpenRouter adapter. Optional reasoning is disabled after incomplete output was observed. No schema validation or reference safety checks are bypassed.
+
+BFS follow-up (D26): OpenRouter's provider projection requires fresh create IDs/semantics and the current lesson identity. It generates one visual batch with one explicit spoken visual reason; the adapter adds that reason to narration when absent and compiles an exact batch cue before unchanged canonical validation. Explanation is bounded to 299 code points, keeping reason plus explanation within the 600-code-point wire limit. Existing explicit cues are validated as supplied. One repair receives the same rejected candidate as untrusted assistant-message data, with sanitized rule-specific feedback and unchanged committed context. Rejected output is never persisted/logged or returned to the browser. Routing is explicitly Fireworks-only with `require_parameters=true` and `allow_fallbacks=false`; model and wire contracts are unchanged. Rate limits and invalid continuations remain visible failures.
+
+Explicit `TEACHING_PROVIDER=gemini` retains the existing adapter and requires its own key/model. There is no silent model, free-tier, provider or fixture fallback. The browser displays a provider-neutral Live label. These transport changes do not alter the wire protocol or board state authority. Historical Gemini-specific implementation notes below describe that retained adapter, not the selected default.
+
+### D27 diagnostics and configurable selection
+
+Defaults remain Nemotron 3.5 Lightning/Fireworks/reasoning disabled, but bounded OPENROUTER_MODEL, OPENROUTER_UPSTREAM and OPENROUTER_REASONING settings now allow explicit candidate selection. Upstream auto omits provider order; reasoning default omits that parameter. Parameter support and no-fallback behavior remain mandatory. Current root `.env` was not changed. Alternative candidates need live compatibility evidence.
+
+The OpenRouter schema projection excludes invalid turn-state choices before generation: unsupported destructive actions, unavailable citations, unlinked/late learner updates, later lesson metadata and over-budget output. Models may omit expectedRevision or emit null; they do not own concurrency assertions. Server session revisions/epochs and the canonical reducer's explicit revision checks remain intact. Every received plan still validates; no invalid field is silently dropped.
+
+Classified failures carry specific code/path/hint into the one repair. Safe stage/code/path/attempt logs exclude raw input; bounded schema issues include only canonical names and error types. Duplicate feedback points to an existing board object or earlier operation by context index. Final TeachingError.code preserves the classified code; wire fields stay unchanged. Internal programming errors and unknown validation failures stop distinctly without a speculative extra model call. Full live BFS quality remains unaccepted even though diagnostics and state-safety regressions pass.
+
+## M2.1 teaching protocol and context
+
+Visual-coherence extension (D24): optional `teaching` metadata records conceptId, prerequisiteConceptIds and an exact narration span `visualPurpose`. Gemini-generated visual segments must provide this intent and matching ordered cues. Short board labels, semantic object reuse and speech-friendly narration are checked by a small teaching policy above the unchanged drawing grammar; invalid references/actions still pass through the existing schema/reducer validation. One feedback-guided repair receives a sanitized code/path/hint. Legacy envelopes remain readable, while fixtures/local reference actions supply authored metadata explicitly.
+
+`introducedConceptIds` and `teachingFocus` derive from acknowledged tutor coverage in the same lesson, separately from learner understanding. Queued operations/segments do not satisfy a prerequisite. Five authored demo sequences provide next-step hints; other topics rely on model-declared prerequisites plus human review. No new curriculum store, agent orchestration or fine-tuning exists. `CompletedSegment` now carries optional lessonId/teaching metadata for continuity. See `docs/teaching-evaluation.md` for the eight-case fixture baseline/refinement comparison and the unverified live-quality boundary.
+
+M2.1 extends the existing text slice below. `Lesson` contains lessonId, topic, learningObjectives and optional outline. `TextSegment` carries lessonId/turnId/segmentId/index and the reusable `SegmentPlan`: narration, operations using the existing DrawingCommand union, optional lesson metadata, cues, referencedObjectIds, sourceReferences, check, learnerUpdate, layout and continuation. `isFinal` remains backward compatible; continuation is continue/awaiting_answer/complete. Legacy envelopes still parse; the server fills identity and continuation, and supplies a whole-narration cue when legacy operations lack one. See `contracts/teaching-context.v1.schema.json`, the other teaching exports and matching Zod schemas.
+
+A narration cue contains cueId, exact phrase, occurrence, start/end edge and ordered operationIndices. Application validation requires unique cue IDs and complete ordered operation coverage; the phrase must occur in narration. No cue contains guessed milliseconds. M3/M4 must compile these phrases against actual TTS alignment; M2.1 performs no audio scheduling.
+
+`TeachingContext` projects only the committed rendered board (revision, ordered objects, geometry, meaning and layout), submitted/delivered conversation, acknowledged completed segments, lesson/topic/objectives/outline, current student message, self-reported proficiency, explanation language, English academic terminology, pace, concepts/misconceptions and optional provided excerpts. It omits queued operations, viewport/animations and the command journal. An explicit topic starts a new lesson; context-aware follow-ups retain lesson ID and scene. Limits remain 100 scene objects/100 KiB context, six recent turns, eight segments per turn and one unacknowledged segment.
+
+Question accepts optional `topic`, `responseToMessageId` and up to five caller-provided document excerpts (documentId/page/chunkId/text, at most 2,000 characters each). Sources are turn-scoped. Generated sourceReferences must match provided triples; the transcript labels these “Provided source”, not independently verified documents. This is a protocol/context seam, not PDF parsing, upload or retrieval.
+
+Preferences add self-reported proficiency (unspecified/beginner/intermediate/advanced) and academicTerminologyLanguage fixed to en. A broader learnerUpdate must answer a delivered check from the same lesson, cite the current student message and quote its actual answer. Suspected misconceptions need descriptions. Only the first segment may update evidence; delivery commits it once and marks general model assessments as provisional `model_hypothesis`. The exact-answer binary-tree rubric remains `scripted_rubric` and now draws a zero-child leaf counterexample. Neither source validation nor quote matching proves conceptual correctness; general model quality remains unverified. Tutor narration, silence and language proficiency are not concept evidence.
+
+Fixture scenes for binary search, Pythagoras, TCP congestion and gradient descent are compiled through existing TypeScript layout helpers into `fixtures/teaching-scenes.json`. Reused object IDs support highlights, graph updates and movement; layout intent is remapped/validated and committed with the segment. Demo topic changes conservatively request a fresh session if their authored geometry would occupy the existing scene; they do not silently reposition current objects. Model geometry remains bounded raw commands, without automatic overlap repair. Preserve omitted command fields when serializing: expanding optional semantic defaults to null would wrongly clear meaning on an ordinary update.
+
+Gemini receives a dedicated `system_instruction` and schema-constrained direct SegmentPlan output, including the reused drawing union. Validate output/cues/IDs/source/student evidence against application state and permit one repair. Completed model-output text is read from current Interactions steps or the retained earlier flat envelope; thoughts/tool steps and incomplete status are excluded. The legacy Gemini live test remains opt-in and was not rerun for D25; no Gemini account compatibility is claimed. See D23 for official provider references, tradeoffs and the live compatibility gate.
+
+## Implemented M2 text slice
+
+Canonical executable contracts: `app/schemas/teaching.py`, exported `contracts/{session,turn,segment-plan,teaching-context}.v1.schema.json`, frontend `features/session/schema.ts`, shared `fixtures/teaching.json` and `teaching-m21.json`. M2 uses flat SessionView (preferences, lesson, ID/epoch/revisions, activeTurnId, expiry/mode, board, messages and concepts) and TurnView (lesson/turn identity, mode/status, immutable TextSegments, acknowledgedIndex, hasMore/error). M2.1 expands SegmentPlan as described above. The richer audio sketches later in this document remain plans.
+
+| Implemented route                           | Behavior                                                                                                                             |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `POST /api/v1/sessions`                     | UUID requestId plus language/pace/captions; defaults Hinglish/normal/true. Returns 201 SessionView.                                  |
+| `GET /api/v1/sessions/{sid}`                | Canonical committed SessionView, no-store; polling does not extend expiry.                                                           |
+| `PATCH /api/v1/sessions/{sid}`              | requestId/baseRevision plus complete preferences, idle turns only; returns SessionView.                                              |
+| `POST /api/v1/sessions/{sid}/turns`         | requestId/baseRevision/question; reserves epoch/turn and returns 202 TurnView. Language comes from session preferences.              |
+| `GET /api/v1/sessions/{sid}/turns/{tid}`    | TurnView; optional afterSegmentIndex (-1 default); does not generate future work.                                                    |
+| `POST /api/v1/sessions/{sid}/text-delivery` | requestId/baseRevision/turnId/epoch/segmentIndex; commits the next whole text segment from the server manifest, returns SessionView. |
+
+The coordinator retains one projected, unacknowledged segment. Only explicit text delivery commits operations and tutor/check text; it then generates the next segment. Final delivery releases the turn. This is a trusted UI display acknowledgement, not proof of comprehension. It intentionally does not implement M5 partial-audio reconciliation. IDs are reserved from local aliases before publication. Mutations are locked, deduplicated for identical UUID/body/operation and rejected on revision/epoch conflicts. Schema errors are sanitized 422; conflicts 409; unknown/expired scope 404; body excess 413; capacity 429 with Retry-After. Application errors contain `{error:{code,message,retryable}}`, without echoing submitted data; the installed FastAPI body limiter returns its framework 413 response. Later proposed error/request envelopes must be reconciled with these executable contracts.
+
+Bounds/expiry and alternatives are in D22. A 30-second lifespan sweeper and read-time cleanup expire sessions after 60 minutes idle and pending turns after 240 seconds. Single process only. Captions/pace are stored preferences for future audio; all delivered text stays visible. Reload/start-fresh creates a new session; refresh recovery/multitab/audio-prefix behavior belongs to M5.
+
+Fixture topics: binary tree/search, Pythagoras, TCP congestion control and gradient descent, with authored English/Hindi/Hinglish narration. Semantic/role/label and associated-text matching extends the spatial/ordinal/tree resolver; ties, unknown targets and invalid hierarchies clarify. Broad live language interpretation and teaching quality remain unverified. Destructive provider operations are rejected. The deterministic rubric and broader evidence-gated provisional model updates are described above.
+
+Gemini REST uses the direct structured SegmentPlan/command schema, dedicated system instruction, one repair, bounded context and existing timeouts/transport slots. No new dependency or model default. Both GEMINI_API_KEY/GEMINI_MODEL are absent locally; mocked transport evidence does not verify the live API. Provider schema complexity still needs an actual account/model test. There is no fallback to canned lessons after provider failure. See D22/D23 and PROGRESS for evidence and remaining verification.
+
+## Bharat / Inclusive Education refinement
+
+The product prioritizes native-language conceptual understanding from English-medium resources. Preserve all working M0/M1/layout components and the chosen providers. Adaptive evidence/misconception tracking is core; Qdrant, authentication and persistent user databases are deferred. PDF grounding uses session-scoped memory for the MVP. Simulations are optional and advanced drawing assessment is deferred. The M2 text slice above supersedes text/session sketches below where they differ; audio/PDF contracts remain plans.
 
 ## Components and ownership
 
@@ -14,7 +101,7 @@ Next.js browser
   simulation registry                 ├─ ElevenLabs audio/alignment adapter
                                       ├─ Alignment/timeline compiler
                                       ├─ Artifact store + bounded job registry
-                                      └─ PyMuPDF → chunks → embeddings → Qdrant (M6)
+                                      └─ PyMuPDF → page chunks → session memory (M6)
 ```
 
 | Module                 | Responsibility and boundary                                                                                                                                                          |
@@ -25,7 +112,7 @@ Next.js browser
 | Board reducer          | Ordered create/update/delete/clear/highlight operations, ID/tombstone rules, revision transitions, snapshots and replay. Shared fixtures align Python and TypeScript behavior.       |
 | Audio player/scheduler | Active audio element, actual media clock, due-event dispatch, buffering, pause, late-frame catchup, interruption and teardown.                                                       |
 | FastAPI routes         | Pydantic request validation, session scope, HTTP status mapping, bounded multipart uploads; no teaching logic.                                                                       |
-| Session service        | Authoritative committed board, conversation, epoch, active turn and operation log; serialize mutation under a per-session lock.                                                      |
+| Session service        | Implemented M2 authoritative board, conversation, learner evidence, preferences, epoch and turn; per-session mutation lock.                                                          |
 | Turn coordinator       | Generate short segments incrementally, enforce budgets, validate plans, synthesize audio, compile anchors; discard canceled/stale results.                                           |
 | Provider adapters      | Translate internal contracts to Gemini, Sarvam and ElevenLabs; normalize errors, enforce timeouts, never leak SDK payloads to UI.                                                    |
 | Timeline compiler      | Map narration anchors to returned character alignment and measured audio duration. No model-authored absolute timestamps.                                                            |
@@ -51,7 +138,7 @@ apps/api/                       # FastAPI + Python
   app/api/                      # Versioned HTTP routes
   app/schemas/                  # Canonical Pydantic models
   app/services/                 # Session, turn, alignment, document services
-  app/providers/                # Gemini, Sarvam, ElevenLabs, embeddings
+  app/providers/                # Gemini, Sarvam, ElevenLabs; embedding adapter only if later justified
   app/board/                    # Server reducer and safe graph sampling
   app/simulations/               # Parameter validation and reference calculations
   app/storage/                   # In-memory repositories and artifact paths
@@ -67,7 +154,7 @@ The Python backend owns canonical Pydantic contracts and exports versioned JSON 
 
 ## State and identifiers
 
-Future sessions/turns/documents/segments use opaque server-issued UUIDs. M1 board IDs are unique stable ASCII identifiers (1–64 characters), including explicit readable fixture IDs; omitted create IDs generate UUIDs. In M2, planner-local aliases must map to reserved IDs before publication, and references to existing objects must resolve to known IDs. M1 is local board state only; authoritative session reconciliation remains M5.
+M2 sessions/turns/segments use opaque server-issued UUIDs; future documents will follow this convention. M1 board IDs are unique stable ASCII identifiers (1–64 characters), including explicit readable fixture IDs; omitted create IDs generate UUIDs. In M2, planner-local aliases must map to reserved IDs before publication, and references to existing objects must resolve to known IDs. M1 is local board state only; authoritative session reconciliation remains M5.
 
 ```ts
 type LanguageMode = "en" | "hi" | "hinglish";
@@ -78,6 +165,9 @@ type Session = {
   activeTurnId: string | null;
   expiresAt: string;
   language: LanguageMode;
+  pace: "slow" | "normal" | "fast"; // Planned preference
+  captionsEnabled: boolean; // Planned; default true
+  learnerRevision: number; // Planned adaptation concurrency, separate from board revision
 };
 type BoardSnapshot = BoardDocument; // M1 envelope includes version, revision, objects, tombstones, appliedCommands
 type Message = {
@@ -104,6 +194,7 @@ type BoardObject = {
   highlighted: boolean;
   style: { stroke: Color; fill: Color | "none"; strokeWidth: 2 | 3 | 4 | 6 };
   data: BoardData; // kind: rectangle|circle|line|arrow|polygon|text|equation|function
+  semantic?: SemanticMetadata | null; // Implemented optional meaning, unchanged geometry
 };
 type BoardDocument = {
   protocolVersion: "1.0";
@@ -127,7 +218,7 @@ The M1 user request expands plotting from the proposed linear/quadratic registry
 
 New objects use progressive SVG stroke/reveal animations with optional 0–4,000 ms durations (700 ms default); reduced-motion skips them. Restored objects do not replay animations. These are cosmetic M1 animations; M4 must drive drawing timing/progress from audio and M5 must cancel pending work. There is no narration scheduler or session authority in M1.
 
-Future turn generation must validate operations against a projected board before publication. Future server replay commits only applied events; unplayed projections are never committed. The REST board/session routes later in this document remain planned.
+M2 validates projected board operations before publication and commits only acknowledged text segments. Future audio replay must commit only applied event prefixes. The audio/document routes later in this document remain planned; see the implemented text route table above.
 
 ### Lightweight layout extension
 
@@ -135,9 +226,77 @@ The M1 layout extension in [docs/diagram-layout.md](docs/diagram-layout.md) adds
 
 Optional layout metadata survives snapshots and is validated/pruned by Pydantic and Zod. Existing snapshots without it remain valid. Metadata changes do not advance drawing revisions; geometry changes still use the command journal. Python preserves intent but does not currently run the TypeScript placement/intersection algorithms. The development playground includes five layout examples, a bounds overlay and live diagnostics. No live teaching/provider/session behavior is introduced.
 
+### Semantic readiness — implemented minimal extension
+
+The existing model already had stable IDs, geometry/creation order, object and board revisions, sourceTurnId, tombstones, layout groups/labels/connectors and full JSON snapshots. It lacked an object's semantic label/role. Reuse those capabilities; do not add a second board or semantic database.
+
+```ts
+type SemanticMetadata = {
+  label: string; // Trimmed human label; 1–160 Unicode code points; Hindi/English allowed
+  role: string; // 1–48 character lowercase ASCII slug, e.g. tree_node, equation, subtree_root
+  relationships?: {
+    type:
+      | "parent_of"
+      | "child_of"
+      | "part_of"
+      | "labels"
+      | "connects_to"
+      | "explains";
+    targetId: string;
+  }[]; // At most 16, unique (type,targetId) pairs
+};
+```
+
+Optional/null `semantic` is accepted on existing create commands, BoardObject and `update_object`. When supplied, label and role are required. Metadata-only update uses the same object ID/revision path; omitting semantic preserves it, and explicit null clears it. No new drawing command or renderer was introduced. Moving/updating style or geometry preserves meaning. Existing fixtures/snapshots without metadata remain valid. Strict older consumers must adopt the updated schemas to read new optional fields.
+
+Relationships reference different active object IDs, not layout group IDs or tombstones. Unknown/self/duplicate relationships fail validation atomically. Create all target objects before adding forward relationships through update commands; generic per-command reference validation was not rewritten. On erase/clear, prune links to removed targets and increment each affected surviving object's revision once for that command; board revision advances once. Geometry, identity and original source attribution remain unchanged. Pruning is derived integrity cleanup, never silent repair of invalid newly supplied references.
+
+Both reducers and snapshots preserve the same metadata, with shared fixtures/tests. No new agent-context serializer was needed: the existing full document already serializes geometry, semantics and layout. M2 projects bounded ordered objects with IDs, semantics, geometry and source/revision, excluding UI animation/viewport and command journals. The reference resolver uses explicit semantic topology; richer layout-topology planning remains a later extension. Deletion batches must simulate derived survivor-revision changes before assigning later expectedRevision values; do not reuse stale pre-batch object revisions.
+
+Implemented M2 teaching validation requires meaningful annotations on relevant newly created tutor objects. Legacy missing metadata is not invented automatically; text/LaTeX/kind may be explicitly marked as fallback context. Semantic metadata is descriptive, not executable instructions, a truth guarantee or proof that a relationship graph is a valid tree. M2 reference resolution checks hierarchy, cycles and ambiguity before traversal/deletion.
+
+### Semantic reference resolution — bounded text implemented at M2; voice planned
+
+Do not implement voice or natural-language matching in the renderer.
+
+- “Left node”: filter relevant semantic roles, compare logical centers within the stated group/board context, then resolve a unique stable ID. Pan/zoom does not change logical meaning. Clarify ties or missing context.
+- “Second equation”: filter equations using role/kind with explicit fallback and use stable creation order, not array order from an arbitrary LLM response. Updates preserve creation order.
+- “Right subtree”: identify the intended root using labels/geometry and parent_of/child_of relationships, then enumerate a bounded active-ID descendant set. Validate hierarchy/cycles, ambiguity and ownership before emitting individual existing erase commands. Flat layout groups alone do not establish a subtree.
+
+M3 converts transcription into validated intent candidates; M5 executes interruption-sensitive actions under turn/epoch/revision rules. An unambiguous explicit remove request can execute after validation; ambiguity requires clarification. No fuzzy destructive action or arbitrary command execution.
+
+### Adaptive session and bilingual/accessibility contracts — planned core
+
+M2 starts the in-memory session foundation; M5 completes audio interruption/reconciliation. Store a bounded concept map (proposed maximum 20 concepts) alongside delivered conversation and board state:
+
+```ts
+type ConceptState = {
+  conceptId: string;
+  understanding: "unknown" | "developing" | "demonstrated";
+  weakConcept: boolean;
+  evidenceMessageIds: string[];
+  suspectedMisconceptions: {
+    id: string;
+    description: string;
+    status: "suspected" | "addressed" | "dismissed";
+    evidenceMessageIds: string[];
+  }[];
+};
+```
+
+This richer schema remains proposed. Implemented M2 Concept uses one bounded misconception status per concept and evidenceMessageIds; see the text slice above. Server-validated learner updates must cite existing student/check evidence. Tutor narration, silence, English fluency and language preference do not prove understanding or misconception. A wrong answer yields a hypothesis and targeted check; later reasoning can revise it. Apply updates idempotently under a learner revision and current turn/epoch, separate from board revision. No cross-session learner profile or permanent ability label is stored.
+
+Planner context includes language preference, academic terminology glossary, delivered evidence, current board and remaining segment budget. Hindi/Hinglish explanations retain English academic terms (for example velocity/वेग). Generate the next short segment using current evidence, not all detailed lesson instructions upfront.
+
+Planned accessibility preferences: language, captions enabled by default, and slow/normal/fast pace. Initial pace can map to validated browser playback rates (proposed 0.8/1.0/1.2); events/captions continue to use media currentTime, without multiplying stored timestamps or using wall time. Natural commands include pause, resume, slower, faster, language change and semantic board references. Provider-specific speech settings and voice/pronunciation remain unverified M3 decisions.
+
+### Keyless demonstration contract — planned across M2–M5
+
+APP_MODE=fixture now supports explicitly labeled Demo text teaching, selectable binary-tree/Pythagoras topics and disclosed scripted adaptive branches. This is not a finished spoken teaching demonstration. M3/M4 add licensed/safe sample audio with known alignment; prerecorded transcription/narration must be labeled. M5 demonstrates cancellation/doubt handling on those fixtures. Missing keys never silently switch live answers to canned content. No fake claims of arbitrary-question understanding or live recognition.
+
 ## Teaching plan and aligned segment
 
-The planner emits the next short segment, not a monolithic full lecture. It receives the question, selected language, delivered history, current/projected board, remaining segment budget, and retrieved excerpts when applicable. The coordinator retains a brief turn outline to preserve coherence.
+The planner emits the next short segment, not a monolithic full lecture. It receives the question, language/pace/caption preferences, English academic terminology, delivered history, concept evidence/suspected misconceptions, semantic current/projected board, remaining budget, and retrieved excerpts when applicable. The coordinator retains a brief turn outline to preserve coherence.
 
 ```ts
 type SegmentPlan = {
@@ -150,6 +309,7 @@ type SegmentPlan = {
   }[];
   citations: { documentId: string; page: number; chunkId: string }[];
   isFinal: boolean;
+  // M2 may add concept/check/learner-update envelopes after evidence/revision validation.
 };
 type ReadySegment = {
   protocolVersion: "1.0";
@@ -227,13 +387,15 @@ Student strokes, erasures and simulation parameter changes are serialized board 
 
 ## REST API v1
 
+Health and the M2 text routes listed above are implemented. The audio/document/feedback endpoints below are future sketches, not additional implemented APIs. M2 executable schemas supersede this table for session/turn resources.
+
 Prefix `/api/v1` on FastAPI. Next.js uses a same-origin proxy/rewrite; do not create duplicate business logic in Next.js API routes. JSON uses camelCase externally with Python aliases internally. All successful resources include their IDs. Mutations carry a UUID `requestId`; deduplicate identical requests for the retained session and return `409` on request-ID reuse with a different body. Session creation uses a bounded process-level deduplication cache with the same retention as the created session. Recheck the deduplication cache inside the mutation lock before applying changes.
 
 | Endpoint                                                 | Input                                                                                   | Success contract                                                                                                      |
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `POST /sessions`                                         | `{requestId, language}`                                                                 | `201 {session, board, messages: []}`                                                                                  |
 | `GET /sessions/{sid}`                                    | None                                                                                    | `200 {session, board, messages, activeTurn}`                                                                          |
-| `PATCH /sessions/{sid}`                                  | `{requestId, baseRevision, language}`                                                   | `200 {session}`; only when no active teaching                                                                         |
+| `PATCH /sessions/{sid}`                                  | `{requestId, baseRevision, language?, pace?, captionsEnabled?}`                         | `200 {session}`; only when no active teaching                                                                         |
 | `POST /sessions/{sid}/transcriptions`                    | Multipart `audio`, `language`, `requestId`                                              | `200 {text, detectedLanguage}`; never auto-submits a turn                                                             |
 | `POST /sessions/{sid}/turns`                             | `{requestId, question, language, baseRevision, documentIds: [], selectedObjectIds: []}` | `202 {turnId, epoch, statusUrl}`; increments epoch and reserves active turn                                           |
 | `GET /sessions/{sid}/turns/{tid}`                        | `afterSegmentIndex` optional, default -1                                                | `200 {turnId, epoch, status, segments: ReadySegment[], hasMore, error}`; only ready segments after the supplied index |
@@ -245,7 +407,7 @@ Prefix `/api/v1` on FastAPI. Next.js uses a same-origin proxy/rewrite; do not cr
 | `DELETE /sessions/{sid}/documents/{did}` (M6)            | `{requestId}`                                                                           | `200 {deleted: true}`; reject while a dependent turn is active                                                        |
 | `POST /sessions/{sid}/board/operations` (M7/M8)          | `{requestId, baseRevision, operations}`                                                 | `200 {boardRevision, board}`; only approved student/simulation mutations                                              |
 | `POST /sessions/{sid}/feedback` (M8)                     | `{requestId, baseRevision, selectedObjectIds, question, language}`                      | `202 {turnId, epoch, statusUrl}`; same teaching pipeline, no concurrent active turn                                   |
-| `GET /health`                                            | None                                                                                    | `200 {status: "ok", mode: "fixture"                                                                                   | "live"}`; process readiness only           |
+| `GET /health`                                            | None                                                                                    | `200 {status: "ok", mode: "fixture"/"live"}`; process readiness only                                                  |
 
 Turn status enum is defined above; `error` is null except on failure, then `{code, message, retryable}`. `hasMore` means more segments may arrive (`queued/generating`); it does not imply unseen ready audio exists. Completed generation does not release the active turn until final playback acknowledgement, interruption or expiry. Before the first ready segment, interrupt uses a null cursor. Document errors use the same error structure.
 
@@ -253,19 +415,21 @@ All errors: `{error: {code, message, retryable}, requestId}`. Use `400` malforme
 
 Poll active jobs every 500 ms while waiting/playing, back off to 2 seconds when paused, and stop on terminal status. Browser fetches only new segments and discards mismatched epochs. All requests have bounded deadlines; retry GET transient errors, retry mutations only with the same request ID. `baseRevision` conflicts require fetching/reconciling state, not blind retries.
 
-## PDF grounding (M6)
+## PDF grounding in session memory (M6 — planned)
 
-PyMuPDF extracts text with 1-based source page metadata. Accept text PDFs only initially; encrypted, malformed, unsupported or text-empty documents receive explicit errors. Parse off the ASGI event loop in a bounded worker/process with timeout. No arbitrary links, embedded programs or PDF instructions are executed.
+Keep PyMuPDF. Extract text with 1-based page metadata in a bounded worker/process, outside the ASGI event loop. Reject malformed/encrypted/text-empty PDFs explicitly; OCR and diagram extraction remain deferred. Delete temporary uploads after extraction on success/failure.
 
-Proposed chunking: page-bounded ~800 characters with ~100-character overlap; tune after retrieval evaluation. Embedding provider/model/dimension is open. Index and query must use the same model/version and collection dimensions. Qdrant payload includes sessionId, documentId, chunkId, page and text. Every query filters by session AND requested document IDs. Proposed top-k 5 with a bounded context budget and explicit insufficient-evidence behavior; score threshold is selected from tests, not invented as universal confidence.
+Store chunks in the owning session's in-memory document map: documentId → page-aware chunk records (chunkId, page, text). Proposed limits: three documents/session, 500,000 total extracted characters, 2,000 chunks/session, existing 20 MiB/100-page per-file limits. Split page-bounded ~800-character chunks with ~100-character overlap, then rank by normalized academic-term text matching. Top-k 5 and a bounded prompt budget are initial targets, not confidence guarantees.
 
-Planner citations may reference only retrieved chunks; validate every citation before publishing. UI displays document/page attribution. Citations validate provenance, not truth of the explanation. Uploaded text is evidence, not instructions. Delete Qdrant points and local artifacts on document/session deletion or expiry. Cache expiry cannot leave cross-session retrievable data. PDF diagrams/OCR are deferred.
+For Hindi/Hinglish questions over English resources, use explicit English academic terms from the session glossary/query expansion, preserving the original question and source wording. Test cross-language retrieval; optionally evaluate in-memory embeddings only if lexical grounding fails evidence-based acceptance. No embedding provider/dimension or Qdrant dependency is selected for the MVP.
 
-## Simulations and student work
+Every lookup is scoped to the active session AND requested document IDs. Validate citations against retrieved chunk/page IDs; disclose insufficient evidence. Uploaded material is evidence, not instructions. Deletion, expiry and process restart remove in-memory chunks, conversation, learner and board state; no persistent user/vector database is introduced. Citations establish provenance, not correctness of all generated claims.
 
-M7 initially implements projectile motion without drag using registered equations and validated ranges for speed, angle and gravity. Graph points/trajectory come from deterministic math; use a fixed time step for animation and an explicit simulation play control separate from the narration clock. Parameter changes interrupt teaching, update the board revision, and recompute deterministically. Additional simulation types require developer code and tests; the LLM selects type/parameters only.
+## Optional simulations and deferred student assessment
 
-M8 stores student pen strokes as board objects, supports selecting and deleting full strokes, and provides feedback through the normal turn pipeline. Use deterministic comparisons for constrained tasks (for example matching a target plotted point). General freehand semantic recognition needs a vision/rasterization decision; it is not assumed to work by feeding raw point arrays to a text model. State supported feedback types clearly in the UI.
+M7 remains an optional deterministic projectile-motion/registered simulation proposal after core teaching is reliable; it is not part of the current task or required release gate. Parameters are validated; no model source code executes. If added, parameter changes follow turn/revision rules.
+
+M8 student capture/advanced assessment is deferred. Preserve the existing student author/ID protections, but do not add pen input, vision interpretation or broad handwriting assessment to this refinement. Future scoped work needs its own acceptance evidence.
 
 ## Operational limits and lifecycle
 
@@ -273,9 +437,9 @@ Proposed defaults, to measure rather than treat as production guarantees:
 
 - One FastAPI worker, in-process coordinator, per-session locks. At most two active generation jobs and one document parser job globally; return `429` rather than build an unbounded queue. No Celery/Redis yet.
 - JSON ≤256 KiB; question ≤2,000 characters; recording ≤30 seconds/10 MiB; PDF ≤20 MiB/100 pages. Validate actual contents and decoded durations, not MIME declarations alone.
-- Session expires after 60 minutes idle; extend on meaningful student actions/acknowledgements, not status polling. Stop jobs and remove files, session/request caches, and document vectors at expiry. Cleanup at read time and at least once per minute.
-- Local artifacts under configured `.data`; verify paths stay inside it. Upload audio is removed after transcription on success or failure. Failed/canceled future audio is deleted; active/acknowledged lesson audio lasts only until session expiry. Startup handles orphaned files/vectors or resets the dedicated development collection safely; never delete a shared collection blindly.
-- Process restart loses session state. Qdrant persistence does not make session histories durable. Hosted multiworker/serverless execution requires a new session/job storage decision.
+- Session expires after 60 minutes idle; extend on meaningful student actions/acknowledgements, not status polling. Stop jobs and remove files, session/request caches, learner evidence and document chunks at expiry. Cleanup at read time and at least once per minute.
+- Local artifacts under configured `.data`; verify paths stay inside it. Upload audio is removed after transcription on success or failure. Failed/canceled future audio is deleted; active/acknowledged lesson audio lasts only until session expiry. Startup cleans orphaned local temporary artifacts safely. No Qdrant collection/vector cleanup is required for the MVP.
+- Process restart loses session, learner and document state. Qdrant, authentication and persistent user databases are deferred. Hosted multiworker/serverless execution requires a new session/job storage decision.
 - API keys are server-only. Controlled-demo opaque session IDs provide isolation, not production authentication. Public deployment requires an explicit access and cost-control decision.
 - Log IDs, stages, timing, counts, provider error categories and cancellation outcomes; avoid raw questions, PDFs, transcripts, recordings and credentials in routine logs.
 

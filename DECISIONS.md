@@ -6,15 +6,15 @@ Updated: 2026-11-28. **Accepted** means a user requirement; **proposed** is the 
 
 Status: **accepted**.
 
-Next.js, TypeScript, Tailwind, Zustand, FastAPI/Python, custom SVG, Gemini structured outputs, Sarvam STT, ElevenLabs timestamped TTS, KaTeX, PyMuPDF, Qdrant, Pydantic and Zod are explicit user choices. Do not substitute earlier React/Vite/Express/Canvas proposals. Exact versions/models/voices remain open.
+Next.js, TypeScript, Tailwind, Zustand, FastAPI/Python, custom SVG, Gemini structured outputs, Sarvam STT, ElevenLabs timestamped TTS, KaTeX, PyMuPDF, Pydantic and Zod remain the user-selected stack. Qdrant was originally selected but is explicitly deferred from the hackathon MVP by the Bharat refinement. No working integration was removed or replaced. Do not substitute earlier React/Vite/Express/Canvas proposals. Runtime versions are pinned; provider model/voice choices remain open.
 
 Reasoning: adhere to the requested product/tooling direction. Consequence: Python/TypeScript validation and board reducers require contract parity tests; the selected stack adds multilingual/audio integration risk that fixtures alone cannot resolve.
 
 ## D02 — Core MVP and extensions
 
-Status: **proposed**.
+Status: **accepted scope; M2 text implemented with fixture evidence, live verification pending; M3 onward unstarted**, per the Bharat refinement on 2026-11-28.
 
-M0–M5 form the first reliable voice/synchronization/interruption demo. M6–M8 retain the required PDF, simulation and student-work features as explicit extensions; M9 is release hardening. Alternative: build every feature shallowly in parallel. Rejected because state/timing correctness underpins every extension.
+M0–M5 form the reliable core teaching gate, now including evidence-based adaptation and misconception tracking. Session-memory PDF grounding at M6 and release hardening at M9 complete the hackathon MVP. M7 simulations are optional after reliability; M8 advanced drawing assessment is deferred. This updates the original broader extension scope using the user's explicit refinement. Alternative: build every feature shallowly in parallel. Rejected because state/timing/conceptual teaching quality underpin the experience.
 
 Consequence: report incomplete milestones honestly; a core demo does not fulfill the entire product backlog.
 
@@ -54,7 +54,7 @@ Consequence: network failure may delay the next answer, but never permits stale 
 
 Status: **accepted REST-first; proposed storage**.
 
-Use polling, per-session locks and a bounded in-process coordinator on one FastAPI worker. Sessions expire after 60 minutes idle. Qdrant arrives for retrieval only. Alternatives: WebSockets, Redis/Celery and durable application database. Deferred until latency, hosting or durability demonstrates need.
+Use polling, per-session locks and a bounded in-process coordinator on one FastAPI worker. Sessions, learner evidence and document chunks expire after 60 minutes idle. Retrieval also stays in memory for the MVP. Alternatives: WebSockets, Redis/Celery, Qdrant and durable application databases. Deferred until measured latency/hosting/durability needs justify them and scope is authorized.
 
 Consequence: process restart loses histories/boards; multiworker/serverless deployment is incompatible without redesign. A public service needs access/cost controls beyond opaque IDs.
 
@@ -78,15 +78,15 @@ Evidence: at least three curated utterances per language, original/normalized al
 
 ## D10 — Text-PDF RAG and embeddings
 
-Status: **accepted tools; proposed pipeline; embedding model open before M6**.
+Status: **superseded for the MVP by D21**; PyMuPDF remains selected.
 
-Use PyMuPDF for text extraction and Qdrant for page-aware, session-scoped retrieval. Choose multilingual embedding provider/model, dimensions and version; validate Hindi/English retrieval and budget. Alternative: send entire PDFs to every question or introduce an orchestration framework. Rejected for context size, cost and unnecessary complexity.
+Original proposal: PyMuPDF extraction plus Qdrant/embeddings for page-aware retrieval. The user's refined MVP explicitly removes the vector database prerequisite in favor of session-owned in-memory chunks and simple retrieval. Do not implement this original infrastructure plan. Sending entire PDFs on every turn or adding an orchestration framework remains unnecessary.
 
 Consequence: scanned PDFs and visual diagram extraction are unsupported initially. Citation validation checks retrieved provenance; content faithfulness still needs evaluation. Confirm PyMuPDF licensing suitability for intended distribution during setup/release review.
 
 ## D11 — Simulation registry
 
-Status: **accepted deterministic/no-code constraint; proposed first example**.
+Status: **optional/deferred simulation; accepted deterministic/no-code constraint**.
 
 First simulation is projectile motion without drag. Fixed-step animation and analytical/reference calculations use bounded parameters. LLM selects a registered type and values. Alternative: generated simulation source or an arbitrary expression language. Rejected because execution safety and correctness are harder than a narrow useful demo.
 
@@ -94,9 +94,9 @@ Consequence: new simulations require implementation/tests; simulation controls i
 
 ## D12 — Student drawing interpretation
 
-Status: **accepted interaction requirement; interpretation open before M8**.
+Status: **deferred from the hackathon MVP**; no assessment integration authorized by this task.
 
-Capture persistent attributed strokes with whole-stroke erasure and selection. Provide deterministic feedback for constrained tasks first. Decide whether broader feedback needs a vision-capable Gemini configuration and safe rasterization; budget, image format and evaluation fixtures remain unresolved.
+If student input/assessment is later requested, preserve attributed IDs and prefer constrained deterministic feedback before broader vision interpretation. Do not add advanced handwriting/drawing assessment, vision adapters or evaluation infrastructure before the core bilingual adaptive tutor is reliable.
 
 Alternative: claim general handwriting/math recognition from raw stroke coordinates. Rejected as unverified. The UI must state supported feedback scope and express uncertainty for unsupported work.
 
@@ -104,7 +104,7 @@ Alternative: claim general handwriting/math recognition from raw stroke coordina
 
 Status: **open before deployment**, local controlled demo is proposed.
 
-Choose hosting, HTTPS/proxy strategy, writable audio storage, Qdrant lifecycle, spend cap, retention expectations and any authentication. A local single-process design cannot simply be moved to multiple ephemeral workers. No deployment/publication is authorized by this documentation task.
+Choose hosting, HTTPS/proxy strategy, temporary audio storage, spend cap and retention/access expectations before deployment. Qdrant, authentication and persistent user databases remain deferred; prefer controlled-demo access over introducing that infrastructure. A local single-process design cannot simply be moved to multiple ephemeral workers. No deployment/publication is authorized by this refinement task.
 
 Resolve with actual constraints and update the storage/API decisions before publishing. Do not introduce full production infrastructure solely for a hypothetical future host.
 
@@ -158,6 +158,174 @@ Optional snapshot layout metadata records flat groups, label containment, connec
 
 Diagnostics are advisory for raw commands; layout helpers fail clearly when a fit or straight connector cannot be made. No obstacle-avoiding router, automatic graph/tree solver, nested groups or exact font-ink measurement is included. Python currently validates/preserves intent, while placement/intersection calculations are TypeScript-only. Server-side planning enforcement is a later integration decision, not a claim of existing M2 functionality.
 
+## D19 — Native-language conceptual scaffolding and adaptation are core
+
+Status: **accepted refined scope, 2026-11-28; runtime planned for M2–M5**.
+
+Prioritize Indian learners studying English-medium material in a more comfortable spoken language. Hindi/Hinglish explanations preserve English academic terminology; English remains a mode/fallback. Track demonstrated understanding, weak concepts and suspected misconceptions with session-local student/check evidence. The alternative of making adaptation a stretch goal is superseded by the user's explicit core requirement.
+
+Consequence: a static translated explanation is insufficient for the final MVP. Test remediation and revision of misconceptions without inferring ability from language fluency, accent, silence or tutor narration. No permanent learner profile/database is needed.
+
+## D20 — Minimal semantic readiness, reuse existing serialization
+
+Status: **implemented, 2026-11-28**.
+
+Audit found existing IDs, revisions, author/source attribution, order, bounds, groups, label containment, connectors and JSON snapshots sufficient for geometry/state. Only object-level meaning was missing. Add optional `semantic` label/role/relationships to existing object/create/update schemas in Pydantic/Zod, with metadata-only updates, active-ID validation and deterministic deletion cleanup. Reuse command journaling and Zustand serialization; no renderer/layout rewrite, second store, reference resolver or provider integration is needed now.
+
+Alternative: introduce a parallel semantic database, new command family or automatic meaning inference for old fixtures. Rejected as unnecessary and prone to drift. Labels/roles are required when semantic metadata is supplied, but generic legacy commands remain valid. Future M2 teaching must annotate relevant objects and clarify missing/ambiguous meaning. Descriptive links do not prove a valid tree; traversal/cycle checks are future resolver work.
+
+Deletion prunes links on affected survivors and increments their object revisions once, while the board increments once per command. Explicit semantic null clears meaning; omission preserves it. Full snapshots already carry the new field. Unknown/self/duplicate links are rejected, not silently repaired. Source/identity/geometry are unchanged.
+
+## D21 — Session-memory PDFs and explicit keyless demonstration
+
+Status: **accepted refined direction; implementation planned at M2–M6**.
+
+Keep PyMuPDF but store page-aware chunks in session-owned memory, with requested-document filtering, simple ranked text retrieval and English academic-term query expansion for Hindi/Hinglish questions. Qdrant and an embedding service are not prerequisites. Evaluate in-memory embeddings only after retrieval evidence demonstrates a need. Delete temporary PDFs after parsing and all chunks on session expiry/deletion/restart.
+
+Keep a clearly labeled demo mode without secret keys: fixture segments, sample audio/alignment and scripted adaptive branches. Current fixture health/playground is only a foundation, not finished spoken/adaptive teaching. Never silently replace live output or claim prerecorded transcription was recognized live.
+
+Consequence: process restart loses documents, learner state and conversations; this is acceptable for the controlled hackathon MVP and must be visible. No authentication, persistent user database, complex queues or optional simulation/assessment work is required before the core teaching gate.
+
+## D22 — M2 text delivery, bounded evidence and provider boundary
+
+Status: **implemented, 2026-11-28; live Gemini compatibility unverified**.
+
+M2 reuses DrawingCommand, BoardDocument, reducers and the existing Next rewrite. Implement REST session creation/read/preferences, question/turn polling and `POST /sessions/{sid}/text-delivery`. SessionView is a flat versioned resource with board/messages/concepts and preferences; TurnView is returned from both acceptance and polling. These are executable M2 contracts; the later audio resource sketches remain future work. No new runtime dependency, storage service or deployment is needed.
+
+Reserve create aliases and command IDs before publication. Retain exactly one unacknowledged text segment; a delivery acknowledgement commits that entire server-held manifest, adds the delivered tutor message/check and validated learner update, then starts the next segment. A final acknowledgement releases the turn. Alternative: commit on generation or treat polling as delivery. Rejected because unseen teaching would enter board/history/evidence. Text acknowledgement is a trusted-client display claim, not evidence that a learner read/understood it; M5 audio-prefix reconciliation is still unimplemented.
+
+Sessions have per-session locks, UUID mutation deduplication, board revision/turn/epoch checks, 60-minute idle expiry, 30-second cleanup, 240-second turn deadline, two concurrent segment jobs and 100 retained sessions. Polling does not renew retention. Additional bounds: 100 turns/400 messages, 500 mutation receipts, eight segments, 30 operations/segment, 200/turn and 100 KiB/100-object planner context. Reject admission instead of queueing without bounds. Start-fresh/reload creates an independent session; old retained sessions expire. Single process only; memory is lost on restart.
+
+The deterministic resolver accepts explain/highlight/remove plus left node, second equation and right subtree, with optional “the”. It checks ties, hierarchy connectivity, cycles/multiple parents, bounds and ownership. Subtree deletion includes explicitly linked tree edges/labels and enumerates individual existing erase commands; geometry/groups never imply descendants. Other phrases are not destructive resolver intents. No general language/voice parser or automatic graph repair was added.
+
+Learner updates use a disclosed exact-answer binary-tree rubric linked to the current student message. A wrong claim creates a suspected misconception/weak concept; explicit corrected reasoning dismisses it and records demonstrated understanding. This bounded rubric runs in both modes. Provider prose, silence, language and tutor output cannot update learner state. Alternative: accept arbitrary provider mastery assertions. Rejected because referential validity alone does not establish pedagogical evidence. General assessment, richer concepts and human bilingual quality review remain unverified limitations.
+
+Gemini uses the official [structured-output REST Interactions example](https://aistudio.google.com/docs/structured-output), consulted 2026-11-28: configured model, API revision `2026-05-20`, `store:false`, a small JSON schema, and application validation of the encoded existing-command array. The model and key must be supplied together; no default model/account support is assumed. Socket timeout is 25 seconds, coordinator deadline 55 seconds including one validation repair; actual transport slots remain bounded if a canceled thread is still exiting. Provider failures never silently produce demo lessons. Deterministic reference resolution/rubric logic is shared local behavior in both modes. Mocked transport tests pass; live response shape/model/schema compatibility and quality are not established without credentials.
+
+Affected contracts: `session.v1`, `turn.v1`, `segment-plan.v1`; counterparts live in `schemas/teaching.py` and frontend `features/session/schema.ts`. Existing board protocol remains unchanged. Fixture geometry is exported from the existing TypeScript layout helpers into reviewed `fixtures/teaching-tree.json`, avoiding a second server layout engine.
+
+## D23 — Align M2 with the original M2.1 interactive teaching protocol
+
+Status: **implemented with mocked/fixture/browser evidence, 2026-11-28; live provider verification pending**. Supersedes D22's smaller teaching envelope, encoded command string and scripted-only learner inference. D22's session, delivery, bounds and cancellation boundaries remain in force.
+
+Extend the existing version 1 teaching contracts additively rather than introducing another endpoint, board vocabulary or store. A lesson has an opaque ID, topic, bounded learning objectives and optional brief outline. Published segments carry lesson/turn IDs, narration, existing DrawingCommands, exact phrase cues assigning operation indices, existing-object references, optional source references/check/understanding updates, layout intent and continuation status. Legacy plans without the additive fields still validate; publication fills lesson identity, whole-narration cues and continuation defaults. Strict older consumers must adopt the matching updated schemas. No audio times are estimated.
+
+The typed TeachingContext projects the **committed rendered scene**, including semantics and layout, recent messages, acknowledged/completed segments, current lesson/topic/objectives, self-reported proficiency, language, English terminology preference, pace, concept evidence and optional provided document excerpts. Queued/projected commands are excluded. A new explicit topic starts a new lesson; follow-up questions preserve lesson identity and reuse the scene. The existing `/sessions/{sid}/turns` endpoint handles initial and subsequent teaching. No separate lesson-generation route existed to reuse.
+
+Gemini receives a dedicated `system_instruction` and a structured JSON Schema derived from SegmentPlan and the existing drawing union. Application validation still enforces bounds, IDs/revisions, cue coverage/phrases, source provenance, ownership and student evidence. Remove only provider-irrelevant annotations/discriminators and translate oneOf/const to supported forms; do not hide commands in an unconstrained JSON string. Official [structured output](https://aistudio.google.com/docs/structured-output), [Interactions request](https://aistudio.google.com/api-reference/interactions-api/create-interaction) and [response](https://aistudio.google.com/api-reference/interactions-api) docs were consulted. Parse completed model-output steps, excluding thoughts/tool output; retain the earlier flat output envelope for compatibility. Preserve the existing revision header, timeout/transport bounds and one validation repair. Schema complexity/account compatibility require the opt-in live smoke test; mocks are not live evidence.
+
+Keep the disclosed exact-answer binary-tree rubric, now with a visible zero-child leaf counterexample. Broader model learner updates require an explicit reply to a delivered tutor comprehension check, the current student message ID and a literal quote from that answer. Suspected misconceptions need descriptions. Apply an update only once per turn and only on delivery; retain evidence IDs and mark broader estimates `model_hypothesis`. These are revisable pedagogical estimates, not independently verified correctness or diagnoses. Tutor text, missing responses and language/proficiency labels alone cannot establish understanding. Alternative: continue accepting only two canned answers, or trust unrestricted model mastery claims. The former misses M2.1 adaptation; the latter lacks evidence boundaries.
+
+Optional document context is bounded **caller-provided text**, scoped to the owning turn. Citations must match provided document/page/chunk triples; display them as provided sources. This proves provenance labels, not source authenticity or claim faithfulness. PDF parsing, retrieval, uploads and M6 infrastructure remain unimplemented. Without excerpts, citations are rejected.
+
+Fixture geometry for binary search, the right triangle, TCP curves, the gradient analogy and the counterexample is authored through existing layout helpers. Layout intent is remapped with reserved IDs and validated against the projected snapshot, then committed with its segment. Raw model coordinates are validated, not silently repositioned or guaranteed free of overlaps. Narration/geometry demonstrate simplified concepts, not a TCP simulator or convergence proof.
+
+Preserve omitted optional command fields through publication and response serialization. Expanding defaults would turn an omitted semantic update into explicit null, clearing object meaning during a geometry change. Regression evidence now exercises TCP graph updates followed by semantic highlighting, gradient movement and ID-preserving contextual turns.
+
+No dependency, provider substitution, storage service, audio synthesis, STT, interruption scheduler or deployment was added. The exact next gate is live Gemini schema/quality verification using the explicit opt-in test and configured server-only key/model.
+
+## D24 — Explicit narrated visual intent and bounded teaching-quality repair
+
+Status: **implemented and verified with fixture/mocked/browser evidence, 2026-11-28; live quality comparison unavailable**.
+
+Retain one Gemini planner and the M2.1 session/delivery pipeline. Add optional TeachingStep (concept, prerequisites, verbatim spoken visual-purpose span), teachingFocus and introducedConceptIds. Derive introduced coverage from acknowledged segments of the same lesson, not planned/queued work, and never equate tutor coverage with student mastery. Five small authored topic sequences provide deterministic prerequisite hints; unknown topics remain model-planned. This reuses existing turns/segments rather than adding an independent curriculum store or orchestrator.
+
+Require model visual output to supply matching, ordered narration triggers and explicit purpose. The teacher prompt explains prerequisite order, why-to-draw language, incremental derivation, short labels, conversational multilingual speech and object reuse; context supplies topic-specific English academic terms and a single syntax example. Reject duplicate kind/label/role creations, paragraph-sized labels, equations over 160 code points, obvious speech markup and undelivered declared prerequisites. M1 command/snapshot behavior and limits are unchanged. Legacy teaching envelopes remain readable; fixture/local plans explicitly supply their authored intent/cues. Strict consumers must adopt the additive schema fields.
+
+Replace generic repair text with sanitized validation code/path/hint, including unsupported actions and nonexistent references. Keep one feedback-guided regeneration under existing deadlines/transport limits, then fail safely. Do not echo raw provider/validation input in feedback. Alternatives: unconditional retries, silently guessed triggers or a second model judging/repairing each segment. Rejected because they obscure errors, weaken narration alignment or introduce orchestration/cost beyond the user's request.
+
+Evaluate through actual session generation and delivery using eight safe authored questions. Frozen baseline/refined fixture reports isolate newly explicit purpose coverage and one long caption; all automated criteria improve from 0/8 to 8/8 complete cases, while existing sequence/reuse/cue checks remain passing. This is not a live-model quality score: credentials/model were absent, and semantic correctness/naturalness still need human review. The dataset carries separate visual/conceptual review criteria; mocked corruption tests prove repair behavior only. Evaluation CLI supports an explicitly selected live run without fixture fallback and emits criteria summaries rather than raw model/private content.
+
+Affected contracts: additive TeachingStep/TeachingFocus plus completed-segment coverage fields in SegmentPlan, TeachingContext and matching Zod/versioned exports. See `docs/teaching-evaluation.md` and PROGRESS for actual results. No dependency, fine-tuning, multi-agent architecture, TTS/timeline scheduler or infrastructure was introduced.
+
+## D25 - User-selected OpenRouter Nemotron teaching transport
+
+Date: 2026-11-29. Status: accepted and implemented for the user's explicit request to use Nemotron 3.5 Lightning with an existing root `.env` OpenRouter key.
+
+Use `TEACHING_PROVIDER=openrouter` by default and pin `OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning`. Retain explicit Gemini selection for compatibility; fixture mode remains clearly labeled and keyless. Reuse the existing teaching prompt, canonical drawing schemas, validation/reducer preparation and one repair budget. There is no new SDK, infrastructure, browser key exposure, silent provider/model substitution or free-tier fallback.
+
+OpenRouter receives bearer authentication and `response_format` JSON Schema with `provider.require_parameters=true`. Keep 25-second requests, a 256 KiB response cap, two real worker slots, existing turn deadlines/epochs, and reject incomplete/refused/error completions. HTTP failures become fixed actionable messages without echoing provider bodies. Optional reasoning is disabled: initial live requests produced incomplete output; disabling it produced completed structured text. Actual teaching tests then exposed missing cues, mismatched operation coverage and trigger phrases. Require cue/intent fields in the provider projection and add a complete canonical-command example with exact cue spans. These measures improve generation; all existing validators still decide publication. No triggers or IDs are guessed after generation.
+
+Alternatives: replace the teaching/session system, silently use the free variant, automatically fall back to Gemini or weaken validation. Rejected because the user requested a specific provider/model and the existing protocol already covers the teaching/renderer boundary. Wire contracts and dependency locks are unchanged. Root `.env` credentials were read only by server settings and were not edited or logged.
+
+Evidence: mocked provider selection/structured payload/error sanitization/repair tests, and an opt-in live first-segment service test passed. Broader multilingual quality and complete lesson evaluation remain open. See PROGRESS for final checks. Official sources consulted: [model](https://openrouter.ai/nvidia/nemotron-3.5-lightning), [structured output](https://openrouter.ai/docs/guides/features/structured-outputs), [reasoning controls](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens), [error handling](https://openrouter.ai/docs/api/reference/errors-and-debugging).
+
+## D26 - Compile the OpenRouter visual batch from one explicit spoken reason
+
+Date: 2026-11-29. Status: accepted and implemented for the reported BFS validation failure; full BFS pedagogical acceptance remains open.
+
+Actual live attempts showed repeated disagreement between model narration, purpose spans and cues, plus omitted creation metadata and conflicting completion fields. Prompt-only instructions and one generic regeneration were insufficient. Keep the existing teaching/session/renderer architecture and canonical protocol. Narrow only the OpenRouter generation schema: reuse canonical command definitions while requiring creation IDs/semantics, retaining lesson identity, and asking for one visual batch with one explicit spoken reason rather than duplicated cue strings. Compile that reason into narration when needed and a single batch cue with exact indices; then run all existing Pydantic, quality and scene/reducer validators. The reason is supplied by the model; the adapter supplies no educational facts, object references or timing estimates. Existing explicitly supplied full-plan cues must validate as supplied and are never overwritten.
+
+Cap provider explanation at 299 code points and visual reason at the canonical 300, preserving the 600-code-point wire narration limit. Overlong/invalid output is rejected, never truncated. Repairs retain one bounded rejected candidate in the same request's assistant message, followed by sanitized code/path/hint and the unchanged committed context; candidate content is treated as untrusted data. Do not log, persist or return it to the browser. One repair, request/worker/turn bounds and no-execution policies remain unchanged. Final failure messages expose only a fixed validation category.
+
+Pin OpenRouter's upstream to Fireworks for this same requested model and disable upstream fallback. [OpenRouter](https://openrouter.ai/docs/guides/features/structured-outputs) documents endpoint-dependent enforcement; [Fireworks](https://docs.fireworks.ai/structured-responses/structured-response-formatting) documents enforced schema generation with local references and composition. A safe live comparison confirmed Fireworks responses. Account/rate/outage errors remain explicit; no model, fixture or upstream fallback hides them.
+
+Alternatives: weaken trigger/reference validation, fabricate missing intent after generation, increase unbounded retries, or change model. Rejected because they undermine teaching/synchronization contracts, hide faults or exceed the user-selected provider scope. This projection/compilation is local to OpenRouter; canonical JSON exports, browser Zod, legacy Gemini and fixture contracts are unchanged. Unit regressions and two final cold-start browser Ask/deliver checks pass; a live continuation rate limit and duplicate-visual rejection remain documented in PROGRESS. No full-lesson or multilingual quality claim follows from those checks.
+
+## D27 - Classify teaching failures and keep model state rules out of generation guesses
+
+Date: 2026-11-29. Status: implemented for the user's integration-repair request; full live teaching acceptance remains open.
+
+Map known scene/session/reducer rejections to specific safe repair codes/paths/hints. Preserve those codes in the existing TeachingError.code string field and expose stage/path/attempt metadata in standard backend logs. Schema feedback uses canonical field names and error types, never raw offending values or unknown keys. Unexpected code errors stop as teaching_internal_error without spending a model repair; unknown validation failures stop as unclassified_validation. One repair remains the maximum for classified output errors. No logging of prompts, credentials, rejected candidates or student evidence is introduced. Wire fields and canonical JSON exports are unchanged; clients should treat the existing code field as an open string, as current Zod/Pydantic schemas do.
+
+Narrow the OpenRouter generation projection to the actual turn state: no unprovided citations, unlinked/out-of-position learner updates, later lesson mutation, destructive model actions or over-budget commands. Require completion in the last segment. A real five-step BFS trial exposed a stale expectedRevision from model output. Do not ask the model to generate concurrency assertions: its projection allows only omitted/null expectedRevision, while the server's base-revision/epoch guards and the existing canonical reducer still validate any received explicit revision. Alternatives: remove incorrect revisions after generation, weaken scene validation or retry indefinitely. Rejected because they conceal faults or weaken state authority. Duplicate feedback now names an exact safe context path to the conflicting object, rather than merely saying to reuse something.
+
+Allow explicit bounded provider/model IDs, upstream selection and reasoning mode in settings so candidates can be evaluated without editing code. Preserve defaults: nvidia/nemotron-3.5-lightning, Fireworks, reasoning disabled. Explicit auto upstream omits order but keeps require_parameters=true and allow_fallbacks=false. Explicit default reasoning omits that parameter for models with their own defaults. No automatic model, endpoint, JSON-mode or fixture fallback exists. Current root `.env` is unchanged. [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection) informed request parameters.
+
+Alternatives: blame the model from an undifferentiated invalid_plan, automatically change the user-selected model, or treat mocked tests as live-quality evidence. Rejected: actual live failures must distinguish application bugs from generated state mistakes. Offline regressions pass, but final live Nemotron browser continuation still fails duplicate_visual. A free Gemma comparison returned HTTP 404 under the strict settings; it is not a validated replacement. See PROGRESS for commands, counts and limitations. No new infrastructure, dependencies, agents, fine-tuning or audio features were added.
+
+## D28 - Generic keyed visual intents compiled by the backend
+
+Date: 2026-11-29. Status: implemented under the user's explicit request for an idempotent, general teaching-action compiler rather than a BFS-specific patch. Broader live pedagogical acceptance remains open.
+
+The model now declares semantic operations over lesson-scoped keys: ensure_node/text/equation/plot, connect, highlight and traverse_graph. The server owns stable IDs, first placement, updates, endpoint geometry and canonical drawing commands. Same-key ensures are upserts on the existing object; kind/shape and connection identity cannot silently change. Explicit keys, rather than labels alone, define identity so independent examples can legitimately contain the same visible symbol. Unknown/deleted/conflicting keys reject safely. Different keys can still represent semantically unnecessary objects; this boundary does not claim to solve unrestricted semantic identity inference.
+
+Use a private pure compiler and a session-local registry. Compilation and canonical reducer preview happen on copies of the committed full snapshot; the snapshot is a backend-only planner argument, not a fabricated journal or model prompt. Prepare reserves/remaps IDs using the existing path. Binding deltas publish with the ready segment and commit only under ordered delivery/epoch guards. Failed, expired or unplayed work never updates committed bindings. The model receives a compact committed catalog; it does not receive internal binding records or command journals. Existing explicit legacy plans, fixture mode and the Gemini adapter remain compatible.
+
+The new provider projection removes raw operations/layout/object IDs and redundant isFinal. It retains one continuation status and one model-authored spoken visual reason; compilation produces the existing isFinal, exact narration cue and validated command batch. It prunes unused renderer schema definitions from the provider grammar. The browser's canonical Pydantic/Zod contracts and renderer remain unchanged; the new visual-actions.v1 JSON Schema is provider-only. Raw legacy input, when used through the retained compatibility path, still validates as supplied rather than being silently deduplicated.
+
+Reuse canonical geometry/data validation, restricted arithmetic/KaTeX checks, data_bounds, reducer, semantics and layout metadata. The frontend TypeScript helpers are not importable into Python, so the small deterministic backend placement subset is checked by shared authored fixtures against the existing TypeScript inspector/renderer. No second frontend engine, graph-solver dependency or node-repositioning heuristic is introduced. Straight blocked connectors and full scenes fail explicitly.
+
+Traversal facts are computed from supplied graph data for breadth-first and depth-first strategies, independent of topic strings. Queue/stack and visited displays reuse stable IDs; computed facts join the catalog only after delivery. This grounds selected graph actions without fine-tuning, agent orchestration or pretending arbitrary narration is mathematically verified. Current live model selection of those actions is not yet accepted.
+
+Alternatives: more prompt-only retries, silently dropping duplicates or revisions, fuzzy label-based merges, BFS topic-name branches, or a new renderer/infrastructure. Rejected because they retain model ownership of state, hide identity errors, conflate distinct examples or exceed scope. Consequences: a bounded new internal action grammar and registry lifecycle require future partial-prefix reconciliation in M3/M4; no such audio behavior is claimed now. The registry is memory-only and expires with the session.
+
+Evidence: 180 backend, 109 frontend and 15 browser fixture tests pass; shared output cases cover five diagram families and two traversal strategies. Live Nemotron completed a four-step service turn and a three-step browser turn ending at a comprehension check. This is not broad multilingual/pedagogical acceptance. See PROGRESS and docs/teaching-actions.md for checks, tradeoffs and limitations.
+
+## D29 - Inherit existing connection identity; compare undirected endpoints symmetrically
+
+Date: 2026-11-29. Status: implemented for the reported connection-key conflict.
+
+An omitted directed flag previously defaulted to true even on an existing undirected edge. Tuple comparison also incorrectly treated undirected B-A as different from A-B. Requiring endpoint declarations for reuse made both mistakes more likely. Make the private Connect endpoint/direction fields optional: existing keys inherit omissions, while new keys require both endpoints and keep the previous directed-by-default behavior. Key-only reuse emits a highlight of the existing object. Undirected endpoint reversal preserves original IDs, geometry, layout and stored endpoint order.
+
+Explicit direction changes or different endpoints under an existing key still reject. A directed reversal remains a different edge. Alternatives: silently ignore all conflicting declarations, rewrite the graph, or force the model to restate every field. Rejected because they hide incorrect lesson state or retain unnecessary duplication. The provider prompt/schema and repair hint now teach key-only reuse and fresh keys for genuinely different edges.
+
+The private v1 grammar change is additive; old explicit declarations remain valid. Canonical browser contracts are unchanged. Three red/green reproductions and negative direction/default tests pass, together with the existing service/renderer fixtures. The exact reported runtime payload was not available, and no new live success is claimed. The user's non-reloading API remains running until their manual restart; in-memory sessions are not migrated. See PROGRESS for actual verification counts and remaining limitations.
+
 ## Updating decisions
 
+Current review (2026-11-28): D22/D23/D24 record M2.1 runtime, provisional check-linked estimates and the visual-coherence policy/evaluation boundary. D19/D21 now have scripted text teaching/adaptation; spoken teaching, general adaptive assessment and memory PDF runtime remain future work. Proposed audio/playback APIs are not implemented services. See PROGRESS.md for evidence and the exact next task.
+
 Add date, status, evidence, alternatives and consequences for significant changes. Link results from `PROGRESS.md` and revise affected protocol/roadmap/setup instructions. Preserve the difference between a user requirement and an implementation proposal.
+
+## D30 - Own check progression and label fitting in the application
+
+Date: 2026-11-30. Status: implemented for the reported repeated checks and clipped/unfocused diagrams; full generated lesson quality remains open.
+
+Store the pending delivered check on the server and expose additive nullable pendingCheckId. The classroom uses that target automatically, exposes explicit separate-question intent, and suppresses obsolete answer buttons. Only ordered delivery consumes/supersedes a check or commits assessment. Explicit auto/answer requests opt into routing; legacy omitted intent remains compatible. Reject consumed/superseded check IDs. Require a quote-linked first-segment assessment for live answers and make learnerUpdate a root required property in the OpenRouter request schema, with evidence ID/short-answer quote constraints. Exact normalized repeated checks and unchanged continuations of introduced concepts get the existing single repair. Alternatives: infer answers only from text keywords, infer mastery from narration, leave a stale local reply ID, or accept repeated checks. Rejected because question intent and delivery state belong to the application, and evidence must come from the student.
+
+Use a provider-specific visual-intent teaching policy rather than mixing canonical drawing-command instructions with later overrides. Prefix new generated keys by visual kind, while accepting delivered legacy keys for their original kind. Preserve canonical renderer payloads and the explicit Gemini path. Calculated graph previews and nextFacts are labelled prospective; no queued actions become committed context. New traversal states cannot skip prerequisites. No topic-name logic is added to the compiler.
+
+Stop blanket highlighting on ensure/new-edge creation; explicit emphasis and current-traversal focus remain. Unchanged ensures/highlights generate no renderer operations. Mirror the renderer's bounded wrapping estimate for node-label fit, enlarge non-box label bounds, adjust right-triangle containment and add two-pixel SVG ink padding. Chromium ink measurements caught clipping missed by numeric estimates. Alternatives: reduce below the canonical font-size allowlist, silently truncate labels, shrink all content, or reposition existing geometry. Rejected to preserve legibility, identity and layout authority.
+
+Affected contracts: additive SessionView field, additive Question intent, internal OpenRouter prompt/schema projection, compiler highlight behavior and compiled authored fixtures. The DrawingCommand union, dependencies, model selection, credentials, audio and infrastructure are unchanged. Strict schema mode still requires application validation; see [OpenRouter structured outputs](https://openrouter.ai/docs/guides/features/structured-outputs).
+
+Evidence: authored interaction regressions span graph traversal, scheduling and geometry; browser tests verify automatic answer requests and actual label glyph bounds. The configured live model now passes an answer assessment against an explicitly authored graph/check. Fully generated BFS/DFS trials still fail contract/content checks and are not accepted as complete lessons. See PROGRESS and docs/teaching-evaluation.md for commands and limitations.
+
+## D31 - Diagnose rejected output locally and compile bounded graph topology
+
+Date: 2026-11-30. Status: graph execution verified live; pedagogical narration acceptance remains open.
+
+Use explicit opt-in local rejected-plan diagnostics, not generic frontend hints, to identify the failing layer. Capture original output, compiled commands and full structured errors without request/history context or credentials. The live reproduction failed on duplicate visited-node creation into occupied cells, rather than the earlier unretained data error. Retain strict canonical validation and the one-repair ceiling.
+
+Compile model-authored 3-5-node graph topology atomically through the existing visual compiler and bounded connector router. Reuse lesson binding publication and delivery guards; subsequent traversal states are deterministic. Capability detection maps BFS/DFS names to existing strategy parameters, with no authored example fallback. Alternatives: more prompt repairs, silently merging same-label nodes, changing bounds validators or rewriting the renderer. Rejected because they hide state mistakes or exceed this scoped fix. No dependencies, model change, synchronization rewrite or new infrastructure. Both live visual traversals complete; narrated DFS semantics still require correction. See PROGRESS for actual evidence and limitations.

@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "provenance": "Original authored educational inputs and review criteria; no private student data.",
+  "cases": [
+    {
+      "id": "search-en",
+      "language": "en",
+      "questions": ["Explain binary search"],
+      "visualStages": [
+        "draw_rectangle",
+        "highlight_object",
+        "highlight_object"
+      ],
+      "terms": ["sorted array", "midpoint"],
+      "review": "Establish sorted order before midpoint comparison; explain why half can be discarded."
+    },
+    {
+      "id": "search-hinglish",
+      "language": "hinglish",
+      "questions": ["Explain binary search in Hinglish"],
+      "visualStages": [
+        "draw_rectangle",
+        "highlight_object",
+        "highlight_object"
+      ],
+      "terms": ["sorted array", "midpoint"],
+      "review": "Use natural Hinglish with English terms; connect each highlight to the comparison."
+    },
+    {
+      "id": "pythagoras-en",
+      "language": "en",
+      "questions": ["Explain Pythagorean theorem step by step"],
+      "visualStages": ["draw_polygon", "write_equation", "write_equation"],
+      "terms": ["right triangle", "hypotenuse"],
+      "review": "Identify the right angle and hypotenuse before the squared relation, then derive the 3-4-5 example."
+    },
+    {
+      "id": "pythagoras-hi",
+      "language": "hi",
+      "questions": ["Explain Pythagorean theorem step by step"],
+      "visualStages": ["draw_polygon", "write_equation", "write_equation"],
+      "terms": ["right triangle", "hypotenuse"],
+      "review": "Conversational Hindi; retain accurate English academic terms and explain equations aloud without raw LaTeX."
+    },
+    {
+      "id": "tcp-en",
+      "language": "en",
+      "questions": ["Explain TCP congestion control"],
+      "visualStages": ["plot_function", "update_object"],
+      "terms": ["congestion window", "slow start", "congestion avoidance"],
+      "review": "Explain axes/window before comparing growth modes; reuse one curve and disclose this is a simplified illustration."
+    },
+    {
+      "id": "gradient-hinglish",
+      "language": "hinglish",
+      "questions": ["Explain gradient descent using a visual analogy"],
+      "visualStages": ["plot_function", "move_object"],
+      "terms": ["loss", "gradient", "learning rate"],
+      "review": "Establish loss and slope before the downhill step; distinguish analogy from a convergence guarantee."
+    },
+    {
+      "id": "counterexample-hi",
+      "language": "hi",
+      "questions": ["A binary tree always has exactly two children"],
+      "visualStages": ["draw_circle"],
+      "terms": ["binary tree", "children"],
+      "review": "State the at-most rule, draw a zero-child leaf and explain why it disproves exactly two; ask a focused check."
+    },
+    {
+      "id": "contextual-search",
+      "language": "en",
+      "questions": [
+        "Explain binary search",
+        "Why is sorted order important here?"
+      ],
+      "visualStages": [
+        "draw_rectangle",
+        "highlight_object",
+        "highlight_object",
+        "highlight_object"
+      ],
+      "terms": ["sorted", "midpoint"],
+      "review": "Answer using the delivered array; preserve IDs and highlight an existing cell rather than creating a second array."
+    }
+  ]
+}

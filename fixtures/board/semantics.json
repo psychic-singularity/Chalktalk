@@ -1,0 +1,159 @@
+{
+  "commands": [
+    {
+      "type": "draw_circle",
+      "commandId": "root-draw",
+      "id": "root",
+      "data": { "kind": "circle", "x": 600, "y": 180, "radius": 40 },
+      "semantic": { "label": "Root node", "role": "tree_node" }
+    },
+    {
+      "type": "draw_circle",
+      "commandId": "left-draw",
+      "id": "left",
+      "data": { "kind": "circle", "x": 350, "y": 360, "radius": 40 },
+      "semantic": {
+        "label": "बायाँ node",
+        "role": "tree_node",
+        "relationships": [{ "type": "child_of", "targetId": "root" }]
+      }
+    },
+    {
+      "type": "draw_circle",
+      "commandId": "right-draw",
+      "id": "right",
+      "data": { "kind": "circle", "x": 800, "y": 360, "radius": 40 },
+      "semantic": {
+        "label": "Right node",
+        "role": "tree_node",
+        "relationships": [{ "type": "child_of", "targetId": "root" }]
+      }
+    },
+    {
+      "type": "draw_circle",
+      "commandId": "leaf-draw",
+      "id": "leaf",
+      "data": { "kind": "circle", "x": 980, "y": 520, "radius": 35 },
+      "semantic": {
+        "label": "Right leaf",
+        "role": "tree_node",
+        "relationships": [{ "type": "child_of", "targetId": "right" }]
+      }
+    },
+    {
+      "type": "write_equation",
+      "commandId": "eq1-write",
+      "id": "eq1",
+      "data": {
+        "kind": "equation",
+        "x": 100,
+        "y": 620,
+        "width": 400,
+        "height": 80,
+        "latex": "a^2+b^2=c^2",
+        "fontSize": 28
+      },
+      "semantic": {
+        "label": "First equation",
+        "role": "equation",
+        "relationships": [{ "type": "explains", "targetId": "root" }]
+      }
+    },
+    {
+      "type": "write_equation",
+      "commandId": "eq2-write",
+      "id": "eq2",
+      "data": {
+        "kind": "equation",
+        "x": 600,
+        "y": 650,
+        "width": 450,
+        "height": 80,
+        "latex": "y=x^2",
+        "fontSize": 28
+      },
+      "semantic": { "label": "  Second equation  ", "role": "equation" }
+    },
+    {
+      "type": "update_object",
+      "commandId": "root-meaning",
+      "objectId": "root",
+      "semantic": {
+        "label": "Root node",
+        "role": "tree_node",
+        "relationships": [
+          { "type": "parent_of", "targetId": "left" },
+          { "type": "parent_of", "targetId": "right" }
+        ]
+      }
+    },
+    {
+      "type": "update_object",
+      "commandId": "right-meaning",
+      "objectId": "right",
+      "semantic": {
+        "label": "Right subtree",
+        "role": "subtree_root",
+        "relationships": [
+          { "type": "child_of", "targetId": "root" },
+          { "type": "parent_of", "targetId": "leaf" }
+        ]
+      }
+    }
+  ],
+  "expectedMetadata": {
+    "root": {
+      "label": "Root node",
+      "role": "tree_node",
+      "relationships": [
+        { "type": "parent_of", "targetId": "left" },
+        { "type": "parent_of", "targetId": "right" }
+      ]
+    },
+    "left": {
+      "label": "बायाँ node",
+      "role": "tree_node",
+      "relationships": [{ "type": "child_of", "targetId": "root" }]
+    },
+    "right": {
+      "label": "Right subtree",
+      "role": "subtree_root",
+      "relationships": [
+        { "type": "child_of", "targetId": "root" },
+        { "type": "parent_of", "targetId": "leaf" }
+      ]
+    },
+    "leaf": {
+      "label": "Right leaf",
+      "role": "tree_node",
+      "relationships": [{ "type": "child_of", "targetId": "right" }]
+    },
+    "eq1": {
+      "label": "First equation",
+      "role": "equation",
+      "relationships": [{ "type": "explains", "targetId": "root" }]
+    },
+    "eq2": { "label": "Second equation", "role": "equation" }
+  },
+  "invalidMetadata": [
+    { "label": " ", "role": "node" },
+    { "label": "Node", "role": "not a slug" },
+    { "label": "Node", "role": "node\n" },
+    { "label": "Node", "role": "node", "code": "not allowed" },
+    {
+      "label": "Node",
+      "role": "node",
+      "relationships": [{ "type": "execute", "targetId": "root" }]
+    },
+    {
+      "label": "Node",
+      "role": "node",
+      "relationships": [
+        { "type": "parent_of", "targetId": "left" },
+        { "type": "parent_of", "targetId": "left" }
+      ]
+    },
+    { "label": 5, "role": "node" },
+    { "role": "node" }
+  ]
+}

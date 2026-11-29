@@ -247,14 +247,14 @@ export function BoardObjectView({
           </defs>
           <g clipPath={`url(#${clipId})`} className={writeClass}>
             <text
-              x={data.x}
-              y={data.y + data.fontSize}
+              x={data.x + 2}
+              y={data.y + data.fontSize + 2}
               fill={COLORS[style.stroke]}
               stroke="none"
               fontSize={data.fontSize}
             >
               {wrapText(data.text, data.width, data.fontSize).map((line, i) => (
-                <tspan key={i} x={data.x} dy={i ? data.fontSize * 1.35 : 0}>
+                <tspan key={i} x={data.x + 2} dy={i ? data.fontSize * 1.35 : 0}>
                   {line}
                 </tspan>
               ))}

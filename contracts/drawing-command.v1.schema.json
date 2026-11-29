@@ -163,6 +163,17 @@
           "default": null,
           "title": "Id"
         },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "sourceTurnId": {
           "anyOf": [
             {
@@ -254,6 +265,17 @@
           ],
           "default": null,
           "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "sourceTurnId": {
           "anyOf": [
@@ -347,6 +369,17 @@
           "default": null,
           "title": "Id"
         },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "sourceTurnId": {
           "anyOf": [
             {
@@ -439,6 +472,17 @@
           "default": null,
           "title": "Id"
         },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "sourceTurnId": {
           "anyOf": [
             {
@@ -530,6 +574,17 @@
           ],
           "default": null,
           "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "sourceTurnId": {
           "anyOf": [
@@ -944,6 +999,17 @@
           "default": null,
           "title": "Id"
         },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "sourceTurnId": {
           "anyOf": [
             {
@@ -1071,6 +1137,65 @@
         "height"
       ],
       "title": "Rectangle",
+      "type": "object"
+    },
+    "SemanticMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "relationships": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SemanticRelationship"
+          },
+          "maxItems": 16,
+          "title": "Relationships",
+          "type": "array"
+        },
+        "role": {
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "role"
+      ],
+      "title": "SemanticMetadata",
+      "type": "object"
+    },
+    "SemanticRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "targetId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Targetid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "parent_of",
+            "child_of",
+            "part_of",
+            "labels",
+            "connects_to",
+            "explains"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "targetId"
+      ],
+      "title": "SemanticRelationship",
       "type": "object"
     },
     "Style": {
@@ -1257,6 +1382,17 @@
           "title": "Objectid",
           "type": "string"
         },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "style": {
           "anyOf": [
             {
@@ -1335,6 +1471,17 @@
           ],
           "default": null,
           "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "sourceTurnId": {
           "anyOf": [
@@ -1427,6 +1574,17 @@
           ],
           "default": null,
           "title": "Id"
+        },
+        "semantic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "sourceTurnId": {
           "anyOf": [

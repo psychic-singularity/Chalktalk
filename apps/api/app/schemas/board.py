@@ -56,6 +56,30 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
 
 
+def strip_label(value):
+    return value.strip() if isinstance(value, str) else value
+
+
+class SemanticRelationship(StrictModel):
+    type: Literal["parent_of", "child_of", "part_of", "labels", "connects_to", "explains"]
+    targetId: Identifier
+
+
+class SemanticMetadata(StrictModel):
+    label: Annotated[str, BeforeValidator(strip_label), Field(min_length=1, max_length=160)]
+    role: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_-]{0,47}$")]
+    relationships: Annotated[list[SemanticRelationship], Field(max_length=16)] = []
+
+    @model_validator(mode="after")
+    def unique_relationships(self):
+        if not re.fullmatch(r"[a-z][a-z0-9_-]{0,47}", self.role):
+            raise ValueError("Role must be a lowercase ASCII slug")
+        keys = [(r.type, r.targetId) for r in self.relationships]
+        if len(keys) != len(set(keys)):
+            raise ValueError("Semantic relationships must be unique")
+        return self
+
+
 class Style(StrictModel):
     stroke: Color
     fill: Literal["none", "ink", "blue", "red", "green", "purple", "amber"]
@@ -170,6 +194,7 @@ class BoardObject(StrictModel):
     highlighted: bool
     style: Style
     data: BoardData
+    semantic: SemanticMetadata | None = None
 
 
 class CommandBase(StrictModel):
@@ -182,6 +207,7 @@ class CreateBase(CommandBase):
     author: Literal["tutor", "student"] | None = None
     sourceTurnId: Identifier | None = None
     durationMs: Annotated[Integer, Field(ge=0, le=4000)] | None = None
+    semantic: SemanticMetadata | None = None
 
 
 class DrawRectangle(CreateBase):
@@ -244,11 +270,12 @@ class UpdateObject(ExistingBase):
     type: Literal["update_object"]
     data: BoardData | None = None
     style: Style | None = None
+    semantic: SemanticMetadata | None = None
 
     @model_validator(mode="after")
     def has_update(self):
-        if self.data is None and self.style is None:
-            raise ValueError("Update needs data or style")
+        if self.data is None and self.style is None and "semantic" not in self.model_fields_set:
+            raise ValueError("Update needs data, style or an explicit semantic value")
         return self
 
 
@@ -375,6 +402,13 @@ class BoardDocument(StrictModel):
 
     @model_validator(mode="after")
     def check_consistency(self):
+        active_ids = {o.id for o in self.objects}
+        for obj in self.objects:
+            for relation in obj.semantic.relationships if obj.semantic else []:
+                if relation.targetId not in active_ids or relation.targetId == obj.id:
+                    raise ValueError(
+                        "Semantic relationships must reference a different active object"
+                    )
         if self.layout is not None:
             self.layout.check_references(self.objects)
         ids = [o.id for o in self.objects] + self.tombstones

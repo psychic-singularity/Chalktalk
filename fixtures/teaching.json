@@ -1,0 +1,291 @@
+{
+  "plan": {
+    "valid": [
+      {
+        "protocolVersion": "1.0",
+        "narration": "Binary tree में at most two children होते हैं।",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "1.0",
+        "narration": "",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "<script>",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "Binary tree ??? at most two children ???? ????",
+        "operations": [],
+        "isFinal": "true",
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "2.0",
+        "narration": "Binary tree ??? at most two children ???? ????",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "Binary tree ??? at most two children ???? ????",
+        "operations": [
+          {
+            "type": "execute",
+            "commandId": "bad"
+          }
+        ],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "Binary tree ??? at most two children ???? ????",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": {
+          "conceptId": "invalid concept",
+          "understanding": "demonstrated",
+          "misconception": null,
+          "evidenceMessageId": "student"
+        }
+      },
+      {
+        "protocolVersion": "1.0",
+        "narration": "📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐📐",
+        "operations": [],
+        "isFinal": true,
+        "check": null,
+        "learnerUpdate": null
+      }
+    ]
+  },
+  "session": {
+    "valid": [
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": []
+      }
+    ],
+    "invalid": [
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fake",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": []
+      },
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": -1,
+        "activeTurnId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": []
+      },
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": [],
+        "unexpected": true
+      }
+    ]
+  },
+  "turn": {
+    "valid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": -1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "playing",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      },
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 8
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      }
+    ]
+  }
+}

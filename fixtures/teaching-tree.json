@@ -1,0 +1,219 @@
+[
+  {
+    "type": "draw_circle",
+    "commandId": "root",
+    "id": "root",
+    "data": {
+      "kind": "circle",
+      "x": 550.5,
+      "y": 86.5,
+      "radius": 45
+    },
+    "semantic": {
+      "label": "root",
+      "role": "tree_node"
+    }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "left",
+    "id": "left",
+    "data": {
+      "kind": "circle",
+      "x": 250.5,
+      "y": 286.5,
+      "radius": 45
+    },
+    "semantic": {
+      "label": "left",
+      "role": "tree_node"
+    }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "right",
+    "id": "right",
+    "data": {
+      "kind": "circle",
+      "x": 850.5,
+      "y": 286.5,
+      "radius": 45
+    },
+    "semantic": {
+      "label": "right",
+      "role": "tree_node"
+    }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "right_left",
+    "id": "right_left",
+    "data": {
+      "kind": "circle",
+      "x": 700.5,
+      "y": 506.5,
+      "radius": 45
+    },
+    "semantic": {
+      "label": "right left",
+      "role": "tree_node"
+    }
+  },
+  {
+    "type": "draw_circle",
+    "commandId": "right_right",
+    "id": "right_right",
+    "data": {
+      "kind": "circle",
+      "x": 1000.5,
+      "y": 506.5,
+      "radius": 45
+    },
+    "semantic": {
+      "label": "right right",
+      "role": "tree_node"
+    }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "edge-root-left",
+    "id": "edge-root-left",
+    "data": {
+      "kind": "arrow",
+      "x1": 505.1532589585875,
+      "y1": 116.73116069427499,
+      "x2": 295.8467410414125,
+      "y2": 256.268839305725
+    },
+    "semantic": {
+      "label": "edge-root-left",
+      "role": "tree_edge",
+      "relationships": [
+        {
+          "type": "connects_to",
+          "targetId": "root"
+        },
+        {
+          "type": "connects_to",
+          "targetId": "left"
+        }
+      ]
+    }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "edge-root-right",
+    "id": "edge-root-right",
+    "data": {
+      "kind": "arrow",
+      "x1": 595.8467410414125,
+      "y1": 116.73116069427499,
+      "x2": 805.1532589585875,
+      "y2": 256.268839305725
+    },
+    "semantic": {
+      "label": "edge-root-right",
+      "role": "tree_edge",
+      "relationships": [
+        {
+          "type": "connects_to",
+          "targetId": "root"
+        },
+        {
+          "type": "connects_to",
+          "targetId": "right"
+        }
+      ]
+    }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "edge-right-right_left",
+    "id": "edge-right-right_left",
+    "data": {
+      "kind": "arrow",
+      "x1": 819.7981430570377,
+      "y1": 331.52939018301134,
+      "x2": 731.2018569429623,
+      "y2": 461.47060981698866
+    },
+    "semantic": {
+      "label": "edge-right-right_left",
+      "role": "tree_edge",
+      "relationships": [
+        {
+          "type": "connects_to",
+          "targetId": "right"
+        },
+        {
+          "type": "connects_to",
+          "targetId": "right_left"
+        }
+      ]
+    }
+  },
+  {
+    "type": "draw_arrow",
+    "commandId": "edge-right-right_right",
+    "id": "edge-right-right_right",
+    "data": {
+      "kind": "arrow",
+      "x1": 881.2018569429623,
+      "y1": 331.52939018301134,
+      "x2": 969.7981430570377,
+      "y2": 461.47060981698866
+    },
+    "semantic": {
+      "label": "edge-right-right_right",
+      "role": "tree_edge",
+      "relationships": [
+        {
+          "type": "connects_to",
+          "targetId": "right"
+        },
+        {
+          "type": "connects_to",
+          "targetId": "right_right"
+        }
+      ]
+    }
+  },
+  {
+    "type": "update_object",
+    "commandId": "root-link",
+    "objectId": "root",
+    "semantic": {
+      "label": "root",
+      "role": "tree_node",
+      "relationships": [
+        {
+          "type": "parent_of",
+          "targetId": "left"
+        },
+        {
+          "type": "parent_of",
+          "targetId": "right"
+        }
+      ]
+    }
+  },
+  {
+    "type": "update_object",
+    "commandId": "right-link",
+    "objectId": "right",
+    "semantic": {
+      "label": "right",
+      "role": "tree_node",
+      "relationships": [
+        {
+          "type": "parent_of",
+          "targetId": "right_left"
+        },
+        {
+          "type": "parent_of",
+          "targetId": "right_right"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,373 @@
+{
+  "$defs": {
+    "Connect": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "connect",
+          "title": "Action",
+          "type": "string"
+        },
+        "directed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Omit to preserve existing direction. New edges default to directed.",
+          "title": "Directed"
+        },
+        "fromKey": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for a new connection; omit when reusing an existing key.",
+          "title": "Fromkey"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "toKey": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for a new connection; omit when reusing an existing key.",
+          "title": "Tokey"
+        }
+      },
+      "required": [
+        "action",
+        "key"
+      ],
+      "title": "Connect",
+      "type": "object"
+    },
+    "EnsureEquation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "ensure_equation",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "latex": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Latex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "latex"
+      ],
+      "title": "EnsureEquation",
+      "type": "object"
+    },
+    "EnsureNode": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "ensure_node",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 26,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "placement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Placement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "role": {
+          "default": "concept_node",
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+          "title": "Role",
+          "type": "string"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "enum": [
+                "box",
+                "circle",
+                "triangle",
+                "right_triangle",
+                "diamond"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shape"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "label"
+      ],
+      "title": "EnsureNode",
+      "type": "object"
+    },
+    "EnsurePlot": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "ensure_plot",
+          "title": "Action",
+          "type": "string"
+        },
+        "expression": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "xMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmax",
+          "type": "number"
+        },
+        "xMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Xmin",
+          "type": "number"
+        },
+        "yMax": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymax",
+          "type": "number"
+        },
+        "yMin": {
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Ymin",
+          "type": "number"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "expression",
+        "xMin",
+        "xMax",
+        "yMin",
+        "yMax"
+      ],
+      "title": "EnsurePlot",
+      "type": "object"
+    },
+    "EnsureText": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "ensure_text",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "text"
+      ],
+      "title": "EnsureText",
+      "type": "object"
+    },
+    "Highlight": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "highlight",
+          "title": "Action",
+          "type": "string"
+        },
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "key"
+      ],
+      "title": "Highlight",
+      "type": "object"
+    },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Column",
+          "type": "integer"
+        },
+        "row": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row",
+        "column"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
+    "TraverseGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "traverse_graph",
+          "title": "Action",
+          "type": "string"
+        },
+        "key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "startKey": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$",
+          "title": "Startkey",
+          "type": "string"
+        },
+        "step": {
+          "maximum": 99,
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "strategy": {
+          "enum": [
+            "breadth_first",
+            "depth_first"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "key",
+        "startKey",
+        "strategy",
+        "step"
+      ],
+      "title": "TraverseGraph",
+      "type": "object"
+    }
+  },
+  "items": {
+    "discriminator": {
+      "mapping": {
+        "connect": "#/$defs/Connect",
+        "ensure_equation": "#/$defs/EnsureEquation",
+        "ensure_node": "#/$defs/EnsureNode",
+        "ensure_plot": "#/$defs/EnsurePlot",
+        "ensure_text": "#/$defs/EnsureText",
+        "highlight": "#/$defs/Highlight",
+        "traverse_graph": "#/$defs/TraverseGraph"
+      },
+      "propertyName": "action"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/EnsureNode"
+      },
+      {
+        "$ref": "#/$defs/EnsureText"
+      },
+      {
+        "$ref": "#/$defs/EnsureEquation"
+      },
+      {
+        "$ref": "#/$defs/EnsurePlot"
+      },
+      {
+        "$ref": "#/$defs/Connect"
+      },
+      {
+        "$ref": "#/$defs/Highlight"
+      },
+      {
+        "$ref": "#/$defs/TraverseGraph"
+      }
+    ]
+  },
+  "maxItems": 8,
+  "type": "array"
+}
