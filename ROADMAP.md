@@ -1,8 +1,8 @@
 # Implementation roadmap
 
-Updated: 2026-11-28. M0/M1, layout and semantic readiness are verified. M2 text teaching is implemented with verified keyless acceptance; the user-selected OpenRouter Nemotron 3.5 Lightning adapter now passes a live first-segment smoke (D25); broad multilingual/lesson-quality acceptance remains open. M3–M9 have not started. Implement only the requested milestone; dependency order is not automatic authorization.
+Updated: 2026-11-30. M0/M1, layout and semantic readiness are verified. M2 text teaching and M3 speech input/timestamped TTS/sequential playback are implemented to their scoped boundaries. Live teaching quality and voice acceptance remain open; TTS probes failed before returning audio. Precise synchronization and M4–M9 remain future work. Implement only the requested subset; dependency order is not automatic authorization. The authoritative continuation handoff is at the top of PROGRESS.md; older checkpoints below are history.
 
-Current requested subset: correct M2 connection reuse (D29). Existing edge fields inherit when omitted, undirected reversal reuses identity and genuine graph changes remain rejected. Offline regressions pass; the user's non-reloading API needs a manual restart. Next task: replay a complete live graph lesson with key-only reuse after restart and inspect any genuine remaining identity conflicts. Broad live/multilingual acceptance and M3 remain open.
+Current continuation task: close the observed first-answer learner-assessment failure after restarting the backend with the latest field-specific repair; inspect a new sanitized failure before any further targeted implementation. Preserve the configured model and evidence validation. Separately, live TTS requires a valid/account-accessible voice and resolution of any payment rejection. No M4–M9 work is authorized. See PROGRESS for exact commands, current settings and evidence boundaries.
 
 ## M0 — Project initialization
 
@@ -38,13 +38,13 @@ Status: **implemented, scoped to metadata/serialization and planning**. Reused I
 
 ## M2 — Incremental bilingual adaptive teaching engine
 
-### Original M2.1 alignment — current checkpoint
+### Original M2.1 alignment — historical checkpoints
 
-Continuation checkpoint (2026-11-30): M2 remains partial. Nemotron completed both generated visual traversals; narrated state/DFS frontier order is still incorrect. Local `.env` now selects Gemma 4 31B `:free` with automatic upstream selection, but no successful Gemma live run is verified. Code defaults remain Nemotron. The exact next task, provider prerequisite, file map and scoped verification commands are in the independent-session handoff at the top of PROGRESS.md. Historical D30/D31 evidence below must not be treated as current full-suite or model-quality acceptance.
+Historical D31 checkpoint: M2 remained partial. Nemotron completed generated visual traversals; narrated state/DFS frontier order was still incorrect. At that point local `.env` selected Gemma 4 31B `:free`. This is superseded by the fresh configuration snapshot and current task at the top of PROGRESS.md; do not restore historical settings. Code defaults remain Nemotron. Historical evidence below is not current full-suite or model-quality acceptance.
 
 D31: bounded semantic graph compilation now completes live BFS/DFS visual traversals with stable IDs and validated highlighting. Narration/frame agreement still fails human review, so M2 teaching acceptance remains open. Local rejected-plan diagnostics are opt-in; see PROGRESS.
 
-Historical D30 follow-up: answer lifecycle, current-check UI routing, evidence-required answer generation, bounded repeated-check repair and measured SVG label fitting are implemented. Offline/browser regressions pass. A live answer against a disclosed authored graph/check passes; fully generated BFS/DFS conversations still fail quality/contract checks. M2 live acceptance remains open. The next task is two complete generated graph lessons and answer continuations with correct computed steps, object reuse and no repeated checks; M3 remains unstarted.
+Historical D30 follow-up: answer lifecycle, current-check UI routing, evidence-required answer generation, bounded repeated-check repair and measured SVG label fitting are implemented. Offline/browser regressions pass. A live answer against a disclosed authored graph/check passes; fully generated BFS/DFS conversations still fail quality/contract checks. M2 live acceptance remains open. The next task is two complete generated graph lessons and answer continuations with correct computed steps, object reuse and no repeated checks; M3 was unstarted at that historical checkpoint; current M3 status is above.
 
 Visual-coherence follow-up implemented: explicit narrated visual purpose, delivery-derived prerequisite coverage, topic-specific terminology and actionable bounded repair. Eight authored evaluation questions now pass all automated fixture criteria; the baseline lacked explicit purpose coverage and contained one long board label. Existing visual-order/reuse checks already passed. This is fixture/mocked evidence, not a live-model quality comparison. See `docs/teaching-evaluation.md`, D24 and the current PROGRESS section. Exact next gate is full OpenRouter Nemotron lesson evaluation and human multilingual/conceptual review; no M3 work is authorized by this refinement.
 
@@ -52,7 +52,7 @@ Status: **M2.1 implementation delivered; mocked/fixture/browser acceptance verif
 
 All seven user-requested scenarios have mocked/API evidence; binary search, stepwise Pythagoras, TCP graph updates and gradient-descent analogy additionally pass browser rendering journeys. Contextual turns and semantic highlighting preserve existing IDs. Student check replies support quote-linked, explicitly provisional model assessments alongside the disclosed visual binary-tree counterexample rubric. See PROGRESS and D23 for evidence, compatibility and limitations. No audio synthesis, scheduling or new infrastructure was added.
 
-Exact next gate: full multilingual/scenario lesson quality review using the selected OpenRouter model. A first-segment live smoke and browser-rendered action passed; this does not establish complete lesson acceptance. M3 remains unstarted. The earlier M2 checkpoint below is retained for historical scope.
+Historical M2 next gate: full multilingual/scenario lesson quality review using the selected OpenRouter model. A first-segment live smoke and browser-rendered action passed; this does not establish complete lesson acceptance. M3 was unstarted at that historical checkpoint; current M3 status is above. The earlier M2 checkpoint below is retained for historical scope.
 
 ### Historical narrower M2 checkpoint
 
@@ -80,6 +80,8 @@ Tasks:
 Acceptance: a text question produces incremental valid plans; the three reference examples resolve known IDs or clarify ambiguity; a scripted misconception triggers targeted remediation and can later be revised using new evidence. Existing board identity remains intact. Fixture mode uses no secrets and is visibly distinct from live output. No claim of spoken/synchronized tutoring before M3/M4.
 
 ## M3 — Multilingual voice and accessibility pipeline
+
+Current status: speech-input implementation is delivered (the user reports M3.1 complete); timestamped TTS and sequential controls have mocked/synthetic-browser evidence. Whole steps are delivered after narration ends. Live STT quality, usable TTS voice/account access and pronunciation/alignment/device acceptance remain open. Captions, pace controls, Unicode anchor mapping, natural voice-command execution and keyless sample speech are not implemented by these slices. M3 exit criteria below remain targets, not completed claims. See docs/voice-input.md, docs/voice-output.md and PROGRESS.
 
 Dependencies: M2; Sarvam/ElevenLabs choices and credentials for live checks.
 

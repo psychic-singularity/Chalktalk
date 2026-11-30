@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from app.config import Settings
 from app.providers.openrouter import (
+    ARRAY_VISUAL_EXAMPLE,
     FORMAT_EXAMPLE,
     OpenRouterPlanner,
     compile_visual_batch,
@@ -19,6 +20,128 @@ from app.providers.teaching import GeminiPlanner, ProviderFailure, provider_sche
 from app.schemas.teaching import CreateSession, Delivery, Question, SegmentPlan
 from app.services.teaching import TeachingService
 from app.services.teaching_quality import validate_teaching
+
+
+@pytest.mark.parametrize("repair", ["advance", "clarify", "fail"])
+def test_array_noop_repair_uses_committed_scene_and_preserves_state(repair):
+    async def run():
+        settings = Settings(_env_file=None, app_mode="live", openrouter_api_key="test")
+        calls = []
+
+        def transport(payload):
+            calls.append(payload)
+            context, _ = json.JSONDecoder().raw_decode(
+                payload["messages"][1]["content"].split("Teaching context JSON:\n")[1]
+            )
+            if len(calls) == 1:
+                policy = payload["messages"][0]["content"]
+                assert "one ensure_node box with role array_cell per element" in policy
+                assert "For graph examples, start" in policy
+                assert "Placement columns are 0-4 only" in policy
+                assert "never reuse occupied slots" in policy
+                assert "ensure_equation" in policy
+                assert json.dumps(ARRAY_VISUAL_EXAMPLE) in policy
+            else:
+                assert context["introducedConceptIds"] == ["array_iteration"]
+                assert len(context["board"]["objects"]) == 6
+                assert len(context["summary"]["visualCatalog"]) == 3
+                assert context["completedSegments"]
+            if len(calls) == 3:
+                message = payload["messages"][-1]["content"]
+                feedback = json.loads(message.split("\nRepair JSON:\n")[1])
+                assert feedback["code"] == "no_teaching_progress"
+                assert feedback["path"] == "visualActions"
+                assert "summary.visualCatalog keys/content and board.objects" in message
+                assert "already-active highlights" in message
+                assert "rename the concept to evade" in message
+                assert "teaching=null" in message
+                assert "rejected candidate was never applied" in message
+                if repair == "advance":
+                    return json.dumps(
+                        {**deepcopy(ARRAY_VISUAL_EXAMPLE[1]), "continuation": "complete"}
+                    )
+                if repair == "clarify":
+                    return json.dumps(
+                        {
+                            "narration": "An index gives a cell's position, starting at zero. "
+                            "It is different from the stored value.",
+                            "visualActions": [],
+                            "teaching": None,
+                            "check": None,
+                            "continuation": "continue",
+                        }
+                    )
+            # Repeating identical ensures/highlight must still fail after one repair.
+            return json.dumps(deepcopy(ARRAY_VISUAL_EXAMPLE[0]))
+
+        service = TeachingService(settings, OpenRouterPlanner(settings, transport))
+        try:
+            view = await service.create(CreateSession(requestId=str(uuid4())))
+            record = service.get(view["id"])
+            result = await service.question(
+                record.id,
+                Question(
+                    requestId=str(uuid4()),
+                    baseRevision=0,
+                    question="Explain an array iteration",
+                ),
+            )
+            await asyncio.gather(*list(service.tasks))
+            turn_id = result["turnId"]
+            await service.deliver(
+                record.id,
+                Delivery(
+                    requestId=str(uuid4()),
+                    baseRevision=0,
+                    turnId=turn_id,
+                    epoch=record.epoch,
+                    segmentIndex=0,
+                ),
+            )
+            committed = deepcopy(record.board)
+            bindings = deepcopy(record.visual_keys)
+            await asyncio.gather(*list(service.tasks))
+            assert len(calls) == 3
+            assert record.board == committed and record.visual_keys == bindings
+            result = service.turn_view(record, turn_id)
+            if repair == "fail":
+                assert result["status"] == "failed"
+                assert result["error"]["code"] == "no_teaching_progress"
+                assert len(result["segments"]) == 1
+                return
+            assert result["error"] is None and len(result["segments"]) == 2
+            operations = result["segments"][1]["operations"]
+            if repair == "clarify":
+                assert operations == []
+                return
+            assert operations and all(
+                op["type"] in {"update_object", "highlight_object"} for op in operations
+            )
+            await service.deliver(
+                record.id,
+                Delivery(
+                    requestId=str(uuid4()),
+                    baseRevision=record.board["revision"],
+                    turnId=turn_id,
+                    epoch=record.epoch,
+                    segmentIndex=1,
+                ),
+            )
+            before = {obj["id"]: obj for obj in committed["objects"]}
+            after = {obj["id"]: obj for obj in record.board["objects"]}
+            assert before.keys() == after.keys()
+            old_focus = {identity for identity, obj in before.items() if obj["highlighted"]}
+            new_focus = {identity for identity, obj in after.items() if obj["highlighted"]}
+            assert len(old_focus) == len(new_focus) == 1 and old_focus.isdisjoint(new_focus)
+            for identity in before:
+                for axis in ("x", "y", "width", "height"):
+                    assert before[identity]["data"].get(axis) == after[identity]["data"].get(axis)
+            labels = [obj["data"].get("text") for obj in after.values()]
+            assert "0: 2" in labels and "1: 5 [L,P]" in labels and "2: 9 [R]" in labels
+        finally:
+            await service.close()
+
+    asyncio.run(run())
 
 
 def test_provider_selection_is_explicit_and_defaults_to_requested_nemotron():

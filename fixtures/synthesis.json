@@ -1,0 +1,79 @@
+{
+  "request": {
+    "valid": [
+      { "narration": "Hello" },
+      { "narration": "नमस्ते", "language": "hi", "cacheable": false }
+    ],
+    "invalid": [
+      { "narration": "" },
+      { "narration": " " },
+      { "narration": 23 },
+      { "narration": "Hi", "language": "fr" },
+      { "narration": "Hi", "voiceId": "untrusted" }
+    ]
+  },
+  "valid": [
+    {
+      "protocolVersion": "synthesis.v1",
+      "mimeType": "audio/mpeg",
+      "provider": "elevenlabs",
+      "audio_base64": "SUQzAAAA",
+      "alignment": {
+        "characters": ["H", "i"],
+        "character_start_times_seconds": [0, 0.1],
+        "character_end_times_seconds": [0.1, 0.2]
+      },
+      "normalized_alignment": {
+        "characters": ["H", "I"],
+        "character_start_times_seconds": [0, 0.1],
+        "character_end_times_seconds": [0.1, 0.2]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "protocolVersion": "synthesis.v1",
+      "mimeType": "audio/mpeg",
+      "provider": "elevenlabs",
+      "audio_base64": "SUQzAAAA",
+      "alignment": null,
+      "normalized_alignment": null
+    },
+    {
+      "protocolVersion": "synthesis.v1",
+      "mimeType": "audio/mpeg",
+      "provider": "elevenlabs",
+      "audio_base64": "SUQzAAAA",
+      "alignment": {
+        "characters": ["H", "i"],
+        "character_start_times_seconds": [0],
+        "character_end_times_seconds": [0.1, 0.2]
+      },
+      "normalized_alignment": null
+    },
+    {
+      "protocolVersion": "synthesis.v1",
+      "mimeType": "audio/mpeg",
+      "provider": "elevenlabs",
+      "audio_base64": "SUQzAAAA",
+      "alignment": {
+        "characters": ["H", "i"],
+        "character_start_times_seconds": [0.2, 0.1],
+        "character_end_times_seconds": [0.3, 0.2]
+      },
+      "normalized_alignment": null
+    },
+    {
+      "protocolVersion": "synthesis.v1",
+      "mimeType": "audio/mpeg",
+      "provider": "elevenlabs",
+      "audio_base64": "not base64",
+      "alignment": {
+        "characters": ["H"],
+        "character_start_times_seconds": [0],
+        "character_end_times_seconds": [-1]
+      },
+      "normalized_alignment": null
+    }
+  ]
+}

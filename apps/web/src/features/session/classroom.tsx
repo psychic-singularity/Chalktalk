@@ -5,6 +5,8 @@ import { useStore } from "zustand";
 import { Whiteboard } from "@/features/board/whiteboard";
 import { createSessionStore } from "./store";
 import type { Preferences } from "./schema";
+import { VoiceInput } from "@/features/voice/voice-input";
+import { TeachingAudio } from "@/features/voice/teaching-audio";
 
 export function TeachingClassroom() {
   const [store] = useState(createSessionStore);
@@ -58,8 +60,9 @@ export function TeachingClassroom() {
             ? "Demo · scripted text teaching, no live generation"
             : "Live · AI text teaching"
           : "Text teaching · mode shown when session starts"}
-        . Audio and synchronized playback arrive in M3/M4. Sessions expire after
-        60 minutes idle; reload starts a fresh session.
+        . Speech uses live Sarvam/ElevenLabs when configured; precise whiteboard
+        synchronization remains pending. Sessions expire after 60 minutes idle;
+        reload starts a fresh session.
       </p>
       {state.session?.lesson && (
         <section aria-label="Current lesson" className="rounded-xl border p-4">
@@ -226,6 +229,12 @@ export function TeachingClassroom() {
           </button>
         </p>
       )}
+      <VoiceInput
+        key={`${state.session?.id ?? "none"}:${state.session?.epoch ?? 0}:${preferences.language}:${waiting}:${locked}`}
+        language={state.session?.language ?? preferences.language}
+        disabled={!state.session || waiting || locked}
+        onTranscript={setQuestion}
+      />
       <form
         className="flex gap-3"
         onSubmit={(event) => {
@@ -295,15 +304,10 @@ export function TeachingClassroom() {
             : "Preparing the next text segment…"}
         </p>
       )}
-      {next && waiting && (
-        <button
-          className="rounded border px-4 py-2"
-          disabled={locked}
-          onClick={() => void state.deliver()}
-        >
-          Show next segment
-        </button>
-      )}
+      <TeachingAudio
+        key={`${state.session?.id ?? "none"}:${state.turn?.turnId ?? "none"}`}
+        store={store}
+      />
       <Whiteboard store={state.board} />
       <div aria-label="Delivered conversation" className="space-y-3">
         {state.session?.messages.map((m) => (

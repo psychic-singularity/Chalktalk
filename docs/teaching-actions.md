@@ -14,6 +14,10 @@ The lower-level actions below remain available for legacy/non-graph paths. Compi
 
 ## Actions
 
+M3.1 stabilization: the OpenRouter planning prompt includes a compact two-segment generic array example. Each value has a stable `ensure_node` box with `role: array_cell`, aligned by logical row/column. Short cell labels carry pointer/range markers; the next segment changes those labels and highlights using the same keys, leaving excluded cells visible. Explanations stay in narration rather than separate instruction cards. Placement remains creation-only; no pointer movement action or array schema was added.
+
+`no_teaching_progress` at `visualActions` means the compiled batch has no operations, the concept was already introduced and continuation is `continue`. Identical ensures and unchanged highlights are deliberate no-ops. Repair now explicitly compares proposed actions against the existing catalog/content, board highlight state and delivered concepts/objectives. It requests a real narrated change, a focused check/completion, or a genuine new narration-only clarification using the already-supported empty actions/null teaching path. Renaming concepts or toggling highlights to evade validation is prohibited. The validator and one-repair limit are unchanged; this prompt improvement does not guarantee live teaching quality.
+
 | Action            | Model supplies                                            | Backend owns                                                                                 |
 | ----------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `ensure_node`     | key, label, optional shape/role/logical placement         | Stable primary/label IDs, bounded geometry, containment/group metadata                       |
@@ -56,6 +60,8 @@ The model supplies a spoken visual reason once. The adapter includes it in narra
 Connection reuse (D29): `{"action":"connect","key":"causal-link"}` reuses/highlights an existing edge. Omitted fromKey/toKey/directed values inherit its recorded identity. A new edge must supply both endpoint keys; omitted direction defaults to true. Undirected A-B and B-A are equivalent for reuse; directed reversal or explicit direction changes remain conflicts. Reuse preserves the original geometry and endpoint order.
 
 ## Identity and transaction rules
+
+Explicit placement is a constraint, not an allocator hint: a blocked slot still rejects without relocation. Columns 0–4 permit five 180×96 cells per logical row (224 horizontal / 128 vertical pitch). Longer rows must wrap using distinct row/column pairs or use a smaller example. Placement failures now name the requested slot, object dimensions and up to six currently safe logical slots, accounting for earlier candidate actions. Repair can correct the layout without falsely assuming the whole canvas is full. The rejected candidate remains uncommitted and all collision checks remain unchanged.
 
 - Keys are case-sensitive lesson-scoped identifiers. Repeat an ensure with the same key to reuse its IDs. Text, equation, plot and node-label content updates use normal `update_object`; unchanged content needs no recreate. Unchanged ensures are no-ops; use highlight explicitly for emphasis. New objects and edges are not highlighted automatically.
 - Kind and node shape cannot change under a key. Connection endpoints/direction cannot change under an edge key. Placement is creation-only: existing objects never move because a repeated ensure suggests another position.

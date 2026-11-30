@@ -1,8 +1,16 @@
 # ChalkTalk AI — architecture and contracts
 
-Updated: 2026-11-30. M0/M1 and semantic readiness are implemented. Original M2.1 interactive text teaching now has mocked/fixture/browser acceptance evidence; OpenRouter Nemotron 3.5 Lightning remains the code default (D25), with recorded live visual-traversal evidence and broader quality evaluation pending. Audio, synchronization, interruption and PDF retrieval remain future milestones. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
+Updated: 2026-11-30. M0/M1 and semantic readiness are implemented. M2 text teaching and M3 speech input/timestamped segment TTS/sequential playback have mocked/fixture/browser evidence. Full live teaching/voice quality remains open; recent live TTS probes failed before returning audio. Precise whiteboard synchronization, partial-prefix interruption and PDF retrieval remain future work. The user-selected stack supersedes the earlier React/Node/Canvas proposal.
 
-Current runtime selection and verification scope are documented in the independent-session handoff in [PROGRESS.md](PROGRESS.md): the local Gemma 4 31B `:free` override is unverified, and M2 narration correctness remains open. Historical Nemotron evidence must not be attributed to Gemma.
+The authoritative handoff in [PROGRESS.md](PROGRESS.md) records a fresh local `google/gemma-4-31b-it` selection with automatic upstream routing; it is not the older `:free` override and does not prove the running server's settings or live compatibility. Code/example defaults remain Nemotron/Fireworks. Historical Nemotron evidence must not be attributed to Gemma; M2 narration correctness remains open.
+
+## Implemented M3 speech input and output (D33/D34)
+
+M3 speech output is now implemented separately: `POST /api/voice/synthesize` accepts one bounded narration from the existing protocol and returns ElevenLabs MP3 plus original/normalized character alignment. A reusable memory-only TTS service owns credential handling, provider limits and optional opt-in LRU/TTL caching. `SpeechPlayer` and `LessonAudio` consume ready segments sequentially; the existing whole-step text-delivery boundary commits only after audio ends. No character-timed drawings or partial audio acknowledgements are introduced. See [voice output](docs/voice-output.md) and D34 for contracts, lifecycle, privacy and pending live acceptance. This supersedes older statements below that all tutor speech remains planned.
+
+`POST /api/voice/transcribe` accepts up to 2 MiB of raw WebM/Ogg/MP4/WAV audio and an en/hi/hinglish query preference. The same-origin Next.js rewrite forwards it to FastAPI. FastAPI validates the container and sends a fixed HTTPS multipart request through the existing locked httpx2 transport to Sarvam Saaras v4 (explicit v3 option). Provider credentials remain server-only. Pydantic/Zod plus `voice.v1` and authored shared fixtures define the transcript envelope. Browser capture lasts at most 25 seconds; provider requests have concurrency/time bounds and sanitized errors. Audio stays in memory. See [voice input](docs/voice-input.md) for exact modes, limits, lifecycle and manual acceptance checks.
+
+The transcript populates the existing editable question; Ask uses the existing session revision/check-answer flow. STT does not mutate server teaching state or add conversation history. Speech services remain separately labeled live when teaching is a fixture. Tutor speech/alignment/playback are implemented as above; precise synchronization and audio-prefix reconciliation remain planned. M3 as a whole is not accepted complete. No live recognition/synthesis quality claim follows from mocked/synthetic-device tests.
 
 ## Bounded semantic graphs (D31)
 
@@ -85,13 +93,15 @@ Bounds/expiry and alternatives are in D22. A 30-second lifespan sweeper and read
 
 Fixture topics: binary tree/search, Pythagoras, TCP congestion control and gradient descent, with authored English/Hindi/Hinglish narration. Semantic/role/label and associated-text matching extends the spatial/ordinal/tree resolver; ties, unknown targets and invalid hierarchies clarify. Broad live language interpretation and teaching quality remain unverified. Destructive provider operations are rejected. The deterministic rubric and broader evidence-gated provisional model updates are described above.
 
-Gemini REST uses the direct structured SegmentPlan/command schema, dedicated system instruction, one repair, bounded context and existing timeouts/transport slots. No new dependency or model default. Both GEMINI_API_KEY/GEMINI_MODEL are absent locally; mocked transport evidence does not verify the live API. Provider schema complexity still needs an actual account/model test. There is no fallback to canned lessons after provider failure. See D22/D23 and PROGRESS for evidence and remaining verification.
+The explicit legacy Gemini adapter uses the structured SegmentPlan/command schema, dedicated system instruction, one repair, bounded context and existing timeouts/transport slots. At its original checkpoint both Gemini settings were absent; that historical observation is not a current credential audit. Mocked transport evidence does not verify live account/schema compatibility. There is no fallback to canned lessons after provider failure. See D22/D23 and the current PROGRESS handoff for evidence and remaining verification.
 
 ## Bharat / Inclusive Education refinement
 
 The product prioritizes native-language conceptual understanding from English-medium resources. Preserve all working M0/M1/layout components and the chosen providers. Adaptive evidence/misconception tracking is core; Qdrant, authentication and persistent user databases are deferred. PDF grounding uses session-scoped memory for the MVP. Simulations are optional and advanced drawing assessment is deferred. The M2 text slice above supersedes text/session sketches below where they differ; audio/PDF contracts remain plans.
 
 ## Components and ownership
+
+This ownership diagram includes planned scheduler, timeline/artifact, simulation and PDF components as well as implemented session/voice services. It is not an implementation inventory; current boundaries and files are listed in PROGRESS. OpenRouter is the default teaching adapter and Gemini is explicit legacy selection.
 
 ```text
 Next.js browser
@@ -296,7 +306,9 @@ Planned accessibility preferences: language, captions enabled by default, and sl
 
 APP_MODE=fixture now supports explicitly labeled Demo text teaching, selectable binary-tree/Pythagoras topics and disclosed scripted adaptive branches. This is not a finished spoken teaching demonstration. M3/M4 add licensed/safe sample audio with known alignment; prerecorded transcription/narration must be labeled. M5 demonstrates cancellation/doubt handling on those fixtures. Missing keys never silently switch live answers to canned content. No fake claims of arbitrary-question understanding or live recognition.
 
-## Teaching plan and aligned segment
+## Proposed M4/M5 teaching plan and aligned segment
+
+The following types/anchor compiler are design sketches, not current executable contracts. Current `SegmentPlan` is defined by Pydantic/Zod/exported schemas; M3 synthesis and whole-step delivery are documented above and in docs/voice-output.md. Do not implement these sketches without a separately scoped request.
 
 The planner emits the next short segment, not a monolithic full lecture. It receives the question, language/pace/caption preferences, English academic terminology, delivered history, concept evidence/suspected misconceptions, semantic current/projected board, remaining budget, and retrieved excerpts when applicable. The coordinator retains a brief turn outline to preserve coherence.
 
@@ -342,7 +354,9 @@ Example planner cue: narration `Draw a circle. Mark its radius.` with phrase `ci
 
 Characters such as whitespace may lack distinct alignment; the adapter must have an explicit tested mapping or reject. Numbers and Hindi/Hinglish normalization are the key feasibility risk. Audio encoding/probe implementation and exact provider/model/voice remain open M0/M3 choices.
 
-## Incremental generation and playback
+## Proposed M4/M5 incremental generation and playback
+
+These planned states, two-segment lead, retries, currentTime scheduling and saved-offset recovery are not implemented M3 behavior. Current runtime retains one unacknowledged teaching segment, synthesizes serially, performs no automatic TTS retry and commits a whole segment only on media ended or explicit text delivery.
 
 Turn generation states: `queued → generating → complete | failed | canceled`. `generating` may already contain ready segments. Segment states: `planning → synthesizing → ready | failed | canceled`. Ready segments are immutable. A turn is complete when no more segments will be generated; playback completion is tracked separately.
 
@@ -358,7 +372,7 @@ Browser states: `idle/loading/ready/playing/paused/buffering/interrupted/ended/e
 - Local play/pause may continue the current segment. General seek and replay of already committed tutor operations are deferred; restarting an explanation creates a new turn, not duplicate writes into the existing event log.
 - Audio failure keeps the board and cursor. Retry the same audio from the saved offset without reapplying earlier events, or interrupt and ask again.
 
-## Applied state, acknowledgements and interruption
+## Proposed M5 applied state, acknowledgements and interruption
 
 The server distinguishes projected future state from committed board state. The browser may display an unacknowledged prefix optimistically. It sends monotonic playback acknowledgements at segment end, before student edits, before a new turn, and on interruption. The cursor identifies a generated event prefix; clients cannot submit tutor operations in its place.
 
@@ -387,7 +401,9 @@ Serialize browser mutation requests through one session mutation queue. If an ac
 
 Student strokes, erasures and simulation parameter changes are serialized board mutations. Interrupt/reconcile active teaching before submitting them, then validate `baseRevision`. This keeps deterministic calculations and future plans from racing with student changes. At M8 erase deletes whole strokes; geometric partial erasing is deferred.
 
-## REST API v1
+## Proposed extended REST API v1
+
+This table is a design target. Implemented teaching routes are listed under “Implemented M2 text slice”; implemented voice routes are `/api/voice/transcribe` and `/api/voice/synthesize`, documented above. Do not infer audio/artifact/interruption/document routes exist from this proposal.
 
 Health and the M2 text routes listed above are implemented. The audio/document/feedback endpoints below are future sketches, not additional implemented APIs. M2 executable schemas supersede this table for session/turn resources.
 
@@ -433,15 +449,15 @@ M7 remains an optional deterministic projectile-motion/registered simulation pro
 
 M8 student capture/advanced assessment is deferred. Preserve the existing student author/ID protections, but do not add pen input, vision interpretation or broad handwriting assessment to this refinement. Future scoped work needs its own acceptance evidence.
 
-## Operational limits and lifecycle
+## Current operational limits and remaining proposals
 
 Proposed defaults, to measure rather than treat as production guarantees:
 
-- One FastAPI worker, in-process coordinator, per-session locks. At most two active generation jobs and one document parser job globally; return `429` rather than build an unbounded queue. No Celery/Redis yet.
-- JSON ≤256 KiB; question ≤2,000 characters; recording ≤30 seconds/10 MiB; PDF ≤20 MiB/100 pages. Validate actual contents and decoded durations, not MIME declarations alone.
+- Current controlled-demo architecture: one FastAPI worker, in-process coordinator and per-session locks. Provider admission is bounded; STT and TTS each allow two upstream requests per process and return 429 on excess. No document parser job or Celery/Redis is implemented.
+- Current limits: teaching JSON ≤256 KiB/question ≤2,000 characters; STT raw audio ≤2 MiB and 25-second browser capture; TTS JSON ≤8 KiB/narration ≤600 characters and 60-second alignment/browser decoded-duration bounds. STT container signatures are checked; codec integrity/server duration is delegated to Sarvam. PDF ≤20 MiB/100 pages remains a future upload proposal, not an existing endpoint.
 - Session expires after 60 minutes idle; extend on meaningful student actions/acknowledgements, not status polling. Stop jobs and remove files, session/request caches, learner evidence and document chunks at expiry. Cleanup at read time and at least once per minute.
-- Local artifacts under configured `.data`; verify paths stay inside it. Upload audio is removed after transcription on success or failure. Failed/canceled future audio is deleted; active/acknowledged lesson audio lasts only until session expiry. Startup cleans orphaned local temporary artifacts safely. No Qdrant collection/vector cleanup is required for the MVP.
-- Process restart loses session, learner and document state. Qdrant, authentication and persistent user databases are deferred. Hosted multiworker/serverless execution requires a new session/job storage decision.
+- Current STT/TTS audio stays in memory; no voice artifact files or startup orphan-cleaner are implemented. Browser URLs are revoked on playback cleanup; optional reusable-narration cache has its own TTL/byte/entry bounds. Future PDF/artifact files would need path confinement and deletion/expiry rules. Opt-in local teaching diagnostics may contain student material and must remain ignored. No Qdrant cleanup is required.
+- Process restart loses current session/board/learner state. Document state is future work. Qdrant, authentication and persistent user databases are deferred. Hosted multiworker/serverless execution requires a new session/job storage decision.
 - API keys are server-only. Controlled-demo opaque session IDs provide isolation, not production authentication. Public deployment requires an explicit access and cost-control decision.
 - Log IDs, stages, timing, counts, provider error categories and cancellation outcomes; avoid raw questions, PDFs, transcripts, recordings and credentials in routine logs.
 

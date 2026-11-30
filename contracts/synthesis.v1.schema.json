@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "CharacterAlignment": {
+      "additionalProperties": false,
+      "properties": {
+        "character_end_times_seconds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2400,
+          "minItems": 1,
+          "title": "Character End Times Seconds",
+          "type": "array"
+        },
+        "character_start_times_seconds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2400,
+          "minItems": 1,
+          "title": "Character Start Times Seconds",
+          "type": "array"
+        },
+        "characters": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2400,
+          "minItems": 1,
+          "title": "Characters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "characters",
+        "character_start_times_seconds",
+        "character_end_times_seconds"
+      ],
+      "title": "CharacterAlignment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alignment": {
+      "$ref": "#/$defs/CharacterAlignment"
+    },
+    "audio_base64": {
+      "maxLength": 2000000,
+      "minLength": 4,
+      "title": "Audio Base64",
+      "type": "string"
+    },
+    "mimeType": {
+      "const": "audio/mpeg",
+      "title": "Mimetype",
+      "type": "string"
+    },
+    "normalized_alignment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CharacterAlignment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "protocolVersion": {
+      "const": "synthesis.v1",
+      "title": "Protocolversion",
+      "type": "string"
+    },
+    "provider": {
+      "const": "elevenlabs",
+      "title": "Provider",
+      "type": "string"
+    }
+  },
+  "required": [
+    "audio_base64",
+    "alignment",
+    "protocolVersion",
+    "mimeType",
+    "provider"
+  ],
+  "title": "SynthesizedSpeech",
+  "type": "object"
+}

@@ -1,0 +1,61 @@
+{
+  "valid": [
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "Explain binary tree",
+      "languageCode": "en-IN",
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "पेड़ समझाइए",
+      "languageCode": "hi-IN",
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "binary tree समझाओ",
+      "languageCode": null,
+      "provider": "sarvam"
+    }
+  ],
+  "invalid": [
+    {
+      "protocolVersion": "voice.v2",
+      "transcript": "Hello",
+      "languageCode": null,
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "",
+      "languageCode": null,
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "   ",
+      "languageCode": null,
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": 2,
+      "languageCode": null,
+      "provider": "sarvam"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "Hello",
+      "languageCode": null,
+      "provider": "fixture"
+    },
+    {
+      "protocolVersion": "voice.v1",
+      "transcript": "Hello",
+      "languageCode": null,
+      "provider": "sarvam",
+      "secret": "forbidden"
+    }
+  ]
+}

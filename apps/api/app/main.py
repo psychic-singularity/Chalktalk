@@ -8,13 +8,18 @@ from fastapi.responses import JSONResponse
 
 from app.api.health import router as health_router
 from app.api.teaching import router as teaching_router
+from app.api.voice import router as voice_router
 from app.config import Settings
+from app.providers.sarvam import SarvamTranscriber
 from app.services.teaching import SessionError, TeachingService
+from app.services.tts import TTSService
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
     service = TeachingService(settings)
+    transcriber = SarvamTranscriber(settings)
+    tts = TTSService(settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -22,6 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             while True:
                 await asyncio.sleep(30)
                 service.cleanup()
+                tts.cleanup()
 
         task = asyncio.create_task(cleanup())
         yield
@@ -29,10 +35,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         with suppress(asyncio.CancelledError):
             await task
         await service.close()
+        await transcriber.close()
+        await tts.close()
 
     app = FastAPI(title="ChalkTalk AI", version="0.0.0", lifespan=lifespan, max_body_size=262144)
     app.state.settings = settings
     app.state.teaching = service
+    app.state.transcriber = transcriber
+    app.state.tts = tts
 
     @app.exception_handler(SessionError)
     async def session_error(request: Request, error: SessionError):
@@ -64,7 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.middleware("http")
     async def session_cache_policy(request: Request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith("/api/v1/sessions"):
+        if request.url.path.startswith(("/api/v1/sessions", "/api/voice")):
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -77,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(teaching_router, prefix="/api/v1")
+    app.include_router(voice_router, prefix="/api/voice")
     return app
 
 

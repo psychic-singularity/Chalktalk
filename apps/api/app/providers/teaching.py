@@ -232,10 +232,21 @@ def repair_feedback(error):
             "Omit learnerUpdate or use an existing concept.",
         ),
     }
+    if str(error) == "A suspected misconception needs a description":
+        return {
+            "code": "invalid_student_evidence",
+            "path": "learnerUpdate.description",
+            "hint": (
+                "learnerUpdate.misconception is suspected but description is missing/blank. "
+                "Provide a nonblank description of the specific misconception supported by "
+                "the current evidenceQuote. If that quote does not support a misconception, "
+                "set misconception=null instead; never invent evidence. Keep the required "
+                "first-answer assessment, current evidenceMessageId and literal evidenceQuote."
+            ),
+        }
     if str(error) in {
         "Understanding update requires a student check answer/quote",
         "Unknown check or fabricated evidence quote",
-        "A suspected misconception needs a description",
         "Evidence must be the current student message, once per turn",
     }:
         return {

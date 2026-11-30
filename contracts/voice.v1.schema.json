@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "languageCode": {
+      "anyOf": [
+        {
+          "maxLength": 32,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Languagecode"
+    },
+    "protocolVersion": {
+      "const": "voice.v1",
+      "title": "Protocolversion",
+      "type": "string"
+    },
+    "provider": {
+      "const": "sarvam",
+      "title": "Provider",
+      "type": "string"
+    },
+    "transcript": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Transcript",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "transcript",
+    "languageCode",
+    "provider"
+  ],
+  "title": "Transcription",
+  "type": "object"
+}

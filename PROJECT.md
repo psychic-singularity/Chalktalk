@@ -1,8 +1,8 @@
 # ChalkTalk AI — product specification
 
-Updated: 2026-11-30. Positioning supplied for the **Scaler × Wispr Flow Build for Bharat hackathon, Inclusive Education theme**. M0/M1/layout/semantic readiness are implemented. Original M2.1 now supplies progressive bilingual text lessons, objectives/cues, contextual board reuse, checks and evidence-linked provisional adaptation, with mocked/fixture/browser evidence for all seven requested scenarios. OpenRouter Nemotron 3.5 Lightning remains the code default (D25), with recorded live visual-traversal evidence; broader live quality and speech/synchronization remain pending.
+Updated: 2026-11-30. Positioning supplied for the **Scaler × Wispr Flow Build for Bharat hackathon, Inclusive Education theme**. M0/M1/layout/semantic readiness, M2 text teaching, M3 speech input and timestamped TTS/sequential playback are implemented to their scoped boundaries. Mocked/fixture/browser evidence is separate from pending live teaching/voice quality acceptance. Whole whiteboard steps appear after narration ends; precise synchronization and partial-prefix reconciliation remain future work.
 
-Current runtime selection and verification scope are documented in the independent-session handoff in [PROGRESS.md](PROGRESS.md): the local Gemma 4 31B `:free` override is unverified, and M2 narration correctness remains open. Historical Nemotron evidence must not be attributed to Gemma.
+Current runtime selection and verification scope are documented in the authoritative handoff in [PROGRESS.md](PROGRESS.md): a fresh local read selects `google/gemma-4-31b-it` without `:free`; current live compatibility is unverified. Code/example defaults remain Nemotron/Fireworks. Historical Nemotron evidence must not be attributed to Gemma, and M2 narration correctness remains open.
 
 ## Product and learner
 
@@ -57,6 +57,10 @@ Hands-free always-listening barge-in, broad handwriting recognition, scanned-PDF
 | F14 Accessibility                | Visible captions/transcript, keyboard controls, adjustable pace and language preferences. Natural voice commands cover pause/resume, pace/language changes and diagram references, subject to transcription/reference validation.                                                        |
 
 ## Current capabilities versus future behavior
+
+M3 TTS now supplies ElevenLabs MP3 audio with separate original/normalized character alignments and sequential browser controls. Whole teaching steps are displayed after narration ends via existing delivery; precise whiteboard timing remains deferred. Server-only voice/model/language settings, bounded optional in-memory caching and text recovery are documented in [voice output](docs/voice-output.md). Mocked/silent-audio browser evidence does not establish live multilingual pronunciation quality.
+
+The user-requested M3 speech-input subset captures bounded push-to-talk audio, transcribes through backend Sarvam and offers an editable transcript before teaching submission. Text fallback remains available. Mocked/synthetic-browser evidence is separate from pending physical microphone/live recognition acceptance. See [voice input](docs/voice-input.md). Tutor speech and sequential playback are implemented separately as described above; precise whiteboard synchronization remains future work.
 
 The board supplies geometry/order, groups/containment/connectors, labels/roles and validated relationships. M2.1 adds bounded text references/subtree enumeration, progressive lesson metadata/cues, incremental fixture/OpenRouter teaching (optional explicit Gemini), a disclosed rubric and provisional model estimates linked to delivered checks and student quotes. Arbitrary natural-language resolution, general learner assessment and live interruption remain unimplemented. A live OpenRouter first-segment smoke is verified; broad multilingual lesson behavior remains unverified.
 

@@ -190,6 +190,28 @@ class VisualCompiler:
         for x, y in candidates:
             if self.available((x, y, width, height)):
                 return x, y
+        if placement:
+            free = [
+                f"row={row},column={column}"
+                for row in range(6)
+                for column in range(5)
+                if self.available((24 + 224 * column, 24 + 128 * row, width, height))
+            ]
+            failure(
+                "visual_layout_full",
+                f"Requested slot row={placement.row},column={placement.column} is blocked or "
+                f"outside bounds for {width}x{height}. "
+                + (
+                    "Free logical slots for this object's dimensions: "
+                    + "; ".join(free[:6])
+                    + ". Use each slot once; wrap additional items to another row. "
+                    if free
+                    else "No logical slot fits; omit placement to try automatic allocation, "
+                    "or use fewer new objects. "
+                )
+                + "These slots account for earlier actions in the rejected candidate, which "
+                "was not applied. Existing objects will not move.",
+            )
         failure(
             "visual_layout_full",
             "No safe space is available. Use a free logical placement or a fresh session; "

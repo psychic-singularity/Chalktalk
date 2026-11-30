@@ -18,7 +18,9 @@ CASES = json.loads((REPO_ROOT / "fixtures/evaluation/interaction-questions.json"
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda case: case["question"])
-@pytest.mark.parametrize("defect", ["repeated_check", "missing_answer_assessment"])
+@pytest.mark.parametrize(
+    "defect", ["repeated_check", "missing_answer_assessment", "invalid_student_evidence"]
+)
 def test_answer_repairs_then_advances_without_recreating_diagram(case, defect):
     async def run():
         settings = Settings(_env_file=None, app_mode="live", openrouter_api_key="test")
@@ -68,6 +70,12 @@ def test_answer_repairs_then_advances_without_recreating_diagram(case, defect):
                         "evidenceMessageId": context["studentMessageId"],
                         "evidenceQuote": context["question"],
                     }
+                    if defect == "invalid_student_evidence" and not repair:
+                        plan["learnerUpdate"]["misconception"] = "suspected"
+                        plan["learnerUpdate"]["description"] = None
+            if repair and defect == "invalid_student_evidence":
+                assert "learnerUpdate.description" in payload["messages"][-1]["content"]
+                assert "never invent evidence" in payload["messages"][-1]["content"]
             return json.dumps(plan)
 
         service = TeachingService(settings, OpenRouterPlanner(settings, transport))

@@ -25,6 +25,10 @@ const config: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/api/voice/:path*",
+        destination: `${apiOrigin.replace(/\/$/, "")}/api/voice/:path*`,
+      },
+      {
         source: "/api/v1/:path*",
         destination: `${apiOrigin.replace(/\/$/, "")}/api/v1/:path*`,
       },

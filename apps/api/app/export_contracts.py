@@ -6,8 +6,10 @@ import json
 from app.config import REPO_ROOT
 from app.schemas.board import BoardDocument, command_adapter
 from app.schemas.health import HealthResponse
+from app.schemas.speech import SynthesisRequest, SynthesizedSpeech
 from app.schemas.teaching import SegmentPlan, SessionView, TeachingContext, TurnView
 from app.schemas.visual_actions import visual_actions_adapter
+from app.schemas.voice import Transcription
 
 
 def main() -> None:
@@ -23,6 +25,9 @@ def main() -> None:
         "segment-plan.v1": SegmentPlan.model_json_schema(),
         "teaching-context.v1": TeachingContext.model_json_schema(),
         "visual-actions.v1": visual_actions_adapter.json_schema(),
+        "voice.v1": Transcription.model_json_schema(),
+        "synthesis-request.v1": SynthesisRequest.model_json_schema(),
+        "synthesis.v1": SynthesizedSpeech.model_json_schema(),
     }
     for name, schema in schemas.items():
         target = REPO_ROOT / "contracts" / f"{name}.schema.json"

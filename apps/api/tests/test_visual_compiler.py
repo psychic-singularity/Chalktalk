@@ -340,6 +340,40 @@ def test_repeated_ensure_is_an_actual_noop():
     assert commands == [] and repeated == board
 
 
+def test_repeated_explicit_slot_reports_free_space_without_moving_objects():
+    # Authored reproduction of the captured eight-cell plan's repeated row-zero slots.
+    actions = [
+        {
+            "action": "ensure_node",
+            "key": f"cell_{index}",
+            "label": str(index),
+            "shape": "box",
+            "role": "array_cell",
+            "placement": {"row": 0, "column": index % 5},
+        }
+        for index in range(8)
+    ]
+    original = empty_board()
+    with pytest.raises(TeachingValidationError) as error:
+        VisualCompiler(original, {}, "lesson").compile(actions)
+    assert error.value.code == "visual_layout_full"
+    assert error.value.path == "visualActions.5"
+    assert "row=0,column=0" in error.value.hint
+    assert "180x96" in error.value.hint
+    assert "row=1,column=0" in error.value.hint
+    assert "each slot once" in error.value.hint
+    assert not original["objects"]
+    for index, action in enumerate(actions):
+        action["placement"] = {"row": index // 5, "column": index % 5}
+    board, bindings, _ = apply_stage(original, {}, actions)
+    assert len(bindings) == 8 and len(board["objects"]) == 16
+    committed = deepcopy(board)
+    with pytest.raises(TeachingValidationError) as blocked:
+        VisualCompiler(board, bindings, "lesson").compile([{**actions[0], "key": "different_cell"}])
+    assert "row=2,column=0" in blocked.value.hint
+    assert board == committed  # Explicit placement never silently relocates a new/old object.
+
+
 @pytest.mark.parametrize("recover", [True, False])
 def test_failed_compilation_does_not_reserve_keys_even_after_partial_local_work(recover):
     async def run():

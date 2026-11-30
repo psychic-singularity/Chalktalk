@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "cacheable": {
+      "default": false,
+      "title": "Cacheable",
+      "type": "boolean"
+    },
+    "language": {
+      "default": "hinglish",
+      "enum": [
+        "en",
+        "hi",
+        "hinglish"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "narration": {
+      "maxLength": 600,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Narration",
+      "type": "string"
+    }
+  },
+  "required": [
+    "narration"
+  ],
+  "title": "SynthesisRequest",
+  "type": "object"
+}

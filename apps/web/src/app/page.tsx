@@ -10,7 +10,7 @@ export default function ClassroomPage() {
           ChalkTalk <span className="font-normal">AI</span>
         </p>
         <span className="rounded-full bg-white px-4 py-2 text-sm">
-          M2 · Text teaching
+          Text teaching + voice input
         </span>
       </header>
       <section className="py-10">
@@ -33,7 +33,7 @@ export default function ClassroomPage() {
           <section className="rounded-2xl border border-emerald-900/15 p-5">
             <h2 className="font-semibold">What comes next</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Voice and synchronized playback build on text teaching in M3/M4.
+              Precise whiteboard synchronization remains future work.
             </p>
             {process.env.NODE_ENV === "development" && (
               <Link

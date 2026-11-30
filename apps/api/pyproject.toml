@@ -3,7 +3,7 @@ name = "chalktalk-api"
 version = "0.0.0"
 description = "ChalkTalk AI HTTP API"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi", "uvicorn", "pydantic", "pydantic-settings"]
+dependencies = ["fastapi", "uvicorn", "pydantic", "pydantic-settings", "httpx2"]
 
 [dependency-groups]
 dev = ["pytest", "httpx2", "ruff"]

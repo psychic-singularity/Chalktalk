@@ -11,13 +11,13 @@ test("classroom reaches FastAPI through the Next.js rewrite", async ({
   const response = await responsePromise;
   expect(response.status()).toBe(200);
   expect(await response.json()).toEqual({ status: "ok", mode: "fixture" });
-  await expect(page.getByRole("status")).toHaveText(
-    "Backend connected · fixture mode",
-  );
+  await expect(
+    page.getByRole("status").filter({ hasText: "Backend" }),
+  ).toHaveText("Backend connected · fixture mode");
   await page.getByRole("button", { name: "Check connection" }).click();
-  await expect(page.getByRole("status")).toHaveText(
-    "Backend connected · fixture mode",
-  );
+  await expect(
+    page.getByRole("status").filter({ hasText: "Backend" }),
+  ).toHaveText("Backend connected · fixture mode");
 });
 
 test("classroom offers recovery when the API cannot be reached", async ({
@@ -27,7 +27,9 @@ test("classroom offers recovery when the API cannot be reached", async ({
     route.fulfill({ status: 503, body: "unavailable" }),
   );
   await page.goto("/");
-  await expect(page.getByRole("status")).toContainText("Backend unavailable");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Backend" }),
+  ).toContainText("Backend unavailable");
   await expect(
     page.getByRole("button", { name: "Check connection" }),
   ).toBeEnabled();
