@@ -5,6 +5,7 @@ import {
   drawingCommandSchema,
 } from "../board/schema";
 import { layoutMetadataSchema } from "../board/layout-schema";
+import { hasPhrase } from "../sync/narration";
 
 const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/);
 const revision = z.number().int().nonnegative();
@@ -108,9 +109,7 @@ function validatePlan(
     (plan.cues.length > 0 &&
       (indices.length !== plan.operations.length ||
         indices.some((v, i) => v !== i))) ||
-    plan.cues.some(
-      (c) => plan.narration.split(c.phrase).length - 1 < c.occurrence,
-    ) ||
+    plan.cues.some((c) => !hasPhrase(plan.narration, c.phrase, c.occurrence)) ||
     (plan.teaching !== null &&
       (!plan.teaching.visualPurpose.trim() ||
         !plan.narration.includes(plan.teaching.visualPurpose))) ||
@@ -150,6 +149,19 @@ export const turnSchema = z.strictObject({
       retryable: z.boolean(),
     })
     .nullable(),
+  preparingIndex: z.number().int().min(0).max(7).nullable().default(null),
+  timings: z
+    .array(
+      z.strictObject({
+        segmentIndex: z.number().int().min(0).max(7),
+        generationMs: z.number().finite().min(0).max(120000),
+        llmMs: z.number().finite().min(0).max(120000).nullable(),
+        prefetched: z.boolean(),
+        outcome: z.enum(["ready", "failed"]),
+      }),
+    )
+    .max(8)
+    .default([]),
   lesson: lessonSchema.nullable().default(null),
 });
 export const messageSchema = z.strictObject({
@@ -223,6 +235,23 @@ export const teachingContextSchema = preferencesSchema.extend({
   glossary: z.array(z.string()).max(20),
   summary: z.record(z.string(), z.unknown()),
 });
+export const prefetchSchema = z.strictObject({
+  epoch: revision,
+  segmentIndex: z.number().int().min(0).max(7),
+});
+export const lessonStateSchema = z
+  .strictObject({
+    session: sessionSchema,
+    turn: turnSchema,
+  })
+  .refine(
+    (value) =>
+      value.session.epoch === value.turn.epoch &&
+      value.session.mode === value.turn.mode &&
+      (value.session.activeTurnId === null ||
+        value.session.activeTurnId === value.turn.turnId),
+    "Lesson snapshot and turn scope do not match",
+  );
 export type Session = z.infer<typeof sessionSchema>;
 export type Turn = z.infer<typeof turnSchema>;
 export type Preferences = z.input<typeof preferencesSchema>;

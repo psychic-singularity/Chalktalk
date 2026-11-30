@@ -87,6 +87,15 @@ def teaching_focus(topic, introduced):
     }
 
 
+def available_concepts(context):
+    """Only explicit one-ahead contexts may depend on their pending playback step."""
+    introduced = list(context.get("introducedConceptIds", []))
+    summary = context.get("summary", {})
+    if summary.get("prospectivePlayback"):
+        introduced.extend(summary.get("prospectiveConceptIds", []))
+    return list(dict.fromkeys(introduced))
+
+
 def validate_teaching(plan, context):
     """Validate teaching contracts before publication; allow one upstream repair."""
     if plan.operations and not plan.cues:
@@ -118,7 +127,7 @@ def validate_teaching(plan, context):
             "teaching",
         )
     if plan.teaching:
-        introduced = set(context.get("introducedConceptIds", []))
+        introduced = set(available_concepts(context))
         required = set(plan.teaching.prerequisiteConceptIds)
         focus = context.get("teachingFocus")
         if focus and plan.teaching.conceptId not in introduced:
@@ -132,7 +141,8 @@ def validate_teaching(plan, context):
         if not required.issubset(introduced):
             raise TeachingValidationError(
                 "unintroduced_prerequisite",
-                "Prerequisites must come from delivered introducedConceptIds, never queued work.",
+                "Prerequisites require delivered coverage or the explicit prospective playback "
+                "step in this conditional one-ahead plan.",
                 "teaching.prerequisiteConceptIds",
             )
     if re.search(

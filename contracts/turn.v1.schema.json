@@ -1515,6 +1515,57 @@
       "title": "Rectangle",
       "type": "object"
     },
+    "SegmentTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "generationMs": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Generationms",
+          "type": "number"
+        },
+        "llmMs": {
+          "anyOf": [
+            {
+              "maximum": 120000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llmms"
+        },
+        "outcome": {
+          "enum": [
+            "ready",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "prefetched": {
+          "title": "Prefetched",
+          "type": "boolean"
+        },
+        "segmentIndex": {
+          "maximum": 7,
+          "minimum": 0,
+          "title": "Segmentindex",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "segmentIndex",
+        "generationMs",
+        "llmMs",
+        "prefetched",
+        "outcome"
+      ],
+      "title": "SegmentTiming",
+      "type": "object"
+    },
     "SemanticMetadata": {
       "additionalProperties": false,
       "properties": {
@@ -2366,6 +2417,20 @@
       "title": "Mode",
       "type": "string"
     },
+    "preparingIndex": {
+      "anyOf": [
+        {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preparingindex"
+    },
     "protocolVersion": {
       "const": "1.0",
       "default": "1.0",
@@ -2388,6 +2453,15 @@
       ],
       "title": "Status",
       "type": "string"
+    },
+    "timings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SegmentTiming"
+      },
+      "maxItems": 8,
+      "title": "Timings",
+      "type": "array"
     },
     "turnId": {
       "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",

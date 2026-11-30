@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { PipelineMetrics } from "./metrics";
 
 export const transcriptionSchema = z.strictObject({
   protocolVersion: z.literal("voice.v1"),
@@ -58,6 +59,7 @@ export class VoiceRecorder {
   constructor(
     private readonly update: (state: VoiceState, error?: string) => void,
     private readonly transcript: (text: string) => void,
+    private readonly metrics?: PipelineMetrics,
   ) {}
 
   private set(state: VoiceState, error?: string) {
@@ -146,12 +148,17 @@ export class VoiceRecorder {
         this.release();
         this.set("processing");
         this.request = new AbortController();
+        const signal = this.request.signal;
         try {
-          const result = await transcribeAudio(
-            new Blob(chunks, { type: recorder.mimeType }),
-            language,
-            this.request.signal,
-          );
+          const recognize = () =>
+            transcribeAudio(
+              new Blob(chunks, { type: recorder.mimeType }),
+              language,
+              signal,
+            );
+          const result = this.metrics
+            ? await this.metrics.measure("stt", recognize, this.request.signal)
+            : await recognize();
           if (epoch !== this.epoch) return;
           this.transcript(result.transcript);
           this.set("idle");

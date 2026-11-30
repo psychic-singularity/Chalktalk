@@ -22,7 +22,8 @@ export function Whiteboard({
   showBounds?: boolean;
 }) {
   const document = useStore(store, (s) => s.document),
-    animations = useStore(store, (s) => s.animations);
+    animations = useStore(store, (s) => s.animations),
+    progress = useStore(store, (s) => s.progress);
   const [view, setView] = useState(INITIAL_VIEW);
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{
@@ -195,6 +196,11 @@ export function Whiteboard({
           <BoardObjectView
             key={object.id}
             object={object}
+            progress={
+              Object.hasOwn(progress, object.id)
+                ? progress[object.id]
+                : undefined
+            }
             durationMs={
               Object.hasOwn(animations, object.id)
                 ? animations[object.id]

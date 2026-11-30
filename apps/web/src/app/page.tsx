@@ -33,8 +33,15 @@ export default function ClassroomPage() {
           <section className="rounded-2xl border border-emerald-900/15 p-5">
             <h2 className="font-semibold">What comes next</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Precise whiteboard synchronization remains future work.
+              Audio-clock drawing synchronization now has a circle demonstration
+              with measured timing and a keyless synthetic fixture.
             </p>
+            <Link
+              href="/sync-demo"
+              className="mt-4 inline-block text-sm font-semibold underline"
+            >
+              Open circle synchronization demonstration
+            </Link>
             {process.env.NODE_ENV === "development" && (
               <Link
                 href="/dev/whiteboard"

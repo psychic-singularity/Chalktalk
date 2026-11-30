@@ -4,6 +4,8 @@ from app.schemas.teaching import (
     ChangePreferences,
     CreateSession,
     Delivery,
+    LessonUpdate,
+    Prefetch,
     Question,
     SessionView,
     TurnView,
@@ -59,3 +61,40 @@ async def read_turn(
 )
 async def deliver(sid: str, body: Delivery, request: Request):
     return await request.app.state.teaching.deliver(sid, body)
+
+
+@router.post(
+    "/sessions/{sid}/lesson-turns",
+    status_code=202,
+    response_model=LessonUpdate,
+    response_model_exclude_unset=True,
+)
+async def lesson_question(sid: str, body: Question, request: Request):
+    return await request.app.state.teaching.question_bundle(sid, body)
+
+
+@router.post(
+    "/sessions/{sid}/lesson-delivery",
+    response_model=LessonUpdate,
+    response_model_exclude_unset=True,
+)
+async def lesson_deliver(sid: str, body: Delivery, request: Request):
+    return await request.app.state.teaching.delivery_bundle(sid, body)
+
+
+@router.post(
+    "/sessions/{sid}/turns/{tid}/prefetch",
+    response_model=TurnView,
+    response_model_exclude_unset=True,
+)
+async def prefetch(sid: str, tid: str, body: Prefetch, request: Request):
+    return await request.app.state.teaching.prefetch(sid, tid, body)
+
+
+@router.post(
+    "/sessions/{sid}/turns/{tid}/prefetch/cancel",
+    response_model=TurnView,
+    response_model_exclude_unset=True,
+)
+async def cancel_prefetch(sid: str, tid: str, body: Prefetch, request: Request):
+    return await request.app.state.teaching.cancel_prefetch(sid, tid, body)

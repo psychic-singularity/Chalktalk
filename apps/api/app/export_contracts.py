@@ -7,7 +7,15 @@ from app.config import REPO_ROOT
 from app.schemas.board import BoardDocument, command_adapter
 from app.schemas.health import HealthResponse
 from app.schemas.speech import SynthesisRequest, SynthesizedSpeech
-from app.schemas.teaching import SegmentPlan, SessionView, TeachingContext, TurnView
+from app.schemas.teaching import (
+    LessonUpdate,
+    Prefetch,
+    SegmentPlan,
+    SessionView,
+    TeachingContext,
+    TurnView,
+)
+from app.schemas.timeline import DrawingTimeline
 from app.schemas.visual_actions import visual_actions_adapter
 from app.schemas.voice import Transcription
 
@@ -28,6 +36,9 @@ def main() -> None:
         "voice.v1": Transcription.model_json_schema(),
         "synthesis-request.v1": SynthesisRequest.model_json_schema(),
         "synthesis.v1": SynthesizedSpeech.model_json_schema(),
+        "timeline.v1": DrawingTimeline.model_json_schema(),
+        "lesson-update.v1": LessonUpdate.model_json_schema(),
+        "prefetch.v1": Prefetch.model_json_schema(),
     }
     for name, schema in schemas.items():
         target = REPO_ROOT / "contracts" / f"{name}.schema.json"

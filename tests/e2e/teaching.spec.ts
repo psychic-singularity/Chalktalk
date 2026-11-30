@@ -21,6 +21,11 @@ for (const [question, topic, stages, kind] of [
   }) => {
     await page.goto("/");
     await page
+      .getByRole("checkbox", {
+        name: "Speak new lessons automatically when the first segment is ready",
+      })
+      .uncheck();
+    await page
       .getByRole("button", { name: "Start session", exact: true })
       .click();
     const input = page.getByRole("textbox", {
@@ -98,6 +103,11 @@ test("keyless incremental teaching, references and revisable misconception evide
 }) => {
   await page.goto("/");
   await page
+    .getByRole("checkbox", {
+      name: "Speak new lessons automatically when the first segment is ready",
+    })
+    .uncheck();
+  await page
     .getByRole("button", { name: "Start session", exact: true })
     .click();
   await expect(
@@ -135,7 +145,7 @@ test("keyless incremental teaching, references and revisable misconception evide
   );
   const answered = page.waitForRequest(
     (request) =>
-      request.url().endsWith("/turns") && request.method() === "POST",
+      request.url().endsWith("/lesson-turns") && request.method() === "POST",
   );
   await ask.click();
   const answerBody = (await answered).postDataJSON();

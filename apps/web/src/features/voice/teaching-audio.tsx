@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import type { createSessionStore } from "@/features/session/store";
 import { LessonAudio, type AudioView } from "./lesson-audio";
 
 export function TeachingAudio({
   store,
+  autoStart = false,
 }: {
   store: ReturnType<typeof createSessionStore>;
+  autoStart?: boolean;
 }) {
   const session = useStore(store);
   const [view, setView] = useState<AudioView>({
@@ -16,33 +18,46 @@ export function TeachingAudio({
     running: false,
   });
   const [lesson] = useState(() => new LessonAudio(store, setView));
+  const [seekSeconds, setSeekSeconds] = useState("0");
+  const started = useRef(false);
   useEffect(() => {
     const dispose = lesson.connect();
     const stop = () => lesson.stop();
     window.addEventListener("pagehide", stop);
     return () => {
+      started.current = false;
       window.removeEventListener("pagehide", stop);
       dispose();
     };
   }, [lesson]);
+  useEffect(() => {
+    if (autoStart && session.turn && !session.busy && !started.current) {
+      started.current = true;
+      lesson.start();
+    }
+  }, [autoStart, session.turn, session.busy, lesson]);
   const next = session.turn?.segments.find(
     (item) => item.index === session.turn!.acknowledgedIndex + 1,
   );
   const locked = session.busy || !!session.retry;
+  const canResumePending =
+    !!session.session?.activeTurnId &&
+    session.turn?.status === "generating" &&
+    session.turn.acknowledgedIndex >= 0;
   return (
     <section
       aria-label="Tutor audio"
       className="space-y-2 rounded-xl border p-4"
     >
       <p className="text-sm">
-        Live ElevenLabs tutor audio. Each whole whiteboard step appears after
-        its narration ends; precise drawing synchronization is pending.
-        Text-only delivery remains available.
+        Live ElevenLabs tutor audio. Drawings follow aligned spoken phrases.
+        Stop freezes the current preview; whole steps commit after playback
+        ends. Text-only delivery remains available.
       </p>
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          disabled={!next || locked || view.running}
+          disabled={(!next && !canResumePending) || locked || view.running}
           className="rounded border px-4 py-2 disabled:opacity-50"
           onClick={() => lesson.start()}
         >
@@ -77,6 +92,27 @@ export function TeachingAudio({
         >
           Stop audio
         </button>
+        <label>
+          Seek within segment (seconds){" "}
+          <input
+            aria-label="Seek within segment (seconds)"
+            type="number"
+            min="0"
+            max="60"
+            step="0.1"
+            className="w-20 rounded border p-2"
+            value={seekSeconds}
+            onChange={(event) => setSeekSeconds(event.target.value)}
+          />
+        </label>
+        <button
+          type="button"
+          className="rounded border px-4 py-2"
+          disabled={!view.running || ["loading", "error"].includes(view.state)}
+          onClick={() => lesson.player.seek(Number(seekSeconds))}
+        >
+          Seek audio
+        </button>
         {next && session.session?.activeTurnId && (
           <button
             type="button"
@@ -88,6 +124,9 @@ export function TeachingAudio({
           </button>
         )}
       </div>
+      {view.running && session.session?.captionsEnabled && next && (
+        <p aria-label="Current narration">{next.narration}</p>
+      )}
       <p role="status">
         {view.state === "loading"
           ? "Preparing tutor audio…"

@@ -153,21 +153,27 @@ function FunctionPlot({
 export function BoardObjectView({
   object,
   durationMs,
+  progress,
 }: {
   object: BoardObject;
   durationMs?: number;
+  progress?: number;
 }) {
   const clipId = useId();
   const { data, style } = object;
-  const animate = durationMs != null && durationMs > 0;
+  const animate =
+    progress === undefined && durationMs != null && durationMs > 0;
   const strokeProps = {
     stroke: COLORS[style.stroke],
     strokeWidth: style.strokeWidth,
     fill: style.fill === "none" ? "none" : COLORS[style.fill],
-    fillOpacity: 0.12,
+    fillOpacity: 0.12 * (progress ?? 1),
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     pathLength: 1,
+    strokeDasharray: progress !== undefined && progress < 1 ? 1 : undefined,
+    strokeDashoffset:
+      progress !== undefined && progress < 1 ? 1 - progress : undefined,
     className: animate ? "board-stroke" : undefined,
     style: { "--draw-duration": `${durationMs ?? 0}ms` } as CSSProperties,
   };
@@ -280,6 +286,7 @@ export function BoardObjectView({
       data-object-id={object.id}
       data-object-kind={data.kind}
       data-object-revision={object.revision}
+      data-draw-progress={progress}
       style={
         {
           color: COLORS[style.stroke],
@@ -308,7 +315,15 @@ export function BoardObjectView({
           strokeWidth={2}
         />
       )}
-      {node}
+      <g
+        opacity={
+          data.kind === "text" || data.kind === "equation"
+            ? progress
+            : undefined
+        }
+      >
+        {node}
+      </g>
     </g>
   );
 }

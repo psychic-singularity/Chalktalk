@@ -1,0 +1,122 @@
+{
+  "provenance": "Authored Unicode phrase cases; source spans are Python Unicode code-point offsets.",
+  "valid": [
+    {
+      "narration": "Circle, circle!",
+      "phrase": "CIRCLE",
+      "occurrence": 2,
+      "span": [
+        8,
+        14
+      ],
+      "normalized": "circle circle"
+    },
+    {
+      "narration": "circle—radius",
+      "phrase": "circle radius",
+      "occurrence": 1,
+      "span": [
+        0,
+        13
+      ],
+      "normalized": "circle radius"
+    },
+    {
+      "narration": "Café then café",
+      "phrase": "CAFÉ",
+      "occurrence": 2,
+      "span": [
+        10,
+        15
+      ],
+      "normalized": "café then café"
+    },
+    {
+      "narration": "केंद्र, फिर केंद्र।",
+      "phrase": "केंद्र",
+      "occurrence": 2,
+      "span": [
+        12,
+        18
+      ],
+      "normalized": "केंद्र फिर केंद्र"
+    },
+    {
+      "narration": "क़ फिर क़",
+      "phrase": "क़",
+      "occurrence": 2,
+      "span": [
+        6,
+        8
+      ],
+      "normalized": "क़ फिर क़"
+    },
+    {
+      "narration": "圆心，然后画半径。",
+      "phrase": "半径",
+      "occurrence": 1,
+      "span": [
+        6,
+        8
+      ],
+      "normalized": "圆心 然后画半径"
+    },
+    {
+      "narration": "center 😀 center",
+      "phrase": "center",
+      "occurrence": 2,
+      "span": [
+        9,
+        15
+      ],
+      "normalized": "center 😀 center"
+    },
+    {
+      "narration": "Straße, STRASSE",
+      "phrase": "strasse",
+      "occurrence": 2,
+      "span": [
+        8,
+        15
+      ],
+      "normalized": "strasse strasse"
+    },
+    {
+      "narration": "Radius...   center",
+      "phrase": "radius center",
+      "occurrence": 1,
+      "span": [
+        0,
+        18
+      ],
+      "normalized": "radius center"
+    },
+    {
+      "narration": "ＡＢＣ abc",
+      "phrase": "ABC",
+      "occurrence": 2,
+      "span": [
+        4,
+        7
+      ],
+      "normalized": "abc abc"
+    }
+  ],
+  "invalid": [
+    {
+      "narration": "circle",
+      "phrase": "radius",
+      "occurrence": 1
+    },
+    {
+      "narration": "circle",
+      "phrase": "circle",
+      "occurrence": 2
+    },
+    {
+      "narration": "hello",
+      "phrase": "...",
+      "occurrence": 1
+    }
+  ]
+}

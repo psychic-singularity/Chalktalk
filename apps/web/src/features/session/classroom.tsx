@@ -7,6 +7,7 @@ import { createSessionStore } from "./store";
 import type { Preferences } from "./schema";
 import { VoiceInput } from "@/features/voice/voice-input";
 import { TeachingAudio } from "@/features/voice/teaching-audio";
+import { PlaybackMetrics } from "@/features/voice/metrics-view";
 
 export function TeachingClassroom() {
   const [store] = useState(createSessionStore);
@@ -23,10 +24,18 @@ export function TeachingClassroom() {
     captionsEnabled: true,
   });
   const [pollError, setPollError] = useState<string | null>(null);
+  const [speakAutomatically, setSpeakAutomatically] = useState(true);
   const turnId = state.turn?.turnId;
   const status = state.turn?.status;
+  const preparingIndex = state.turn?.preparingIndex;
+  const missingFirst = !!state.turn && !state.turn.segments.length;
   useEffect(() => {
-    if (!turnId || status !== "generating") return;
+    if (
+      !turnId ||
+      status !== "generating" ||
+      (preparingIndex == null && !missingFirst)
+    )
+      return;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     async function poll() {
@@ -39,14 +48,14 @@ export function TeachingClassroom() {
             "Connection lost. Retrying status; the board is preserved.",
           );
       }
-      if (!controller.signal.aborted) timer = setTimeout(poll, 500);
+      if (!controller.signal.aborted) timer = setTimeout(poll, 150);
     }
-    timer = setTimeout(poll, 100);
+    timer = setTimeout(poll, 0);
     return () => {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [store, turnId, status]);
+  }, [store, turnId, status, preparingIndex, missingFirst]);
   const waiting = !!state.session?.activeTurnId;
   const locked = state.busy || !!state.retry;
   const next = state.turn?.segments.find(
@@ -60,9 +69,9 @@ export function TeachingClassroom() {
             ? "Demo · scripted text teaching, no live generation"
             : "Live · AI text teaching"
           : "Text teaching · mode shown when session starts"}
-        . Speech uses live Sarvam/ElevenLabs when configured; precise whiteboard
-        synchronization remains pending. Sessions expire after 60 minutes idle;
-        reload starts a fresh session.
+        . Speech uses live Sarvam/ElevenLabs when configured; drawings follow
+        the active audio clock. Sessions expire after 60 minutes idle; reload
+        starts a fresh session.
       </p>
       {state.session?.lesson && (
         <section aria-label="Current lesson" className="rounded-xl border p-4">
@@ -234,6 +243,7 @@ export function TeachingClassroom() {
         language={state.session?.language ?? preferences.language}
         disabled={!state.session || waiting || locked}
         onTranscript={setQuestion}
+        metrics={state.metrics}
       />
       <form
         className="flex gap-3"
@@ -272,6 +282,14 @@ export function TeachingClassroom() {
           Ask
         </button>
       </form>
+      <label className="block text-sm">
+        <input
+          type="checkbox"
+          checked={speakAutomatically}
+          onChange={(event) => setSpeakAutomatically(event.target.checked)}
+        />{" "}
+        Speak new lessons automatically when the first segment is ready
+      </label>
       {state.session?.mode === "fixture" && (
         <details className="text-sm">
           <summary>Scripted concept check answers</summary>
@@ -307,7 +325,9 @@ export function TeachingClassroom() {
       <TeachingAudio
         key={`${state.session?.id ?? "none"}:${state.turn?.turnId ?? "none"}`}
         store={store}
+        autoStart={speakAutomatically}
       />
+      <PlaybackMetrics metrics={state.metrics} />
       <Whiteboard store={state.board} />
       <div aria-label="Delivered conversation" className="space-y-3">
         {state.session?.messages.map((m) => (

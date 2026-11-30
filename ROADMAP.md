@@ -1,8 +1,8 @@
 # Implementation roadmap
 
-Updated: 2026-11-30. M0/M1, layout and semantic readiness are verified. M2 text teaching and M3 speech input/timestamped TTS/sequential playback are implemented to their scoped boundaries. Live teaching quality and voice acceptance remain open; TTS probes failed before returning audio. Precise synchronization and M4–M9 remain future work. Implement only the requested subset; dependency order is not automatic authorization. The authoritative continuation handoff is at the top of PROGRESS.md; older checkpoints below are history.
+Updated: 2026-11-30. M0/M1, layout and semantic readiness are verified. M2 text teaching and M3 speech input/timestamped TTS/sequential playback are implemented to their scoped boundaries. Live teaching quality and voice acceptance remain open; TTS probes failed before returning audio. M4 core synchronization is implemented with synthetic acceptance; prefix reconciliation and M5–M9 remain future work. Implement only the requested subset; dependency order is not automatic authorization. The authoritative continuation handoff is at the top of PROGRESS.md; older checkpoints below are history.
 
-Current continuation task: close the observed first-answer learner-assessment failure after restarting the backend with the latest field-specific repair; inspect a new sanitized failure before any further targeted implementation. Preserve the configured model and evidence validation. Separately, live TTS requires a valid/account-accessible voice and resolution of any payment rejection. No M4–M9 work is authorized. See PROGRESS for exact commands, current settings and evidence boundaries.
+Current continuation: the user-requested M4 responsiveness follow-up is implemented with controlled before/after benchmarks and one-ahead generation/TTS. See the current PROGRESS handoff and D37. Live provider quality/performance acceptance remains open; no automatic M5 or deployment follows.
 
 ## M0 — Project initialization
 
@@ -81,7 +81,7 @@ Acceptance: a text question produces incremental valid plans; the three referenc
 
 ## M3 — Multilingual voice and accessibility pipeline
 
-Current status: speech-input implementation is delivered (the user reports M3.1 complete); timestamped TTS and sequential controls have mocked/synthetic-browser evidence. Whole steps are delivered after narration ends. Live STT quality, usable TTS voice/account access and pronunciation/alignment/device acceptance remain open. Captions, pace controls, Unicode anchor mapping, natural voice-command execution and keyless sample speech are not implemented by these slices. M3 exit criteria below remain targets, not completed claims. See docs/voice-input.md, docs/voice-output.md and PROGRESS.
+Current status: speech-input implementation is delivered (the user reports M3.1 complete); timestamped TTS and sequential controls have mocked/synthetic-browser evidence. Whole steps are delivered after narration ends. Live STT quality, usable TTS voice/account access and pronunciation/alignment/device acceptance remain open. M4 now adds current-segment captions and Unicode anchor mapping. Pace controls, natural voice-command execution and keyless spoken sample audio remain open. M3 exit criteria below remain targets, not completed claims. See docs/voice-input.md, docs/voice-output.md and PROGRESS.
 
 Dependencies: M2; Sarvam/ElevenLabs choices and credentials for live checks.
 
@@ -92,6 +92,8 @@ Create a visibly labeled keyless audio/transcript fixture path with known proven
 Acceptance: curated multilingual utterances transcribe/synthesize with reviewed terminology and pronunciation; captions match narration; pace controls work on the demo device; denied permission/invalid media/failed providers recover. Keyless sample audio works without secret APIs. No synchronized drawing claim until M4.
 
 ## M4 — Audio-driven synchronization
+
+Status: **requested M4 engine implemented; core mocked-clock tests and twenty-event foreground silent-browser gate pass**. Timeline generation, independent scheduling/execution/rendering, progressive audio-time strokes, current-segment seeking, cancellation and resource cleanup are executable. The authored circle demo supports configured live TTS and a separately labeled keyless silent timing fixture. See [synchronization](docs/synchronization.md) and current PROGRESS for exact commands and measured dispatch error. Live semantic/voice quality and first-playable-segment latency P50/P95 remain unverified; this does not complete M2/M3 provider-quality acceptance or M5 reconciliation.
 
 Dependencies: M1–M3.
 

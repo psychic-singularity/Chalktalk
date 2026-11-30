@@ -1,8 +1,29 @@
 import { z } from "zod";
+import { canonical } from "../board/reducer";
+import { boardDocumentSchema, type BoardDocument } from "../board/schema";
+import { segmentPlanSchema } from "../session/schema";
+import {
+  timelineSchema,
+  type DrawingTimeline,
+  type TimelineSink,
+} from "../sync/timeline";
+import {
+  MediaTimelineScheduler,
+  type SyncMeasurement,
+} from "../sync/scheduler";
+import { PipelineMetrics } from "./metrics";
 
 export const alignmentSchema = z
   .strictObject({
-    characters: z.array(z.string().min(1).max(16)).min(1).max(2400),
+    characters: z
+      .array(
+        z
+          .string()
+          .min(1)
+          .refine((value) => Array.from(value).length <= 16),
+      )
+      .min(1)
+      .max(2400),
     character_start_times_seconds: z
       .array(z.number().finite().min(0).max(60))
       .min(1)
@@ -36,17 +57,35 @@ export const speechSchema = z.strictObject({
     .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/),
   alignment: alignmentSchema,
   normalized_alignment: alignmentSchema.nullable(),
+  timeline: timelineSchema.nullable().optional(),
 });
 export type Speech = z.infer<typeof speechSchema>;
-export const synthesisRequestSchema = z.strictObject({
-  narration: z.string().min(1).max(600).regex(/\S/u),
-  language: z.enum(["en", "hi", "hinglish"]).optional(),
-  cacheable: z.boolean().optional(),
-});
+export const synthesisRequestSchema = z
+  .strictObject({
+    narration: z
+      .string()
+      .min(1)
+      .refine((value) => Array.from(value).length <= 600)
+      .regex(/\S/u),
+    language: z.enum(["en", "hi", "hinglish"]).optional(),
+    cacheable: z.boolean().optional(),
+    segment: segmentPlanSchema.nullable().optional(),
+    board: boardDocumentSchema.nullable().optional(),
+  })
+  .refine(
+    (value) =>
+      Boolean(value.segment) === Boolean(value.board) &&
+      (!value.segment || value.segment.narration === value.narration),
+    "Segment and snapshot must be supplied together with matching narration",
+  );
 export type SpeechItem = {
   id: string;
   narration: string;
   language: "en" | "hi" | "hinglish";
+  segment?: z.infer<typeof segmentPlanSchema>;
+  board?: BoardDocument;
+  onTimeline?: (timeline: DrawingTimeline) => TimelineSink;
+  onStarted?: () => void;
   onEnded?: () => Promise<void>;
 };
 export type PlaybackState =
@@ -59,6 +98,7 @@ export async function synthesize(
   const body = synthesisRequestSchema.parse({
     narration: item.narration,
     language: item.language,
+    ...(item.segment ? { segment: item.segment, board: item.board } : {}),
   });
   const response = await fetch("/api/voice/synthesize", {
     method: "POST",
@@ -86,7 +126,7 @@ export async function synthesize(
   return result.data;
 }
 
-/** Serial segment player. No drawing timers or alignment-to-board scheduling. */
+/** Serial media player; one owned scheduler samples each segment's actual audio clock. */
 export class SpeechPlayer {
   state: PlaybackState = "idle";
   speech?: Speech;
@@ -99,11 +139,47 @@ export class SpeechPlayer {
   private attempt = 0;
   private paused = false;
   private finishing = false;
+  private scheduler?: MediaTimelineScheduler;
+  private samples: SyncMeasurement[] = [];
+  private prefetch?: {
+    id: string;
+    request: AbortController;
+    result: Promise<{ speech: Speech } | { error: unknown }>;
+  };
+  private started = false;
+  get measurements(): SyncMeasurement[] {
+    return [...this.samples, ...(this.scheduler?.measurements ?? [])];
+  }
+  get currentTime() {
+    return this.audio?.currentTime ?? 0;
+  }
+  get duration() {
+    return this.audio?.duration ?? 0;
+  }
+  seek(seconds: number) {
+    if (
+      !this.audio ||
+      this.finishing ||
+      !Number.isFinite(this.audio.duration) ||
+      this.audio.duration <= 0 ||
+      !Number.isFinite(seconds) ||
+      seconds < 0 ||
+      seconds > this.audio.duration
+    )
+      return false;
+    try {
+      this.audio.currentTime = seconds;
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   constructor(
     private readonly update: (state: PlaybackState, error?: string) => void,
     private readonly load = synthesize,
     private readonly createAudio = () => new Audio(),
+    private readonly metrics?: PipelineMetrics,
   ) {}
 
   private set(state: PlaybackState, error?: string) {
@@ -119,15 +195,26 @@ export class SpeechPlayer {
       return true;
     if (this.queue.length >= 1) return false; // Current segment plus at most one pending segment.
     this.queue.push(item);
+    if (this.state === "playing") this.beginPrefetch();
     void this.pump();
     return true;
   }
 
   private release() {
+    if (this.scheduler) {
+      this.samples.push(...this.scheduler.measurements);
+      this.scheduler.measurements.forEach((sample) =>
+        this.metrics?.record("sync_error", Math.abs(sample.errorMs)),
+      );
+    }
+    this.scheduler?.dispose();
+    this.scheduler = undefined;
     if (this.audio) {
       this.audio.onended =
         this.audio.onerror =
         this.audio.onloadedmetadata =
+        this.audio.onplaying =
+        this.audio.onwaiting =
           null;
       this.audio.pause();
       this.audio.removeAttribute("src");
@@ -137,18 +224,26 @@ export class SpeechPlayer {
     this.url = undefined;
     this.audio = undefined;
     this.speech = undefined;
+    this.started = false;
   }
 
   stop(notify = true) {
     this.epoch++;
     this.attempt++;
     this.request?.abort();
+    this.prefetch?.request.abort();
+    this.prefetch = undefined;
+    this.metrics?.stop();
     this.request = undefined;
     this.queue = [];
     this.current = undefined;
     this.paused = this.finishing = false;
     this.release();
     if (notify) this.set("idle");
+  }
+
+  clearMeasurements() {
+    this.samples = [];
   }
 
   pause() {
@@ -175,8 +270,10 @@ export class SpeechPlayer {
     const attempt = ++this.attempt;
     try {
       await this.audio!.play();
-      if (epoch === this.epoch && attempt === this.attempt && !this.paused)
+      if (epoch === this.epoch && attempt === this.attempt && !this.paused) {
         this.set("playing");
+        this.beginPrefetch();
+      }
     } catch (error) {
       if (epoch !== this.epoch || attempt !== this.attempt) return;
       if (error instanceof Error && error.name === "NotAllowedError")
@@ -189,15 +286,40 @@ export class SpeechPlayer {
     }
   }
 
+  private loadSpeech(item: SpeechItem, signal: AbortSignal) {
+    return this.metrics
+      ? this.metrics.measure("tts", () => this.load(item, signal), signal)
+      : this.load(item, signal);
+  }
+
+  private beginPrefetch() {
+    const next = this.queue[0];
+    if (!next || this.prefetch || this.paused || !this.current) return;
+    const request = new AbortController();
+    // Resolve errors as data: a failed future clip must not interrupt the current one.
+    const result = this.loadSpeech(next, request.signal).then(
+      (speech) => ({ speech }),
+      (error) => ({ error }),
+    );
+    this.prefetch = { id: next.id, request, result };
+  }
+
   private async pump() {
     if (this.current || this.paused || !this.queue.length) return;
     const item = this.queue.shift()!;
     this.current = item;
     const epoch = this.epoch;
-    this.request = new AbortController();
+    const prefetched =
+      this.prefetch?.id === item.id ? this.prefetch : undefined;
+    this.prefetch = undefined;
+    this.request = prefetched?.request ?? new AbortController();
     this.set("loading");
     try {
-      const speech = await this.load(item, this.request.signal);
+      const result = prefetched
+        ? await prefetched.result
+        : { speech: await this.loadSpeech(item, this.request.signal) };
+      if ("error" in result) throw result.error;
+      const speech = result.speech;
       if (epoch !== this.epoch) return;
       const bytes = Uint8Array.from(atob(speech.audio_base64), (char) =>
         char.charCodeAt(0),
@@ -210,28 +332,89 @@ export class SpeechPlayer {
       this.speech = speech;
       this.url = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
       const audio = (this.audio = this.createAudio());
+      if (item.onTimeline) {
+        if (!speech.timeline)
+          throw new Error(
+            "Missing synchronized drawing timeline. Use text teaching.",
+          );
+        if (
+          !item.segment ||
+          speech.timeline.events.length !== item.segment.operations.length ||
+          speech.timeline.events.some(
+            (event, index) =>
+              canonical(event.command) !==
+              canonical(item.segment!.operations[index]),
+          )
+        )
+          throw new Error(
+            "Drawing timeline does not match the teaching segment.",
+          );
+        this.scheduler = new MediaTimelineScheduler(
+          audio,
+          speech.timeline,
+          item.onTimeline(speech.timeline),
+          undefined,
+          () =>
+            this.fail(
+              epoch,
+              "Drawing playback failed. Stop and use text teaching.",
+            ),
+        );
+      }
+      audio.onplaying = () => {
+        if (this.audio === audio && epoch === this.epoch && !this.paused) {
+          if (!this.started) {
+            this.started = true;
+            this.metrics?.audioStarted(item.id);
+            item.onStarted?.();
+          }
+          this.set("playing");
+          this.beginPrefetch();
+        }
+      };
+      audio.onwaiting = () => {
+        if (this.audio === audio && epoch === this.epoch && !this.paused)
+          this.set("waiting");
+      };
       audio.src = this.url;
       audio.onloadedmetadata = () => {
+        if (this.audio !== audio || epoch !== this.epoch) return;
         if (
           !Number.isFinite(audio.duration) ||
           audio.duration <= 0 ||
-          audio.duration > 60
+          audio.duration > 60 ||
+          (speech.timeline !== undefined &&
+            speech.timeline !== null &&
+            speech.timeline.durationSeconds > audio.duration + 1e-6) ||
+          speech.alignment.character_end_times_seconds.some(
+            (end) => end > audio.duration + 1e-6,
+          )
         )
           this.fail(
             epoch,
             "Audio exceeds the short-segment limit or cannot be decoded. Use text teaching.",
           );
       };
-      audio.onerror = () =>
+      audio.onerror = () => {
+        if (this.audio !== audio || epoch !== this.epoch) return;
         this.fail(
           epoch,
           "Audio could not be decoded. Retry or use text teaching.",
         );
+      };
       audio.onended = async () => {
-        if (epoch !== this.epoch || this.finishing) return;
+        if (
+          epoch !== this.epoch ||
+          this.finishing ||
+          this.audio !== audio ||
+          this.current !== item
+        )
+          return;
         this.finishing = true;
+        this.metrics?.audioEnded();
         this.set("waiting");
         try {
+          this.scheduler?.finish();
           await item.onEnded?.();
           if (epoch !== this.epoch) return;
           this.release();

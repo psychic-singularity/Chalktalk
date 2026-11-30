@@ -6,6 +6,8 @@ import {
   sessionSchema,
   teachingContextSchema,
   turnSchema,
+  prefetchSchema,
+  lessonStateSchema,
 } from "./schema";
 import { createSessionStore } from "./store";
 
@@ -83,4 +85,110 @@ it("a malformed network board never reaches the renderer", async () => {
     .start({ language: "en", pace: "normal", captionsEnabled: true });
   expect(store.getState().session).toBeNull();
   expect(store.getState().board.getState().document.objects).toEqual([]);
+});
+
+it("accepts question and delivery bundles without sequential canonical GETs and deduplicates timing samples", async () => {
+  const session = sessionSchema.parse(fixtures.session.valid[0]),
+    turn = turnSchema.parse(fixtures.turn.valid[0]);
+  const timed = {
+    ...turn,
+    acknowledgedIndex: -1,
+    timings: [
+      {
+        segmentIndex: 0,
+        generationMs: 310,
+        llmMs: 290,
+        prefetched: false,
+        outcome: "ready" as const,
+      },
+    ],
+  };
+  const active = {
+    ...session,
+    epoch: turn.epoch,
+    mode: turn.mode,
+    activeTurnId: turn.turnId,
+  };
+  const fetcher = vi.fn(async (url: string) => {
+    if (url.endsWith("/lesson-turns"))
+      return Response.json({ session: active, turn: timed });
+    if (url.endsWith("/lesson-delivery"))
+      return Response.json({
+        session: active,
+        turn: { ...timed, acknowledgedIndex: 0 },
+      });
+    throw Error("Unexpected sequential request");
+  });
+  vi.stubGlobal("fetch", fetcher);
+  const store = createSessionStore();
+  store.setState({ session: { ...session, activeTurnId: null } });
+  await store.getState().ask("Explain binary tree");
+  expect(store.getState().error).toBeNull();
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  await store.getState().deliver();
+  expect(store.getState().error).toBeNull();
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(
+    store
+      .getState()
+      .metrics.snapshot()
+      .filter((s) => s.stage === "llm"),
+  ).toHaveLength(1);
+});
+
+it("matches shared prefetch, bundled update and timing contracts", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      resolve(process.cwd(), "../../fixtures/pipeline.json"),
+      "utf8",
+    ),
+  );
+  for (const [key, schema] of [
+    ["prefetch", prefetchSchema],
+    ["turn", turnSchema],
+    ["lessonUpdate", lessonStateSchema],
+  ] as const) {
+    fixture[key].valid.forEach((value: unknown) =>
+      expect(schema.safeParse(value).success).toBe(true),
+    );
+    fixture[key].invalid.forEach((value: unknown) =>
+      expect(schema.safeParse(value).success).toBe(false),
+    );
+  }
+});
+
+it("discards failed-turn reconciliation if its session is replaced while the snapshot GET is pending", async () => {
+  const session = sessionSchema.parse(fixtures.session.valid[0]),
+    turn = turnSchema.parse(fixtures.turn.valid[0]);
+  const oldSession = { ...session, activeTurnId: turn.turnId };
+  let resolve!: (response: Response) => void;
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({
+        ...turn,
+        status: "failed",
+        error: { code: "failed", message: "Old failure", retryable: false },
+      }),
+    )
+    .mockImplementationOnce(
+      () =>
+        new Promise<Response>((r) => {
+          resolve = r;
+        }),
+    );
+  vi.stubGlobal("fetch", fetcher);
+  const store = createSessionStore();
+  store.setState({ session: oldSession, turn });
+  const poll = store.getState().poll(new AbortController().signal);
+  await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
+  store.setState({
+    session: { ...session, id: "replacement-session" },
+    turn: null,
+  });
+  resolve(Response.json(oldSession));
+  await poll;
+  expect(store.getState().session?.id).toBe("replacement-session");
+  expect(store.getState().turn).toBeNull();
+  expect(store.getState().error).toBeNull();
 });

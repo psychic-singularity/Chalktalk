@@ -2,7 +2,89 @@
 
 Last updated: 2026-11-30.
 
-## Independent-session continuation handoff - 2026-11-30 (authoritative)
+## Lesson responsiveness handoff — 2026-11-30 (authoritative)
+
+The user requested end-to-end generation/playback optimization after M4. This section supersedes the next-task/status wording of older handoffs below. Existing uncommitted M4 work was preserved. No dependency, model, credential, paid-service, streaming, WebSocket, deployment or M5 prefix-reconciliation changes were made.
+
+### Delivered behavior and measured cause
+
+The baseline gated next LLM generation on whole-step delivery, then started next TTS only after current playback. Question submission awaited a separate canonical-session GET; delivery awaited a separate turn GET; polling continued at 500 ms during generation status. The existing 1–3-sentence/600-code-point segment contract was retained and its one-advance/short-speech guidance strengthened.
+
+New lessons speak automatically once the first validated segment is ready (checkbox opt-out and browser-blocked Resume recovery retained). Actual playing requests one next plan. The browser synthesizes that plan during current playback, holds at most current plus one future item, and never plays future speech/drawings before current acknowledgement. A future error does not stop useful current speech. Poll only real preparation at 150 ms. Bundle mutations remove the sequential canonical GETs.
+
+Preparation uses an explicit private prospective scene/catalog with conditional prerequisites. Canonical messages, learner evidence, introduced coverage, board, revisions and bindings remain delivered-only. Ready successor playback checks the expected canonical starting snapshot. Cancellation aborts requests, drops queued TTS, and explicitly cancels owned server preparation; an accepted synchronous provider thread retains its resource slot until it exits. Late responses and stale bundle replay cannot replace newer sessions. Stopped missing continuations can resume explicitly, including cancellation during acknowledgement. Full applied-prefix reconciliation remains M5.
+
+Numeric telemetry is bounded to 256 memory-only samples per session, with P50/P95 and error/cancel outcomes visible in the playback timing panel. Instrumented boundaries: STT upload→validated transcript, actual LLM/repair/validation, complete validated generation, TTS request→validated speech, Ask→first actual playing, ended→next playing, and media-clock drawing dispatch. STT/TTS responses also expose Server-Timing. No transcripts, lesson text, audio or credentials enter metrics. Fixture LLM duration is null rather than invented. New contracts/fixtures are documented in D37 and [pipeline performance](docs/pipeline-performance.md).
+
+### Actual controlled before/after benchmark
+
+Baseline captured **before editing behavior**; final optimized rerun used the same three authored lessons (binary tree, stepwise Pythagoras, Hinglish binary search), each repeated three times. Production API/coordinator/TTS validation and Chromium silent MPEG playback were used with controlled generation 250 ms, TTS 400 ms and API delay 30 ms. Reported values are elapsed observations, not arithmetic estimates. Full runs and stage observations: [benchmark results](docs/pipeline-benchmark-results.json).
+
+| Metric                                        | Before             | Final optimized        |
+| --------------------------------------------- | ------------------ | ---------------------- |
+| Time to first audio, median / P95 (9 samples) | 1261.5 / 1672.7 ms | **1150.5 / 1393.6 ms** |
+| Between-step silence, median / P95 (15 gaps)  | 1151.4 / 1516.1 ms | **220.5 / 569.0 ms**   |
+| API requests including setup/health           | 200                | **146**                |
+| Generation calls / TTS calls / played clips   | 24 / 24 / 24       | **24 / 24 / 24**       |
+| Mock TTS transport median                     | 406.896 ms         | 404.017 ms             |
+| Concurrent TTS request maximum                | 1                  | 1                      |
+
+Median first audio improved 8.8%, median silence 80.8%, and request count 27.0%. Nearly unchanged mock TTS transport demonstrates overlap/overhead improvement rather than a faster provider or extra speculation. Earlier optimized trial recorded 1069.8 ms first audio /224.2 ms gap medians; the table deliberately uses the final-code rerun, including its 569 ms worst gap. Small local samples reflect scheduling/compilation variation. No live provider, physical audio, speech accuracy or live STT-latency claim follows. Text-input samples do not benchmark STT, whose instrumentation has mocked regression proof.
+
+### Verification
+
+- API `.venv/Scripts/python.exe -m pytest -q` from `apps/api`: **315 passed, 3 skipped**. Includes one-ahead dedup/canonical isolation, actual OpenRouter compiler with mocked provider and stable uncommitted bindings, deferred failure before/after acknowledgement, cancellation before thread start, retained busy-thread slots, restart after ack, stale replay bundles and shared contract fixtures. Optional live checks remain skipped.
+- `npm run test`: **159 passed, 1 skipped**. Includes queued TTS before ended with acknowledgement gate, future TTS failure isolation, abort/late result discard, actual-playing generation trigger, session replacement, scoped numeric metrics, atomic bundled network updates, schema parity and stale failed-turn reconciliation.
+- `npm run typecheck`, `npm run lint`, API Ruff and `-m app.export_contracts --check`: passed. Updated `turn.v1`, added `prefetch.v1` and `lesson-update.v1`; no lockfile changes.
+- `npx playwright test tests/e2e/pipeline-benchmark.spec.ts` with isolated API8013/Next3013, `PIPELINE_BENCHMARK=before` then final `after`, repository Playwright cache: **9 runs passed in each condition**. Labels select artifact names, not runtime modes; before was captured on original M4 source. Current source only reproduces optimized behavior. Summarizer `tools/summarize_pipeline_benchmark.py` retains safe numeric authored results; raw runs remain ignored.
+
+- Full Chromium regression `npx playwright test --workers=2` with isolated controlled fixture API8013/Next3013 and repository browser cache: **25 passed, 1 skipped** (the benchmark is explicitly opt-in). Includes Ask-only automatic actual playback and successor synthesis before the first ended event, manual/autoplay-blocked recovery, text fallback, synthetic STT, M4 seek/pause/cancel/replay, semantic teaching and all whiteboard tests. Twenty circle events measured P95 **8.976 ms**, maximum **10.175 ms**, below 150 ms. All owned servers were stopped before the build. No live speech/recognition quality claim.
+
+- `npm run build`: **passed** after stopping the isolated servers; existing routes and `/sync-demo` compile and prerender. Targeted Prettier, Ruff, schema drift and documentation link checks pass. No dependency/lockfile or user `.env` changes.
+
+### Limits and exact next task
+
+REST/polling remains sufficient for the measured improvement; no evidence presently justifies streaming infrastructure. Live provider eligibility, M2 narration correctness, M3 STT/TTS/physical-device quality and live latency remain unverified. MP3 decoding occurs at transition after prefetched validated bytes arrive; acknowledgement and media startup leave a measurable gap. Background throttling/hardware latency and arbitrary multilingual normalization remain the prior M4 limits.
+
+**Exact next task:** when live provider access is eligible and authorized, run the same authored lessons with English/Hindi/Hinglish speech and record real STT/LLM/TTS/first-audio/gap distributions plus human phrase alignment/pronunciation review. Do not infer live performance from controlled fixture results or start M5/deployment automatically.
+
+## M4 synchronization handoff — 2026-11-30 (authoritative)
+
+This is the current implementation/evidence record and supersedes the historical M3 continuation handoff below. The user explicitly requested M4. No model, credential, billing, dependency or deployment settings were changed; no live provider request was made. Current local configuration provenance remains the previous handoff, not a newly verified running-server configuration.
+
+### Delivered scope and completion boundary
+
+**Requested M4 engine implemented; core synchronization tests and foreground synthetic timing gate pass.** Backend Unicode phrase/occurrence/start-or-end resolution uses validated original TTS character alignment. It supports punctuation, case folding, canonical composition, Devanagari combining marks, mixed scripts, grouped character entries and repeated phrases. Full command replay/identity checks occur before synthesis. Ordered events preserve action IDs, object IDs, operation indices, actual aligned seconds and bounded/clamped create durations. Missing/mismatched alignment or unresolved/backwards anchors reject explicitly; no estimated timing or automatic paid retry.
+
+The classroom uses independent timeline validation, media-clock scheduling, snapshot/reducer execution and SVG animation rendering modules. One frame loop samples actual currentTime; pause/waiting freeze progress and duplicate playing events cannot duplicate loops. Network stalled alone does not freeze buffered playback. Each command runs once per traversal; seeking restores the current segment snapshot and deterministically rebuilds commands and partial strokes. Completion checks the final audio time before existing whole-step delivery. Stop/error/unmount/pagehide/expiry cancel pending requests, frames, listeners, URLs and stale audio callbacks. Applied classroom preview freezes on stop; server state still commits whole steps after ended. Captions expose the current segment narration when enabled, and current-segment seeking is available in classroom controls.
+
+`/sync-demo` demonstrates circumference, center and radius with an authored live explanation through the production path. Its separate, clearly labeled keyless silent fixture uses authored MPEG frames and prescribed alignment, twenty drawing events (including seventeen simultaneous highlights), the same production scheduler/executor/renderer, seek controls and displayed dispatch metrics. No generated speech or student recordings were saved. The homepage links the demo.
+
+### Contracts and decisions
+
+New `timeline.v1` schema and shared circle/Unicode valid/invalid fixtures; additive paired `segment`/`board` synthesis request fields and optional response `timeline`. Narration-only synthesis remains compatible. The body limit is now 1,200,000 bytes for bounded snapshots. Teaching protocol remains 1.0 and existing cue/command fields remain unchanged; cue matching now accepts documented Unicode/punctuation equivalence in Python and TypeScript. The browser checks command equivalence, entire reducer replay and decoded media bounds before dispatch. Cache entries retain base speech, with timelines recompiled per request. See D36 and [synchronization](docs/synchronization.md) for exact rules and source references.
+
+### Checks and measured evidence
+
+| Command / environment                                                                                                                                         | Result and evidence boundary                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API `.venv/Scripts/python.exe -m pytest -q` from `apps/api`                                                                                                   | **303 passed, 3 skipped.** Full offline API suite, including alignment, Unicode/repeated cues, timeline bounds/order, invalid references/IDs, cache isolation and legacy synthesis. Optional live gates remain skipped.                                                                                                                            |
+| `npm run test`                                                                                                                                                | **150 passed, 1 skipped.** Full frontend suite; mocked-clock tests cover playback, pause/resume, buffering, simultaneous events, missing timeline, deterministic forward/back seeking, cancellation, repeat traversal and stale callback/frame cleanup.                                                                                            |
+| `npm run typecheck`; `npm run lint`                                                                                                                           | **Passed.** A prior typecheck raced an isolated dev-server restart and saw missing generated `.next/dev/types` files; standalone verification after teardown passes.                                                                                                                                                                               |
+| `npm run build`                                                                                                                                               | **Passed.** Production build includes `/sync-demo` and the existing routes.                                                                                                                                                                                                                                                                        |
+| `PLAYWRIGHT_BROWSERS_PATH=<repo>/.cache/playwright`, `E2E_BASE_URL=http://127.0.0.1:3012`, `npx playwright test tests/e2e/sync.spec.ts tests/e2e/tts.spec.ts` | **4 passed.** Isolated fixture API 8012 and frontend 3012. Real Chromium silent MP3 decode/media clock, SVG pause freeze, forward/back seeking, cancel/replay/navigation teardown, classroom autoplay recovery, sequential canonical delivery and provider-failure text fallback. Both owned servers stopped.                                      |
+| Timing test rerun `npx playwright test tests/e2e/sync.spec.ts -g "twenty foreground"` under the same isolated environment                                     | **1 passed. Twenty dispatches; absolute P95 12.044 ms, maximum 19.383 ms**, against the 150 ms target. Combined gate earlier measured P95 9.146 ms / maximum 23.268 ms. Finite-value assertions prevent NaN from passing. These measure media-clock dispatch lateness, not hardware audio latency, visible paint time or spoken semantic accuracy. |
+| API `-m app.export_contracts --check`, Ruff checks/format; targeted Prettier and `git diff --check`                                                           | **Passed.** No package/lockfile change.                                                                                                                                                                                                                                                                                                            |
+
+### Limits and exact next task
+
+M2 narration truth and M3 live voice/account/recognition/pronunciation acceptance remain open. Earlier safe live TTS probes failed for payment/access and voice lookup; M4 does not establish those prerequisites are fixed. Original alignment whose text changes (including `12` to `twelve`) fails without an explicit span map; normalized alignment is not a timing substitute. Timeline extent is last aligned character end; browser decoding independently verifies actual audio duration. Background frame throttling, hardware/output delay and human perceived synchronization are not guaranteed by the foreground fixture measurement. First-playable-segment latency P50/P95 remains unmeasured.
+
+Seeking covers the active uncommitted segment, not replaying committed lesson history. Stop preserves the applied preview but does not reconcile it to the server; restarting reconstructs the canonical segment, and text delivery replaces the preview with the complete canonical step. Delivery already submitted cannot be undone. Partial-prefix board/history/visual-binding reconciliation remains **M5**, and has not been implemented or accepted. No PDF, simulation, persistent storage or deployment work was started.
+
+**Exact next task:** once the intended ElevenLabs voice/account is eligible and live requests are authorized, review the authored circle explanation plus Hindi/Hinglish segments for actual returned character fidelity and perceived phrase-to-drawing timing, and measure first-playable latency P50/P95. Record sanitized device/browser/model/voice conclusions without saving speech or credentials. This is a remaining live acceptance gate, not authorization to provision providers or begin M5 automatically.
+
+## Historical M3 independent-session handoff - 2026-11-30
 
 This section is the current continuation record. Every checkpoint below is historical, including headings that previously said “current” and their next-task/test-count statements. Preserve existing uncommitted work. This handoff task changes documentation only; it does not authorize new features, provider/model changes, billing changes, publication or M4.
 

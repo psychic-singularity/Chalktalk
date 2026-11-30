@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
 
+from app.narration import phrase_span
 from app.schemas.board import (
     BoardDocument,
     BoardObject,
@@ -89,6 +90,11 @@ class Delivery(StrictModel):
     segmentIndex: Annotated[int, Field(ge=0, le=7)]
 
 
+class Prefetch(StrictModel):
+    epoch: Revision
+    segmentIndex: Annotated[int, Field(ge=0, le=7)]
+
+
 class ChangePreferences(Preferences):
     requestId: RequestId
     baseRevision: Revision
@@ -150,8 +156,7 @@ class SegmentPlan(StrictModel):
         if self.cues and indices != list(range(len(self.operations))):
             raise ValueError("Cues must cover each operation exactly once")
         for cue in self.cues:
-            if self.narration.count(cue.phrase) < cue.occurrence:
-                raise ValueError("Cue trigger phrase is absent from narration")
+            phrase_span(self.narration, cue.phrase, cue.occurrence)
         if self.teaching and (
             not self.teaching.visualPurpose.strip()
             or self.teaching.visualPurpose not in self.narration
@@ -195,6 +200,14 @@ class TeachingError(StrictModel):
     retryable: bool
 
 
+class SegmentTiming(StrictModel):
+    segmentIndex: Annotated[int, Field(ge=0, le=7)]
+    generationMs: Annotated[float, Field(ge=0, le=120000, allow_inf_nan=False)]
+    llmMs: Annotated[float, Field(ge=0, le=120000, allow_inf_nan=False)] | None
+    prefetched: bool
+    outcome: Literal["ready", "failed"]
+
+
 class TurnView(StrictModel):
     protocolVersion: Literal["1.0"] = "1.0"
     turnId: Identifier
@@ -206,6 +219,8 @@ class TurnView(StrictModel):
     hasMore: bool
     error: TeachingError | None
     lesson: Lesson | None = None
+    preparingIndex: Annotated[int, Field(ge=0, le=7)] | None = None
+    timings: Annotated[list[SegmentTiming], Field(max_length=8)] = []
 
 
 class SessionView(Preferences):
@@ -222,6 +237,21 @@ class SessionView(Preferences):
     messages: Annotated[list[Message], Field(max_length=400)]
     concepts: Annotated[list[Concept], Field(max_length=20)]
     lesson: Lesson | None = None
+
+
+class LessonUpdate(StrictModel):
+    session: SessionView
+    turn: TurnView
+
+    @model_validator(mode="after")
+    def consistent_scope(self):
+        if (
+            self.session.epoch != self.turn.epoch
+            or self.session.mode != self.turn.mode
+            or self.session.activeTurnId not in {None, self.turn.turnId}
+        ):
+            raise ValueError("Lesson update must describe one current session/turn scope")
+        return self
 
 
 class SceneContext(StrictModel):

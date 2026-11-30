@@ -19,12 +19,14 @@ const speech: Speech = fixtures.valid[0];
 const teaching = JSON.parse(
   readFileSync(resolve(process.cwd(), "../../fixtures/teaching.json"), "utf8"),
 );
-class FakeAudio {
+class FakeAudio extends EventTarget {
   src = "";
   duration = 0.2;
+  currentTime = 0.2;
   onended: ((event: Event) => unknown) | null = null;
   onerror: ((event: Event) => unknown) | null = null;
   onloadedmetadata: ((event: Event) => unknown) | null = null;
+  onplaying: ((event: Event) => unknown) | null = null;
   play = vi.fn().mockResolvedValue(undefined);
   pause = vi.fn();
   removeAttribute = vi.fn();
@@ -93,6 +95,50 @@ it("uses same-origin synthesis without keys or cache opt-in", async () => {
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
+it("counts synthesis and alignment limits in Unicode code points", () => {
+  expect(
+    synthesisRequestSchema.safeParse({ narration: "😀".repeat(600) }).success,
+  ).toBe(true);
+  expect(
+    synthesisRequestSchema.safeParse({ narration: "😀".repeat(601) }).success,
+  ).toBe(false);
+  expect(
+    speechSchema.safeParse({
+      ...speech,
+      alignment: {
+        characters: ["😀".repeat(16)],
+        character_start_times_seconds: [0],
+        character_end_times_seconds: [0.2],
+      },
+    }).success,
+  ).toBe(true);
+});
+
+it("rejects missing synchronized timeline before playback or drawing begins", async () => {
+  const { player, audios } = setup();
+  const onTimeline = vi.fn();
+  player.enqueue({ ...item(), onTimeline });
+  await vi.waitFor(() => expect(player.state).toBe("error"));
+  expect(audios[0].play).not.toHaveBeenCalled();
+  expect(onTimeline).not.toHaveBeenCalled();
+});
+
+it("ignores callbacks retained from an already completed previous clip", async () => {
+  const { player, audios } = setup();
+  const ended = vi.fn().mockResolvedValue(undefined);
+  player.enqueue({ ...item(), onEnded: ended });
+  player.enqueue(item("next"));
+  await vi.waitFor(() => expect(player.state).toBe("playing"));
+  const oldEnded = audios[0].onended,
+    oldError = audios[0].onerror;
+  await oldEnded?.(new Event("ended"));
+  await vi.waitFor(() => expect(audios).toHaveLength(2));
+  await oldEnded?.(new Event("ended"));
+  oldError?.(new Event("error"));
+  expect(ended).toHaveBeenCalledOnce();
+  expect(player.state).toBe("playing");
+});
+
 it("returns actionable rate-limit and invalid alignment errors", async () => {
   vi.stubGlobal(
     "fetch",
@@ -121,7 +167,8 @@ it("plays serially, pauses/resumes without resynthesis and acknowledges only on 
   player.enqueue(item("two"));
   expect(player.enqueue(item("three"))).toBe(false);
   await vi.waitFor(() => expect(player.state).toBe("playing"));
-  expect(load).toHaveBeenCalledTimes(1);
+  expect(load).toHaveBeenCalledTimes(2);
+  expect(audios).toHaveLength(1); // Future synthesis is ready; audio/drawings remain ordered.
   expect(ended).not.toHaveBeenCalled();
   player.pause();
   expect(player.state).toBe("paused");
@@ -215,7 +262,7 @@ it.each(["decode", "duration", "delivery"])(
     }
     if (failure === "delivery") await audios[0].onended?.(new Event("ended"));
     expect(player.state).toBe("error");
-    expect(load).toHaveBeenCalledTimes(1);
+    expect(load).toHaveBeenCalledTimes(2); // One bounded prefetched clip is discarded on failure.
   },
 );
 
@@ -228,6 +275,8 @@ it("lesson playback follows incremental server delivery and cancels on session r
     index: 0,
     segmentId: "segment-one",
     narration: "Hi",
+    operations: [],
+    cues: [],
   };
   store.setState({
     session: {
@@ -238,6 +287,14 @@ it("lesson playback follows incremental server delivery and cancels on session r
     turn: { ...turn, segments: [first], acknowledgedIndex: -1 },
   });
   const { load, create, audios } = setup();
+  load.mockResolvedValue({
+    ...speech,
+    timeline: {
+      protocolVersion: "timeline.v1",
+      durationSeconds: 0.2,
+      events: [],
+    },
+  });
   const update = vi.fn();
   const lesson = new LessonAudio(
     store,
@@ -271,7 +328,7 @@ it("lesson playback follows incremental server delivery and cancels on session r
     "Next",
   ]);
   const late = audios[1].onended;
-  store.setState({ session: null, turn: null });
+  store.setState({ session: null, turn: null, busy: true });
   await late?.(new Event("ended"));
   expect(deliver).toHaveBeenCalledTimes(1);
   expect(lesson.player.state).toBe("idle");
@@ -301,5 +358,125 @@ it("session expiry cancels even a paused lesson", async () => {
   await vi.advanceTimersByTimeAsync(0);
   lesson.player.pause();
   await vi.advanceTimersByTimeAsync(1001);
+  expect(lesson.player.state).toBe("idle");
+});
+
+it("prefetches one clip during playback but waits for ordered acknowledgement before playing it", async () => {
+  const { player, audios, load } = setup();
+  let acknowledge!: () => void;
+  const delivery = new Promise<void>((resolve) => {
+    acknowledge = resolve;
+  });
+  player.enqueue({ ...item(), onEnded: () => delivery });
+  player.enqueue(item("two"));
+  expect(player.enqueue(item("three"))).toBe(false);
+  await vi.waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  expect(audios).toHaveLength(1);
+  const completion = audios[0].onended?.(new Event("ended"));
+  await Promise.resolve();
+  expect(audios).toHaveLength(1);
+  acknowledge();
+  await completion;
+  await vi.waitFor(() => expect(audios).toHaveLength(2));
+  expect(load).toHaveBeenCalledTimes(2);
+});
+
+it("keeps current playback useful when future synthesis fails", async () => {
+  const load = vi
+    .fn<typeof synthesize>()
+    .mockResolvedValueOnce(speech)
+    .mockRejectedValueOnce(Error("Next voice unavailable"));
+  const { player, audios } = setup(load);
+  const delivered = vi.fn().mockResolvedValue(undefined);
+  player.enqueue({ ...item(), onEnded: delivered });
+  player.enqueue(item("next"));
+  await vi.waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  expect(player.state).toBe("playing");
+  expect(delivered).not.toHaveBeenCalled();
+  await audios[0].onended?.(new Event("ended"));
+  await vi.waitFor(() => expect(player.state).toBe("error"));
+  expect(delivered).toHaveBeenCalledOnce();
+  expect(audios).toHaveLength(1);
+});
+
+it("aborts queued synthesis and discards late prefetch results on stop", async () => {
+  let resolve!: (speech: Speech) => void;
+  const load = vi
+    .fn<typeof synthesize>()
+    .mockResolvedValueOnce(speech)
+    .mockImplementationOnce(
+      () =>
+        new Promise((r) => {
+          resolve = r;
+        }),
+    );
+  const { player, audios } = setup(load);
+  player.enqueue(item());
+  player.enqueue(item("next"));
+  await vi.waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  const signal = load.mock.calls[1][1];
+  player.stop();
+  expect(signal.aborted).toBe(true);
+  resolve(speech);
+  await Promise.resolve();
+  await Promise.resolve();
+  expect(audios).toHaveLength(1);
+  expect(player.state).toBe("idle");
+});
+
+it("starts one generation request on actual playing and cancels it when the session changes", async () => {
+  const store = createSessionStore();
+  const session = sessionSchema.parse(teaching.session.valid[0]),
+    turn = turnSchema.parse(teaching.turn.valid[0]);
+  const segment = {
+    ...turn.segments[0],
+    index: 0,
+    narration: "Hi",
+    operations: [],
+    cues: [],
+    isFinal: false,
+    continuation: "continue" as const,
+  };
+  const prefetch = vi
+    .fn<(index: number, signal: AbortSignal) => Promise<void>>()
+    .mockResolvedValue(undefined);
+  store.setState({
+    session: {
+      ...session,
+      activeTurnId: turn.turnId,
+      expiresAt: new Date(Date.now() + 60000).toISOString(),
+    },
+    turn: { ...turn, acknowledgedIndex: -1, segments: [segment] },
+    prefetch,
+  });
+  const { load, create, audios } = setup();
+  load.mockResolvedValue({
+    ...speech,
+    timeline: {
+      protocolVersion: "timeline.v1",
+      durationSeconds: 0.2,
+      events: [],
+    },
+  });
+  const lesson = new LessonAudio(
+    store,
+    vi.fn(),
+    (notify) => new SpeechPlayer(notify, load, create),
+  );
+  cleanups.push(lesson.connect());
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(turn)));
+  lesson.start();
+  lesson.start();
+  await vi.waitFor(() => expect(audios).toHaveLength(1));
+  expect(prefetch).not.toHaveBeenCalled();
+  audios[0].onplaying?.(new Event("playing"));
+  audios[0].onplaying?.(new Event("playing"));
+  expect(prefetch).toHaveBeenCalledOnce();
+  store.setState({ session: null, turn: null, busy: true });
+  expect(prefetch.mock.calls[0][1].aborted).toBe(true);
+  expect(fetch).toHaveBeenCalledWith(
+    expect.stringContaining("/prefetch/cancel"),
+    expect.objectContaining({ keepalive: true }),
+  );
   expect(lesson.player.state).toBe("idle");
 });

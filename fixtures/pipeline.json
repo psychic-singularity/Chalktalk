@@ -1,0 +1,455 @@
+{
+  "provenance": "Authored protocol fixtures derived from existing teaching fixtures; no personal content or provider output.",
+  "prefetch": {
+    "valid": [
+      {
+        "epoch": 1,
+        "segmentIndex": 0
+      },
+      {
+        "epoch": 0,
+        "segmentIndex": 7
+      }
+    ],
+    "invalid": [
+      {
+        "epoch": -1,
+        "segmentIndex": 0
+      },
+      {
+        "epoch": 0,
+        "segmentIndex": 8
+      },
+      {
+        "epoch": 0,
+        "segmentIndex": 0,
+        "unknown": true
+      }
+    ]
+  },
+  "turn": {
+    "valid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null,
+        "preparingIndex": 0,
+        "timings": [
+          {
+            "segmentIndex": 0,
+            "generationMs": 253.75,
+            "llmMs": null,
+            "prefetched": false,
+            "outcome": "ready"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null,
+        "preparingIndex": 0,
+        "timings": [
+          {
+            "segmentIndex": 0,
+            "generationMs": 253.75,
+            "llmMs": null,
+            "prefetched": false,
+            "outcome": "unknown"
+          }
+        ]
+      },
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null,
+        "preparingIndex": 8,
+        "timings": [
+          {
+            "segmentIndex": 0,
+            "generationMs": 253.75,
+            "llmMs": null,
+            "prefetched": false,
+            "outcome": "ready"
+          }
+        ]
+      },
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "complete",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null,
+        "preparingIndex": 0,
+        "timings": [
+          {
+            "segmentIndex": 0,
+            "generationMs": 120001,
+            "llmMs": null,
+            "prefetched": false,
+            "outcome": "ready"
+          }
+        ]
+      }
+    ]
+  },
+  "lessonUpdate": {
+    "valid": [
+      {
+        "session": {
+          "language": "hinglish",
+          "pace": "normal",
+          "captionsEnabled": true,
+          "protocolVersion": "1.0",
+          "id": "session-fixture",
+          "epoch": 1,
+          "boardRevision": 0,
+          "learnerRevision": 0,
+          "activeTurnId": "turn-fixture",
+          "expiresAt": "2026-11-28T12:00:00Z",
+          "mode": "fixture",
+          "board": {
+            "protocolVersion": "1.0",
+            "revision": 0,
+            "objects": [],
+            "tombstones": [],
+            "appliedCommands": [],
+            "layout": null
+          },
+          "messages": [],
+          "concepts": []
+        },
+        "turn": {
+          "protocolVersion": "1.0",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "mode": "fixture",
+          "status": "complete",
+          "segments": [
+            {
+              "protocolVersion": "1.0",
+              "narration": "Binary tree ??? at most two children ???? ????",
+              "operations": [],
+              "isFinal": true,
+              "check": null,
+              "learnerUpdate": null,
+              "segmentId": "segment-fixture",
+              "index": 0
+            }
+          ],
+          "acknowledgedIndex": -1,
+          "hasMore": false,
+          "error": null,
+          "preparingIndex": 0,
+          "timings": [
+            {
+              "segmentIndex": 0,
+              "generationMs": 253.75,
+              "llmMs": null,
+              "prefetched": false,
+              "outcome": "ready"
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "session": {
+          "language": "hinglish",
+          "pace": "normal",
+          "captionsEnabled": true,
+          "protocolVersion": "1.0",
+          "id": "session-fixture",
+          "epoch": 2,
+          "boardRevision": 0,
+          "learnerRevision": 0,
+          "activeTurnId": "turn-fixture",
+          "expiresAt": "2026-11-28T12:00:00Z",
+          "mode": "fixture",
+          "board": {
+            "protocolVersion": "1.0",
+            "revision": 0,
+            "objects": [],
+            "tombstones": [],
+            "appliedCommands": [],
+            "layout": null
+          },
+          "messages": [],
+          "concepts": []
+        },
+        "turn": {
+          "protocolVersion": "1.0",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "mode": "fixture",
+          "status": "complete",
+          "segments": [
+            {
+              "protocolVersion": "1.0",
+              "narration": "Binary tree ??? at most two children ???? ????",
+              "operations": [],
+              "isFinal": true,
+              "check": null,
+              "learnerUpdate": null,
+              "segmentId": "segment-fixture",
+              "index": 0
+            }
+          ],
+          "acknowledgedIndex": -1,
+          "hasMore": false,
+          "error": null,
+          "preparingIndex": 0,
+          "timings": [
+            {
+              "segmentIndex": 0,
+              "generationMs": 253.75,
+              "llmMs": null,
+              "prefetched": false,
+              "outcome": "ready"
+            }
+          ]
+        }
+      },
+      {
+        "session": {
+          "language": "hinglish",
+          "pace": "normal",
+          "captionsEnabled": true,
+          "protocolVersion": "1.0",
+          "id": "session-fixture",
+          "epoch": 1,
+          "boardRevision": 0,
+          "learnerRevision": 0,
+          "activeTurnId": "another-turn",
+          "expiresAt": "2026-11-28T12:00:00Z",
+          "mode": "fixture",
+          "board": {
+            "protocolVersion": "1.0",
+            "revision": 0,
+            "objects": [],
+            "tombstones": [],
+            "appliedCommands": [],
+            "layout": null
+          },
+          "messages": [],
+          "concepts": []
+        },
+        "turn": {
+          "protocolVersion": "1.0",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "mode": "fixture",
+          "status": "complete",
+          "segments": [
+            {
+              "protocolVersion": "1.0",
+              "narration": "Binary tree ??? at most two children ???? ????",
+              "operations": [],
+              "isFinal": true,
+              "check": null,
+              "learnerUpdate": null,
+              "segmentId": "segment-fixture",
+              "index": 0
+            }
+          ],
+          "acknowledgedIndex": -1,
+          "hasMore": false,
+          "error": null,
+          "preparingIndex": 0,
+          "timings": [
+            {
+              "segmentIndex": 0,
+              "generationMs": 253.75,
+              "llmMs": null,
+              "prefetched": false,
+              "outcome": "ready"
+            }
+          ]
+        }
+      },
+      {
+        "session": {
+          "language": "hinglish",
+          "pace": "normal",
+          "captionsEnabled": true,
+          "protocolVersion": "1.0",
+          "id": "session-fixture",
+          "epoch": 1,
+          "boardRevision": 0,
+          "learnerRevision": 0,
+          "activeTurnId": "turn-fixture",
+          "expiresAt": "2026-11-28T12:00:00Z",
+          "mode": "fixture",
+          "board": {
+            "protocolVersion": "1.0",
+            "revision": 0,
+            "objects": [],
+            "tombstones": [],
+            "appliedCommands": [],
+            "layout": null
+          },
+          "messages": [],
+          "concepts": []
+        },
+        "turn": {
+          "protocolVersion": "1.0",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "mode": "fixture",
+          "status": "complete",
+          "segments": [
+            {
+              "protocolVersion": "1.0",
+              "narration": "Binary tree ??? at most two children ???? ????",
+              "operations": [],
+              "isFinal": true,
+              "check": null,
+              "learnerUpdate": null,
+              "segmentId": "segment-fixture",
+              "index": 0
+            }
+          ],
+          "acknowledgedIndex": -1,
+          "hasMore": false,
+          "error": null,
+          "preparingIndex": 0,
+          "timings": [
+            {
+              "segmentIndex": 0,
+              "generationMs": 253.75,
+              "llmMs": -1,
+              "prefetched": false,
+              "outcome": "ready"
+            }
+          ]
+        }
+      },
+      {
+        "session": {
+          "language": "hinglish",
+          "pace": "normal",
+          "captionsEnabled": true,
+          "protocolVersion": "1.0",
+          "id": "session-fixture",
+          "epoch": 1,
+          "boardRevision": 0,
+          "learnerRevision": 0,
+          "activeTurnId": "turn-fixture",
+          "expiresAt": "2026-11-28T12:00:00Z",
+          "mode": "live",
+          "board": {
+            "protocolVersion": "1.0",
+            "revision": 0,
+            "objects": [],
+            "tombstones": [],
+            "appliedCommands": [],
+            "layout": null
+          },
+          "messages": [],
+          "concepts": []
+        },
+        "turn": {
+          "protocolVersion": "1.0",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "mode": "fixture",
+          "status": "complete",
+          "segments": [
+            {
+              "protocolVersion": "1.0",
+              "narration": "Binary tree ??? at most two children ???? ????",
+              "operations": [],
+              "isFinal": true,
+              "check": null,
+              "learnerUpdate": null,
+              "segmentId": "segment-fixture",
+              "index": 0
+            }
+          ],
+          "acknowledgedIndex": -1,
+          "hasMore": false,
+          "error": null,
+          "preparingIndex": 0,
+          "timings": [
+            {
+              "segmentIndex": 0,
+              "generationMs": 253.75,
+              "llmMs": null,
+              "prefetched": false,
+              "outcome": "ready"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@ import {
 export type BoardStore = {
   document: BoardDocument;
   animations: Record<string, number>;
+  progress: Record<string, number>;
   error: string | null;
   execute: (input: unknown) => ExecutionResult;
   serialize: () => string;
@@ -23,6 +24,7 @@ export function createBoardStore() {
   return createStore<BoardStore>()((set, get) => ({
     document: emptyBoard(),
     animations: {},
+    progress: {},
     error: null,
     setLayout: (input) => {
       const parsed = boardDocumentSchema.safeParse({
@@ -48,14 +50,24 @@ export function createBoardStore() {
             ([id]) => active.has(id),
           ),
         );
-        set({ document: result.document, animations, error: null });
+        set({
+          document: result.document,
+          animations,
+          progress: {},
+          error: null,
+        });
       } else set({ error: result.error });
       return result;
     },
     serialize: () => JSON.stringify(get().document),
     restore: (json) => {
       try {
-        set({ document: restoreDocument(json), animations: {}, error: null });
+        set({
+          document: restoreDocument(json),
+          animations: {},
+          progress: {},
+          error: null,
+        });
         return true;
       } catch {
         set({

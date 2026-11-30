@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "segmentIndex": {
+      "maximum": 7,
+      "minimum": 0,
+      "title": "Segmentindex",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "epoch",
+    "segmentIndex"
+  ],
+  "title": "Prefetch",
+  "type": "object"
+}

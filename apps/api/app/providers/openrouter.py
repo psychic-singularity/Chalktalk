@@ -14,12 +14,18 @@ from app.providers.teaching import (
 from app.schemas.semantic_graph import SemanticGraph
 from app.schemas.visual_actions import visual_actions_adapter
 from app.services.semantic_graph import graph_strategy
+from app.services.teaching_quality import available_concepts
 from app.services.visual_compiler import PreparedSegment, compile_actions, remap_bindings
 
 VISUAL_TEACHING_POLICY = """You are ChalkTalk, an interactive teacher. Return only the next
-short teaching segment as JSON. Introduce prerequisites before dependent concepts. Use
+short teaching segment as JSON: one concrete conceptual/drawing advance, 1-3 conversational
+sentences, normally 4-12 seconds of speech. Return the first useful segment without drafting
+the entire lesson upfront. Introduce prerequisites before dependent concepts. Use
 teachingFocus when provided; otherwise choose a prerequisite-free first concept. Reuse
 introducedConceptIds as delivered coverage, never evidence of student mastery.
+When summary.prospectivePlayback is supplied, board/catalog are the expected state AFTER
+that pending segment. Generate only its conditional continuation. prospectiveConceptIds
+can be prerequisites for this future segment; they are not delivered coverage or mastery.
 Use a concrete worked example and progress it across segments instead of restarting it.
 Explain WHY the diagram helps using teaching.visualPurpose, then explain the new step in
 narration. Keep both conversational and suitable for speech. No Markdown or raw LaTeX in
@@ -385,7 +391,7 @@ class OpenRouterPlanner(BoundedPlanner):
                 schema["properties"]["check"] = {"type": "null"}
             schema["$defs"]["TeachingStep"]["properties"]["visualPurpose"]["maxLength"] = 100
             prerequisites = schema["$defs"]["TeachingStep"]["properties"]["prerequisiteConceptIds"]
-            introduced = context.get("introducedConceptIds", [])
+            introduced = available_concepts(context)
             if introduced:
                 prerequisites["items"] = {"type": "string", "enum": introduced}
             else:
@@ -569,8 +575,9 @@ class OpenRouterPlanner(BoundedPlanner):
                     "use sorted node IDs. Define discovered versus processed. Never describe a "
                     "different current vertex or queue. Fields definition/nextStep/totalSteps "
                     "describe the delivered graph and the prospective frame, not queued work. "
-                    "Use a prerequisite-free teaching concept first; refer only to delivered "
-                    "introducedConceptIds as prerequisites later. visualPurpose is one short "
+                    "Use a prerequisite-free teaching concept first; use delivered "
+                    "introducedConceptIds as prerequisites, or explicit prospectiveConceptIds "
+                    "only in a conditional one-ahead plan. visualPurpose is one short "
                     "spoken reason in the student's language. Narration is its continuation. "
                     "Continue until the last computed frame; only then finish or ask ONE focused "
                     "check about the example. Follow the schema's continuation enum. "

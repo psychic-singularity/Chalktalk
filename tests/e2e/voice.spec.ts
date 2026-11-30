@@ -32,6 +32,11 @@ test("MediaRecorder audio becomes an editable question and reaches teaching", as
   });
   await page.goto("/");
   await page
+    .getByRole("checkbox", {
+      name: "Speak new lessons automatically when the first segment is ready",
+    })
+    .uncheck();
+  await page
     .getByRole("button", { name: "Start session", exact: true })
     .click();
   const talk = page.getByRole("button", { name: "Hold to talk", exact: true });
@@ -58,7 +63,7 @@ test("MediaRecorder audio becomes an editable question and reaches teaching", as
   await question.fill("Explain binary tree please");
   const sent = page.waitForRequest(
     (request) =>
-      request.url().endsWith("/turns") && request.method() === "POST",
+      request.url().endsWith("/lesson-turns") && request.method() === "POST",
   );
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   expect((await sent).postDataJSON().question).toBe(
@@ -76,6 +81,11 @@ test("permission denial preserves working text fallback", async ({ page }) => {
     };
   });
   await page.goto("/");
+  await page
+    .getByRole("checkbox", {
+      name: "Speak new lessons automatically when the first segment is ready",
+    })
+    .uncheck();
   await page
     .getByRole("button", { name: "Start session", exact: true })
     .click();
@@ -118,6 +128,11 @@ test("silence errors and cancelled uploads leave typed draft intact", async ({
       .catch(() => {});
   });
   await page.goto("/");
+  await page
+    .getByRole("checkbox", {
+      name: "Speak new lessons automatically when the first segment is ready",
+    })
+    .uncheck();
   await page
     .getByRole("button", { name: "Start session", exact: true })
     .click();

@@ -2,15 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { VoiceRecorder, type VoiceLanguage, type VoiceState } from "./recorder";
+import type { PipelineMetrics } from "./metrics";
 
 export function VoiceInput({
   language,
   disabled,
   onTranscript,
+  metrics,
 }: {
   language: VoiceLanguage;
   disabled: boolean;
   onTranscript: (text: string) => void;
+  metrics?: PipelineMetrics;
 }) {
   const [state, setState] = useState<VoiceState>("idle");
   const [error, setError] = useState<string>();
@@ -26,6 +29,7 @@ export function VoiceInput({
           setTranscript(text);
           onTranscript(text);
         },
+        metrics,
       ),
   );
   useEffect(() => () => recorder.cancel(false), [recorder]);

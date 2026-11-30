@@ -8,7 +8,9 @@ import {
   type Turn,
   type Preferences,
   documentExcerptSchema,
+  lessonStateSchema,
 } from "./schema";
+import { PipelineMetrics } from "../voice/metrics";
 
 export type QuestionOptions = {
   intent?: "auto" | "question" | "answer";
@@ -54,6 +56,8 @@ async function request<T>(
 
 export function createSessionStore() {
   const board = createBoardStore();
+  const metrics = new PipelineMetrics();
+  const observedTimings = new Set<string>();
   return createStore<{
     session: Session | null;
     turn: Turn | null;
@@ -66,11 +70,30 @@ export function createSessionStore() {
     preferences: (p: Preferences) => Promise<void>;
     poll: (signal: AbortSignal) => Promise<void>;
     board: typeof board;
+    metrics: PipelineMetrics;
+    prefetch: (index: number, signal: AbortSignal) => Promise<void>;
   }>()((set, get) => {
     const accept = (session: Session) => {
       if (!board.getState().restore(JSON.stringify(session.board)))
         throw new Error("Invalid board snapshot.");
       set({ session });
+    };
+    const observeTurn = (turn: Turn) => {
+      for (const timing of turn.timings) {
+        const key = `${turn.turnId}:${timing.segmentIndex}:${timing.generationMs}:${timing.outcome}`;
+        if (observedTimings.has(key)) continue;
+        observedTimings.add(key);
+        const outcome = timing.outcome === "ready" ? "ok" : "error";
+        metrics.record("generation", timing.generationMs, outcome);
+        if (timing.llmMs !== null) metrics.record("llm", timing.llmMs, outcome);
+      }
+    };
+    const acceptLesson = (value: z.infer<typeof lessonStateSchema>) => {
+      // Publish the canonical snapshot and manifest together; no extra session/turn GET.
+      if (!board.getState().restore(JSON.stringify(value.session.board)))
+        throw new Error("Invalid board snapshot.");
+      observeTurn(value.turn);
+      set({ session: value.session, turn: value.turn });
     };
     const mutate = async (action: () => Promise<void>) => {
       if (get().busy) return;
@@ -122,11 +145,14 @@ export function createSessionStore() {
       error: null,
       retry: null,
       board,
+      metrics,
       start: async (p) => {
         if (get().retry) return;
         const body = { ...p, requestId: crypto.randomUUID() };
         await mutate(async () => {
           accept(await request("/sessions", sessionSchema, body));
+          metrics.reset();
+          observedTimings.clear();
           set({ turn: null });
         });
       },
@@ -139,16 +165,17 @@ export function createSessionStore() {
           requestId: crypto.randomUUID(),
           baseRevision: s.boardRevision,
         };
+        metrics.beginTurn();
         await mutate(async () => {
-          const turn = await request(
-            `/sessions/${s.id}/turns`,
-            turnSchema,
-            body,
+          acceptLesson(
+            await metrics.measure("question_http", () =>
+              request(
+                `/sessions/${s.id}/lesson-turns`,
+                lessonStateSchema,
+                body,
+              ),
+            ),
           );
-          // Fetch canonical messages; never append a second local conversation history.
-          const canonical = await request(`/sessions/${s.id}`, sessionSchema);
-          accept(canonical);
-          set({ turn });
         });
       },
       deliver: async () => {
@@ -166,20 +193,44 @@ export function createSessionStore() {
           segmentIndex: segment.index,
         };
         await mutate(async () => {
-          accept(
-            await request(
-              `/sessions/${s.id}/text-delivery`,
-              sessionSchema,
-              body,
+          acceptLesson(
+            await metrics.measure("delivery_http", () =>
+              request(
+                `/sessions/${s.id}/lesson-delivery`,
+                lessonStateSchema,
+                body,
+              ),
             ),
           );
-          set({
-            turn: await request(
-              `/sessions/${s.id}/turns/${t.turnId}`,
-              turnSchema,
-            ),
-          });
         });
+      },
+      prefetch: async (index, signal) => {
+        const { session, turn } = get();
+        if (!session || !turn || signal.aborted) return;
+        const result = await metrics.measure(
+          "prefetch_http",
+          () =>
+            request(
+              `/sessions/${session.id}/turns/${turn.turnId}/prefetch`,
+              turnSchema,
+              { epoch: turn.epoch, segmentIndex: index },
+              "POST",
+              signal,
+            ),
+          signal,
+        );
+        if (
+          signal.aborted ||
+          get().session?.id !== session.id ||
+          get().turn?.turnId !== turn.turnId ||
+          get().turn?.epoch !== turn.epoch ||
+          get().busy ||
+          result.acknowledgedIndex < get().turn!.acknowledgedIndex ||
+          result.segments.length < get().turn!.segments.length
+        )
+          return;
+        observeTurn(result);
+        set({ turn: result });
       },
       preferences: async (p) => {
         const s = get().session;
@@ -205,20 +256,36 @@ export function createSessionStore() {
           "GET",
           signal,
         );
-        if (signal.aborted || get().turn?.turnId !== turn.turnId || get().busy)
+        if (
+          signal.aborted ||
+          get().session?.id !== s.id ||
+          get().turn?.turnId !== turn.turnId ||
+          get().turn?.epoch !== turn.epoch ||
+          get().busy ||
+          turn.acknowledgedIndex < get().turn!.acknowledgedIndex ||
+          turn.segments.length < get().turn!.segments.length
+        )
           return;
         if (turn.status === "failed") {
-          accept(
-            await request(
-              `/sessions/${s.id}`,
-              sessionSchema,
-              undefined,
-              "GET",
-              signal,
-            ),
+          const canonical = await request(
+            `/sessions/${s.id}`,
+            sessionSchema,
+            undefined,
+            "GET",
+            signal,
           );
+          if (
+            signal.aborted ||
+            get().session?.id !== s.id ||
+            get().turn?.turnId !== turn.turnId ||
+            get().turn?.epoch !== turn.epoch ||
+            get().busy
+          )
+            return;
+          accept(canonical);
           set({ error: turn.error?.message ?? "Teaching failed." });
         }
+        observeTurn(turn);
         set({ turn });
       },
     };

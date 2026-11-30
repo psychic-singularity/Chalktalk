@@ -12,7 +12,12 @@ MAX_AUDIO_BYTES = 2 * 1024 * 1024
 router = APIRouter()
 
 
-@router.post("/synthesize", response_model=SynthesizedSpeech, max_body_size=8192)
+@router.post(
+    "/synthesize",
+    response_model=SynthesizedSpeech,
+    response_model_exclude_unset=True,
+    max_body_size=1_200_000,
+)
 async def synthesize(body: SynthesisRequest, request: Request):
     origin = request.headers.get("origin")
     if origin and origin not in request.app.state.settings.cors_allowed_origins:

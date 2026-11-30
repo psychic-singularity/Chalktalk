@@ -1,5 +1,31 @@
 # Architectural decisions
 
+## D37 — One-ahead preparation and measured REST responsiveness
+
+Date: 2026-11-30. Status: implemented for the explicitly requested pipeline optimization; controlled before/after measurements and regression evidence in PROGRESS and [pipeline performance](docs/pipeline-performance.md).
+
+Begin speech from the first validated short segment, with auto-speech enabled for new lessons and an explicit text-only option. On actual playing, request only the next teaching segment and synthesize it during current playback. Retain one current and one queued speech item. A prepared successor cannot play or draw until current ended and canonical delivery succeeds. Keep failures of speculative work separate from useful current speech; no hidden provider retries. Preserve existing short segment/operation/turn bounds rather than split validated plans or request full lessons upfront.
+
+Use explicit private projected board/binding context for that one successor, labeled prospectivePlayback/prospectiveConceptIds. Canonical messages, completed coverage, introduced concepts, learner evidence, board and bindings remain acknowledged-only. A narrow prerequisite rule permits conditional pending concepts only in prospective context. Check the successor's expected starting board against the canonical snapshot before execution. This extends the old delivery-only generation rule without implementing M5 partial-prefix transactions.
+
+Bundle canonical session/turn responses for question and delivery, keeping legacy routes. Poll only active preparation at 150 ms. Bound server generation to two occupied jobs, retaining admission until an uncancellable provider thread actually exits; discard canceled results. Stop/scope change aborts browser work and explicitly cancels accepted speculative jobs. Already-ready work cannot generate another successor without playback. Restart can resume a canceled missing continuation. Reject stale replay bundles and stale reconciliation responses instead of applying old snapshots to a new session.
+
+Add numeric, bounded memory telemetry for STT, LLM, validated generation, TTS, first actual audio, step gaps and audio-clock dispatch error. Include success/error/cancel outcomes; exclude content/keys/audio. Record server request timing and actual planner duration without treating fixture latency as live-provider evidence. Keep the existing required stack, models, dependencies and paid-service settings unchanged.
+
+Alternatives: full-lesson batching, more speculative slots, automatic retries, raw sentence splitting, streaming/WebSockets, or a new queue service. Rejected: measured overlap plus removing round trips already reduces inter-step delay substantially while preserving deterministic execution. The final controlled nine-run comparison records median first audio 1261.5→1150.5 ms, median gaps 1151.4→220.5 ms, and 200→146 API requests, with exactly 24 generation/TTS calls in each condition. This is local fixture/silent-media evidence, not a live-service performance promise. Affected contracts: additive TurnView preparingIndex/timings, new prefetch.v1 and lesson-update.v1; drawing/teaching version remains 1.0. Privacy, media-clock authority, server commitment and M5 boundaries remain intact.
+
+## D36 — Compile aligned M4 timelines and render a segment preview from media time
+
+Date: 2026-11-30. Status: implemented; mocked clock and synthetic Chromium acceptance recorded in PROGRESS. Live spoken alignment quality remains unverified.
+
+Reuse SegmentPlan's existing phrase/occurrence/edge/operationIndices and canonical drawing commands. Add paired segment/snapshot input and optional timeline.v1 output to synthesis.v1; preserve narration-only clients. Reject incomplete/invalid operation replay before synthesis. Resolve Unicode-normalized cue spans only against validated original TTS alignment; reject numeric/text expansion without an explicit mapping. Keep normalized alignment separate. Preserve operation dependencies and stable order for simultaneous events. Default/bounded create durations are clamped to aligned speech; decoded media duration is independently checked by the browser.
+
+Use separate generation, schema validation, media scheduler, snapshot/reducer executor and SVG progress renderer. One owned requestAnimationFrame loop samples currentTime; it never integrates frame timestamps or wall time. Pause/waiting stop the loop; a network stalled event alone does not imply playback stopped. Seeking reconstructs the current segment from its starting snapshot, with no duplicate canonical writes. Measure audio-clock dispatch lateness, not hardware/paint/semantic accuracy.
+
+Keep server history and committed board authoritative through the existing ended → whole-step delivery boundary. Stop freezes applied classroom preview and cancels future events; no partial server reconciliation or new interruption endpoint is added. Replay starts from the canonical segment snapshot. M5 remains required for applied-prefix reconciliation. Provide a live authored circle demo and a separately labeled keyless silent timing fixture. No dependency/provider/model/infrastructure change, paid probe, stored audio or deployment.
+
+Alternatives rejected: guessed text-length timing, independent CSS animation clocks, using normalized speech as original text without a span map, reordering dependency-bearing commands by timestamp, changing the drawing grammar, silently retrying paid synthesis, or prematurely implementing M5 state transactions. A conservative error/text fallback preserves timing and spending provenance. Changes to cue acceptance (NFKD/casefold/punctuation matching) are shared in Python/TypeScript; teaching protocol version remains 1.0. Affected contracts: synthesis-request.v1, synthesis.v1 and new timeline.v1; canonical drawing/session/turn fields are unchanged.
+
 Updated: 2026-11-28. **Accepted** means a user requirement; **proposed** is the default design to implement and validate; **implemented** has milestone evidence in `PROGRESS.md`; **open** requires evidence/selection. The earlier Node/Canvas/whole-lesson proposal is superseded by this specification. Provider integrations remain unverified.
 
 ## D01 — Required stack

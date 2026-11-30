@@ -6,7 +6,7 @@ import logging
 import re
 import time
 from copy import deepcopy
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -31,6 +31,7 @@ from app.services.teaching_quality import (
     TeachingValidationError,
     academic_terms,
     annotate_fixture,
+    available_concepts,
     teaching_focus,
     validate_teaching,
 )
@@ -86,6 +87,9 @@ class TeachingService:
         )
         self.sessions, self.creations = {}, {}
         self.tasks = set()
+        self.workers = set()
+        self.job_info = {}
+        self.closing = False
         self.jobs = 0
         self.create_lock = asyncio.Lock()
 
@@ -108,9 +112,11 @@ class TeachingService:
         }
 
     async def close(self):
+        self.closing = True
         for task in self.tasks:
             task.cancel()
         await asyncio.gather(*self.tasks, return_exceptions=True)
+        await asyncio.gather(*self.workers, return_exceptions=True)
 
     def get(self, sid):
         self.cleanup()
@@ -156,6 +162,10 @@ class TeachingService:
                 "hasMore": t["status"] == "generating",
                 "error": t["error"],
                 "lesson": t["lesson"],
+                "preparingIndex": t.get("generatingIndex")
+                if not t.get("generationWaiting")
+                else len(t["segments"]),
+                "timings": t.get("timings", []),
             }
         ).model_dump(exclude_unset=True)
 
@@ -298,14 +308,136 @@ class TeachingService:
             self.schedule(s, t)
             return self.remember(s, body, "question", self.turn_view(s, tid))
 
-    def schedule(self, s, t):
+    def schedule(self, s, t, *, speculative=False, prospective=True):
+        if t.get("generationTask") is not None or self.closing:
+            return
+        if self.jobs >= 2:
+            if speculative:
+                raise SessionError(429, "generation_limit", "Teaching preparation is busy.")
+            t["generationWaiting"] = True
+            return
+        t["generationWaiting"] = False
+        source = None
+        if speculative and prospective:
+            current = t["segments"][-1]
+            shadow_turn = {**t, "segments": deepcopy(t["segments"]), "_prospective": current}
+            visual_keys = deepcopy(s.visual_keys)
+            visual_keys.setdefault(current["lessonId"], {}).update(
+                t.get("visualBindings", {}).get(current["segmentId"], {})
+            )
+            shadow = replace(
+                s,
+                board=deepcopy(t["projected"]),
+                visual_keys=visual_keys,
+                messages=deepcopy(s.messages),
+                concepts=deepcopy(s.concepts),
+                turns={**s.turns, t["id"]: shadow_turn},
+            )
+            source = shadow, shadow_turn
         self.jobs += 1
         task = asyncio.create_task(self.generate(s, t), name=s.id + ":" + t["id"])
+        t["generatingIndex"] = len(t["segments"])
+        t["generationTask"] = task
+        self.job_info[task] = {
+            "source": source,
+            "prefetched": speculative,
+            "worker": None,
+            "index": len(t["segments"]),
+            "started": time.perf_counter(),
+        }
         self.tasks.add(task)
-        task.add_done_callback(self.tasks.discard)
+        task.add_done_callback(lambda finished: self.generation_done(s, t, finished))
+
+    def generation_done(self, s, t, task):
+        self.tasks.discard(task)
+        job = self.job_info.pop(task)
+        if t.get("generationTask") is task:
+            t["generationTask"] = None
+            t["generatingIndex"] = None
+        worker = job["worker"]
+        if worker is not None and not worker.done():
+            # Cancelling to_thread cannot stop an accepted provider socket. Retain
+            # admission until the actual bounded worker exits, even after timeout.
+            worker.add_done_callback(lambda _: self.release_job())
+        else:
+            self.release_job()
+
+    def release_job(self):
+        self.jobs -= 1
+        if self.closing:
+            return
+        for record in self.sessions.values():
+            turn = record.turns.get(record.active)
+            if self.jobs < 2 and turn and turn.get("generationWaiting"):
+                self.schedule(record, turn)
+
+    async def prefetch(self, sid, tid, body):
+        s = self.get(sid)
+        async with s.lock:
+            t = self.prefetch_scope(s, tid, body)
+            if body.segmentIndex != t["ack"] + 1:
+                if t.get("prefetchFrom") == body.segmentIndex:
+                    if (
+                        body.segmentIndex == t["ack"]
+                        and len(t["segments"]) == t["ack"] + 1
+                        and not t.get("generationTask")
+                        and not t.get("prefetchError")
+                    ):
+                        # An explicit playback restart can resume a continuation
+                        # cancelled after its source segment was acknowledged.
+                        self.schedule(s, t, speculative=True, prospective=False)
+                    return self.turn_view(s, tid)
+                raise SessionError(409, "prefetch_order", "Prepare only the next playback step.")
+            if body.segmentIndex >= len(t["segments"]):
+                raise SessionError(409, "prefetch_order", "The current segment is not ready.")
+            current = t["segments"][body.segmentIndex]
+            if current["isFinal"] or t.get("prefetchError"):
+                return self.turn_view(s, tid)
+            if len(t["segments"]) > body.segmentIndex + 1 or t.get("generationTask"):
+                return self.turn_view(s, tid)
+            t["prefetchFrom"] = body.segmentIndex
+            self.schedule(s, t, speculative=True)
+            return self.turn_view(s, tid)
+
+    def prefetch_scope(self, s, tid, body):
+        t = s.turns.get(tid)
+        if not t or s.active != tid or s.epoch != body.epoch:
+            raise SessionError(409, "stale_turn", "Preparation belongs to an inactive turn.")
+        return t
+
+    async def cancel_prefetch(self, sid, tid, body):
+        s = self.get(sid)
+        async with s.lock:
+            t = self.prefetch_scope(s, tid, body)
+            task = t.get("generationTask")
+            job = self.job_info.get(task)
+            if t.get("prefetchFrom") == body.segmentIndex and job and job["prefetched"]:
+                task.cancel()
+                t["generationTask"] = None
+                t["generatingIndex"] = None
+            return self.turn_view(s, tid)
+
+    async def question_bundle(self, sid, body):
+        result = await self.question(sid, body)
+        s = self.get(sid)
+        async with s.lock:
+            return self.bundle_view(s, result["turnId"])
+
+    async def delivery_bundle(self, sid, body):
+        await self.deliver(sid, body)
+        s = self.get(sid)
+        async with s.lock:
+            return self.bundle_view(s, body.turnId)
+
+    def bundle_view(self, s, tid):
+        t = s.turns[tid]
+        if t["epoch"] != s.epoch or s.active not in {None, tid}:
+            raise SessionError(409, "stale_turn", "Lesson response belongs to an older turn.")
+        return {"session": self.view(s), "turn": self.turn_view(s, tid)}
 
     def context(self, s, t):
-        # A queued plan is never visual context. The next segment starts only after delivery.
+        # Canonical contexts contain delivered state. Explicit prefetch uses a
+        # private, labeled prospective board; completed history/evidence stay real.
         objects = s.board["objects"]
         if len(objects) > 100:
             raise ValueError("Too many objects for planner context")
@@ -335,6 +467,12 @@ class TeachingService:
                 if seg["index"] <= turn["ack"] and seg.get("teaching")
             )
         )
+        prospective = t.get("_prospective")
+        prospective_concepts = (
+            [prospective["teaching"]["conceptId"]]
+            if prospective and prospective.get("teaching")
+            else []
+        )
         context = {
             **s.preferences,
             "question": t["question"],
@@ -353,7 +491,7 @@ class TeachingService:
             },
             "completedSegments": completed,
             "introducedConceptIds": introduced,
-            "teachingFocus": teaching_focus(lesson["topic"], introduced),
+            "teachingFocus": teaching_focus(lesson["topic"], introduced + prospective_concepts),
             "messages": history,
             "summary": {
                 "semanticGraph": graph_context(s.board, s.visual_keys.get(lesson["lessonId"], {})),
@@ -379,6 +517,22 @@ class TeachingService:
                     for key, binding in s.visual_keys.get(lesson["lessonId"], {}).items()
                 },
                 "note": "Older text omitted; retained concept evidence and current board follow.",
+                **(
+                    {
+                        "prospectivePlayback": {
+                            "segmentId": prospective["segmentId"],
+                            "index": prospective["index"],
+                            "narration": prospective["narration"],
+                            "teaching": prospective.get("teaching"),
+                        },
+                        "prospectiveConceptIds": prospective_concepts,
+                        "projectionNote": "Board/catalog are the expected state AFTER this pending "
+                        "segment finishes. Generate only its conditional continuation. "
+                        "No pending narration is delivered coverage or learner evidence.",
+                    }
+                    if prospective
+                    else {}
+                ),
             },
             "concepts": list(s.concepts.values()),
             "glossary": academic_terms(lesson["topic"]),
@@ -521,7 +675,7 @@ class TeachingService:
             and not ops
             and plan["continuation"] == "continue"
             and plan.get("teaching")
-            and plan["teaching"]["conceptId"] in self.context(s, t)["introducedConceptIds"]
+            and plan["teaching"]["conceptId"] in available_concepts(self.context(s, t))
         ):
             raise TeachingValidationError(
                 "no_teaching_progress",
@@ -561,8 +715,21 @@ class TeachingService:
             s.active = None
 
     async def generate(self, s, t):
+        job = self.job_info.get(
+            asyncio.current_task(),
+            {
+                "source": None,
+                "prefetched": False,
+                "worker": None,
+                "index": len(t["segments"]),
+                "started": time.perf_counter(),
+            },
+        )
+        source_s, source_t = job["source"] or (s, t)
+        llm_ms = None
+        outcome = "failed"
         try:
-            context = self.context(s, t)
+            context = self.context(source_s, source_t)
             try:
                 reference = (
                     resolve_reference(t["question"], t["projected"]) if not t["segments"] else None
@@ -617,27 +784,42 @@ class TeachingService:
             if plan is None and self.settings.app_mode == "fixture":
                 plan = fixture_plan(context)
             if plan is None:
-                prepared = await asyncio.wait_for(
+                llm_started = time.perf_counter()
+                worker = asyncio.create_task(
                     asyncio.to_thread(
                         self.planner.next,
                         context,
-                        lambda p: self.prepare(p, s, t),
+                        lambda p: self.prepare(p, source_s, source_t),
                         **(
-                            {"board": deepcopy(s.board)}
+                            {"board": deepcopy(source_s.board)}
                             if isinstance(self.planner, OpenRouterPlanner)
                             else {}
                         ),
-                    ),
-                    timeout=55,
+                    )
                 )
+                job["worker"] = worker
+                self.workers.add(worker)
+
+                def worker_done(completed):
+                    self.workers.discard(completed)
+                    if not completed.cancelled():
+                        completed.exception()  # Consume discarded late provider failures.
+
+                worker.add_done_callback(worker_done)
+                try:
+                    prepared = await asyncio.wait_for(asyncio.shield(worker), timeout=55)
+                finally:
+                    llm_ms = (time.perf_counter() - llm_started) * 1000
                 plan, projected = prepared
             else:
                 plan = annotate_fixture(plan, context)
                 validate_teaching(plan, context)
-                prepared = self.prepare(plan, s, t, trusted=trusted)
+                prepared = self.prepare(plan, source_s, source_t, trusted=trusted)
                 plan, projected = prepared
             async with s.lock:
                 if self.sessions.get(s.id) is not s or s.active != t["id"] or s.epoch != t["epoch"]:
+                    return
+                if len(t["segments"]) != job["index"]:
                     return
                 if self.clock() - t["started"] > 240:
                     raise ValueError("Turn exceeded deadline")
@@ -657,13 +839,19 @@ class TeachingService:
                 t["operations"] += len(plan.operations)
                 if plan.isFinal:
                     t["status"] = "complete"
+                outcome = "ready"
         except asyncio.CancelledError:
+            outcome = None
             raise
         except ProviderFailure as error:
-            self.fail(s, t, error.code, str(error))
+            self.generation_failed(s, t, job, error.code, str(error))
         except TimeoutError:
-            self.fail(
-                s, t, "generation_timeout", "Teaching generation timed out. Retry the question."
+            self.generation_failed(
+                s,
+                t,
+                job,
+                "generation_timeout",
+                "Teaching generation timed out. Retry the question.",
             )
         except ValueError as error:
             feedback = repair_feedback(error)
@@ -672,12 +860,13 @@ class TeachingService:
                 feedback["code"],
                 feedback["path"],
             )
-            self.fail(s, t, feedback["code"], feedback["hint"])
+            self.generation_failed(s, t, job, feedback["code"], feedback["hint"])
         except Exception:
             logger.error("teaching_failed stage=session code=teaching_internal_error")
-            self.fail(
+            self.generation_failed(
                 s,
                 t,
+                job,
                 "teaching_internal_error",
                 (
                     "The segment could not be validated within its limits. "
@@ -685,7 +874,33 @@ class TeachingService:
                 ),
             )
         finally:
-            self.jobs -= 1
+            elapsed = (time.perf_counter() - job["started"]) * 1000
+            if outcome is not None:
+                timing = {
+                    "segmentIndex": job["index"],
+                    "generationMs": elapsed,
+                    "llmMs": llm_ms,
+                    "prefetched": job["prefetched"],
+                    "outcome": outcome,
+                }
+                previous = [
+                    item for item in t.get("timings", []) if item["segmentIndex"] != job["index"]
+                ]
+                t["timings"] = [*previous, timing][-8:]
+            logger.info(
+                "pipeline stage=generation outcome=%s duration_ms=%.3f prefetched=%s",
+                outcome or "cancelled",
+                elapsed,
+                job["prefetched"],
+            )
+
+    def generation_failed(self, s, t, job, code, message):
+        if self.sessions.get(s.id) is not s or s.active != t["id"] or s.epoch != t["epoch"]:
+            return
+        if job["prefetched"] and t["ack"] < job["index"] - 1:
+            t["prefetchError"] = {"code": code, "message": message}
+        else:
+            self.fail(s, t, code, message)
 
     async def deliver(self, sid, body):
         s = self.get(sid)
@@ -700,10 +915,6 @@ class TeachingService:
                     409, "delivery_order", "Deliver the next ready text segment in order."
                 )
             segment = t["segments"][body.segmentIndex]
-            if not segment["isFinal"] and self.jobs >= 2:
-                raise SessionError(
-                    429, "generation_limit", "Segment capacity reached. Retry this delivery."
-                )
             ops = segment["operations"]
             board = execute_commands(s.board, ops) if ops else s.board
             if segment.get("layout"):
@@ -753,7 +964,10 @@ class TeachingService:
                 s.pending_check = None
             if segment["isFinal"]:
                 s.active = None
-            else:
+            elif t.get("prefetchError"):
+                error = t["prefetchError"]
+                self.fail(s, t, error["code"], error["message"])
+            elif len(t["segments"]) == t["ack"] + 1:
                 self.schedule(s, t)
             s.touched = self.clock()
             return self.remember(s, body, "delivery", self.view(s))

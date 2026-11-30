@@ -108,7 +108,7 @@ def test_size_missing_configuration_and_capacity(client):
     assert (
         client.post(
             "/api/voice/synthesize",
-            content=b"x" * 8193,
+            content=b"x" * 1_200_001,
             headers={"content-type": "application/json"},
         ).status_code
         == 413

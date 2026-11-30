@@ -5,6 +5,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.schemas.board import BoardDocument
+from app.schemas.teaching import SegmentPlan
+from app.schemas.timeline import DrawingTimeline
 from app.schemas.voice import VoiceLanguage
 
 
@@ -15,6 +18,16 @@ class SynthesisRequest(BaseModel):
     narration: str = Field(min_length=1, max_length=600, pattern=r"\S")
     language: VoiceLanguage = "hinglish"
     cacheable: bool = False
+    segment: SegmentPlan | None = None
+    board: BoardDocument | None = None
+
+    @model_validator(mode="after")
+    def synchronized_request(self):
+        if (self.segment is None) != (self.board is None):
+            raise ValueError("Synchronized synthesis requires both segment and board")
+        if self.segment is not None and self.segment.narration != self.narration:
+            raise ValueError("Synthesis narration must exactly match segment narration")
+        return self
 
 
 class CharacterAlignment(BaseModel):
@@ -68,3 +81,4 @@ class SynthesizedSpeech(ProviderSpeech):
     protocolVersion: Literal["synthesis.v1"]
     mimeType: Literal["audio/mpeg"]
     provider: Literal["elevenlabs"]
+    timeline: DrawingTimeline | None = None

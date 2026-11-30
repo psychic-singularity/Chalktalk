@@ -11,6 +11,7 @@ import httpx2 as httpx
 from app.config import Settings
 from app.schemas.speech import ProviderSpeech, SynthesisRequest, SynthesizedSpeech
 from app.services.teaching import SessionError
+from app.services.timeline import generate_timeline, validate_operations
 
 MAX_RESPONSE_BYTES = 2_500_000
 MAX_CACHE_BYTES = 8 * 1024 * 1024
@@ -37,6 +38,15 @@ class TTSService:
         await self.client.aclose()
 
     async def synthesize(self, body: SynthesisRequest) -> SynthesizedSpeech:
+        if body.segment is not None:
+            try:
+                validate_operations(body.segment, body.board)
+            except ValueError as error:
+                raise SessionError(
+                    422,
+                    "timeline_invalid_operations",
+                    "Drawing timeline is invalid. Use text teaching.",
+                ) from error
         settings = self.settings
         key = settings.elevenlabs_api_key
         voice = settings.elevenlabs_voice_id
@@ -58,7 +68,7 @@ class TTSService:
         use_cache = body.cacheable and settings.tts_cache_entries > 0
         if use_cache and cache_key in self.cache:
             self.cache.move_to_end(cache_key)
-            return self.cache[cache_key][2].model_copy(deep=True)
+            return self.with_timeline(self.cache[cache_key][2], body)
         if self.active >= 2:
             raise SessionError(429, "tts_busy", "Tutor audio is busy. Wait and try again.")
         self.active += 1
@@ -109,6 +119,7 @@ class TTSService:
                 mimeType="audio/mpeg",
                 provider="elevenlabs",
             )
+            synchronized = self.with_timeline(speech, body)
             if use_cache:
                 size = len(raw)
                 if cache_key in self.cache:
@@ -124,7 +135,7 @@ class TTSService:
                     speech,
                 )
                 self.cache_bytes += size
-            return speech.model_copy(deep=True)
+            return synchronized
         except (TimeoutError, httpx.TimeoutException) as error:
             raise SessionError(
                 504, "tts_timeout", "Tutor audio timed out. Retry or use text teaching."
@@ -137,3 +148,17 @@ class TTSService:
             ) from error
         finally:
             self.active -= 1
+
+    @staticmethod
+    def with_timeline(speech: SynthesizedSpeech, body: SynthesisRequest):
+        result = speech.model_copy(deep=True)
+        if body.segment is not None:
+            try:
+                result.timeline = generate_timeline(body.segment, result.alignment, body.board)
+            except ValueError as error:
+                raise SessionError(
+                    502,
+                    "timeline_unresolved",
+                    "Narration could not be aligned to the drawings. Use text teaching.",
+                ) from error
+        return result

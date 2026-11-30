@@ -1,4 +1,5 @@
 import asyncio
+import time
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request
@@ -73,9 +74,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def session_cache_policy(request: Request, call_next):
+        started = time.perf_counter()
         response = await call_next(request)
         if request.url.path.startswith(("/api/v1/sessions", "/api/voice")):
             response.headers["Cache-Control"] = "no-store"
+        stage = {"/api/voice/transcribe": "stt", "/api/voice/synthesize": "tts"}.get(
+            request.url.path
+        )
+        if stage:
+            response.headers["Server-Timing"] = (
+                f"{stage};dur={(time.perf_counter() - started) * 1000:.3f}"
+            )
         return response
 
     app.add_middleware(
@@ -84,6 +93,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_credentials=False,
         allow_methods=["GET", "POST", "PATCH"],
         allow_headers=["Content-Type"],
+        expose_headers=["Server-Timing"],
     )
     app.include_router(health_router, prefix="/api/v1")
     app.include_router(teaching_router, prefix="/api/v1")
