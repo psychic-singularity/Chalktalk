@@ -63,6 +63,9 @@ export function TeachingClassroom() {
   );
   return (
     <section className="space-y-5" aria-label="Text teaching classroom">
+      <p aria-label="Session state" data-session-state={state.phase}>
+        Session: {state.phase}
+      </p>
       <p className="rounded-xl bg-amber-50 p-4 text-sm">
         {state.session
           ? state.session.mode === "fixture"
@@ -239,11 +242,19 @@ export function TeachingClassroom() {
         </p>
       )}
       <VoiceInput
-        key={`${state.session?.id ?? "none"}:${state.session?.epoch ?? 0}:${preferences.language}:${waiting}:${locked}`}
+        key={`${state.session?.id ?? "none"}:${state.session?.language ?? preferences.language}`}
         language={state.session?.language ?? preferences.language}
-        disabled={!state.session || waiting || locked}
+        disabled={!state.session}
         onTranscript={setQuestion}
         metrics={state.metrics}
+        onCaptureStart={() => store.getState().beginListening()}
+        onCaptureEnd={(failed) => store.getState().finishListening(failed)}
+        onCapturedQuestion={async (text, contextual) => {
+          if (!contextual) return;
+          await store.getState().ask(text, { intent: "question" });
+          if (!store.getState().error)
+            setQuestion((current) => (current === text ? "" : current));
+        }}
       />
       <form
         className="flex gap-3"
@@ -277,11 +288,26 @@ export function TeachingClassroom() {
         </label>
         <button
           className="self-end rounded bg-emerald-800 px-4 py-3 text-white disabled:opacity-50"
-          disabled={!state.session || waiting || locked || !question.trim()}
+          disabled={
+            !state.session || locked || !question.trim() || state.capturing
+          }
         >
           Ask
         </button>
       </form>
+      <button
+        type="button"
+        className="rounded border px-4 py-2"
+        disabled={!state.session?.resumeAvailable || locked || state.capturing}
+        onClick={() =>
+          void store
+            .getState()
+            .resume()
+            .catch(() => {})
+        }
+      >
+        Resume lesson
+      </button>
       <label className="block text-sm">
         <input
           type="checkbox"

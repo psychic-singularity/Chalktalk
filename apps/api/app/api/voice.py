@@ -22,7 +22,21 @@ async def synthesize(body: SynthesisRequest, request: Request):
     origin = request.headers.get("origin")
     if origin and origin not in request.app.state.settings.cors_allowed_origins:
         raise SessionError(403, "voice_origin", "Speech synthesis is not allowed from this origin.")
-    return await request.app.state.tts.synthesize(body)
+    teaching = request.app.state.teaching
+    turn = await teaching.validate_playback(body)
+    task = asyncio.create_task(request.app.state.tts.synthesize(body))
+    if turn is not None:
+        turn.setdefault("speechTasks", set()).add(task)
+    try:
+        speech = await task
+    except asyncio.CancelledError as error:
+        raise SessionError(409, "playback_cancelled", "Audio request was interrupted.") from error
+    finally:
+        if turn is not None:
+            turn["speechTasks"].discard(task)
+    if await request.is_disconnected():
+        raise SessionError(409, "playback_cancelled", "Audio request was cancelled.")
+    return await teaching.register_playback(body, speech)
 
 
 def audio_format(mime: str, audio: bytes) -> str:

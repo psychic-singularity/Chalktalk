@@ -1834,6 +1834,19 @@
       ],
       "default": null
     },
+    "playbackId": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Playbackid"
+    },
     "protocolVersion": {
       "const": "synthesis.v1",
       "title": "Protocolversion",

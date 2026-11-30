@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { VoiceRecorder, type VoiceLanguage, type VoiceState } from "./recorder";
 import type { PipelineMetrics } from "./metrics";
 
@@ -9,32 +9,114 @@ export function VoiceInput({
   disabled,
   onTranscript,
   metrics,
+  onCaptureStart,
+  onCapturedQuestion,
+  onCaptureEnd,
 }: {
   language: VoiceLanguage;
   disabled: boolean;
   onTranscript: (text: string) => void;
   metrics?: PipelineMetrics;
+  onCaptureStart?: () => Promise<boolean>;
+  onCapturedQuestion?: (text: string, contextual: boolean) => Promise<void>;
+  onCaptureEnd?: (failed?: boolean) => void;
 }) {
   const [state, setState] = useState<VoiceState>("idle");
   const [error, setError] = useState<string>();
   const [transcript, setTranscript] = useState("");
+  const captureEpoch = useRef(0);
+  const gate = useRef<Promise<{ contextual: boolean; error?: string }>>(
+    Promise.resolve({ contextual: false }),
+  );
+  const callbacks = useRef({
+    onTranscript,
+    onCaptureStart,
+    onCapturedQuestion,
+    onCaptureEnd,
+  });
+  useEffect(() => {
+    callbacks.current = {
+      onTranscript,
+      onCaptureStart,
+      onCapturedQuestion,
+      onCaptureEnd,
+    };
+  });
   const [recorder] = useState(
+    // VoiceRecorder only stores callbacks; they read refs later, from capture events.
+    // eslint-disable-next-line react-hooks/refs
     () =>
       new VoiceRecorder(
         (next, message) => {
           setState(next);
           setError(message);
+          if (next === "error") callbacks.current.onCaptureEnd?.(true);
         },
-        (text) => {
+        async (text) => {
+          const epoch = captureEpoch.current,
+            captured = gate.current;
           setTranscript(text);
-          onTranscript(text);
+          callbacks.current.onTranscript(text);
+          const result = await captured;
+          if (epoch !== captureEpoch.current) return;
+          if (result.error) {
+            setError(result.error);
+            callbacks.current.onCaptureEnd?.(true);
+            return;
+          }
+          callbacks.current.onCaptureEnd?.();
+          try {
+            await callbacks.current.onCapturedQuestion?.(
+              text,
+              result.contextual,
+            );
+          } catch (error) {
+            setError(
+              error instanceof Error
+                ? error.message
+                : "Question could not be sent.",
+            );
+          }
         },
         metrics,
       ),
   );
-  useEffect(() => () => recorder.cancel(false), [recorder]);
+  const cancel = () => {
+    captureEpoch.current++;
+    recorder.cancel();
+    callbacks.current.onCaptureEnd?.();
+  };
+  const start = () => {
+    if (["requesting", "recording"].includes(recorder.state)) return;
+    captureEpoch.current++;
+    recorder.cancel(false);
+    gate.current = (
+      callbacks.current.onCaptureStart?.() ?? Promise.resolve(false)
+    ).then(
+      (contextual) => ({ contextual }),
+      (error) => ({
+        contextual: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "Could not reconcile interruption.",
+      }),
+    );
+    void recorder.start(language);
+  };
+  useEffect(
+    () => () => {
+      captureEpoch.current++;
+      recorder.cancel(false);
+    },
+    [recorder],
+  );
   useEffect(() => {
-    const cancel = () => recorder.cancel();
+    const cancel = () => {
+      captureEpoch.current++;
+      recorder.cancel();
+      callbacks.current.onCaptureEnd?.();
+    };
     const visibility = () => {
       if (document.hidden) cancel();
     };
@@ -52,26 +134,28 @@ export function VoiceInput({
     >
       <p className="text-sm">
         Live Sarvam speech recognition · hold to talk, release to transcribe (25
-        seconds maximum). Audio is sent to Sarvam. Review the editable question,
-        then press Ask. Text input is always available.
+        seconds maximum). During teaching, pressing stops the tutor immediately;
+        the recognized interruption is sent after the board is reconciled.
+        Otherwise, review the editable question and press Ask. Text input is
+        always available.
       </p>
       <button
         type="button"
         className="rounded bg-emerald-800 px-4 py-3 text-white disabled:opacity-50 touch-none"
-        disabled={disabled || state === "processing"}
+        disabled={disabled}
         aria-label="Hold to talk"
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
-          void recorder.start(language);
+          start();
         }}
         onPointerUp={() => recorder.stop()}
-        onPointerCancel={() => recorder.cancel()}
+        onPointerCancel={cancel}
         onLostPointerCapture={() => recorder.stop()}
         onKeyDown={(event) => {
           if ([" ", "Enter"].includes(event.key)) {
             event.preventDefault();
-            if (!event.repeat) void recorder.start(language);
+            if (!event.repeat) start();
           }
         }}
         onKeyUp={(event) => {
@@ -85,7 +169,7 @@ export function VoiceInput({
           if (event.detail === 0) {
             if (["recording", "requesting"].includes(recorder.state))
               recorder.stop();
-            else void recorder.start(language);
+            else start();
           }
         }}
       >
@@ -94,11 +178,7 @@ export function VoiceInput({
           : "Hold to talk"}
       </button>
       {["requesting", "recording", "processing"].includes(state) && (
-        <button
-          type="button"
-          className="ml-3 underline"
-          onClick={() => recorder.cancel()}
-        >
+        <button type="button" className="ml-3 underline" onClick={cancel}>
           Cancel voice input
         </button>
       )}

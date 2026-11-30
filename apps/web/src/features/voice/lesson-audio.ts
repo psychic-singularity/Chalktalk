@@ -30,6 +30,7 @@ export class LessonAudio {
       new SpeechPlayer(notify, undefined, undefined, store.getState().metrics),
   ) {
     this.player = createPlayer((state, error) => {
+      this.store.getState().reportPlayback(state);
       if (state === "error") {
         this.running = false;
         this.cancelPreparation();
@@ -38,9 +39,20 @@ export class LessonAudio {
     });
   }
   connect() {
+    const unregister = this.store.getState().registerPlayback({
+      interrupt: () => {
+        this.running = false;
+        this.submitted.clear();
+        this.cancelPreparation();
+        return this.player.interrupt();
+      },
+      snapshot: () => this.player.snapshot(),
+      stop: () => this.stop(),
+    });
     const unsubscribe = this.store.subscribe(this.drive);
     this.drive();
     return () => {
+      unregister();
       unsubscribe();
       clearTimeout(this.expiry);
       this.running = false;
@@ -206,6 +218,12 @@ export class LessonAudio {
           language: state.session.language,
           segment: plan,
           board: base,
+          playbackScope: {
+            sessionId: state.session.id,
+            turnId: turn.turnId,
+            epoch: turn.epoch,
+            segmentIndex: index,
+          },
           onStarted: () => this.prepareNext(index, segment.isFinal),
           onTimeline: (timeline) => {
             const current = this.store.getState();

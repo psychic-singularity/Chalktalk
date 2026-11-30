@@ -8,8 +8,10 @@ from app.schemas.board import BoardDocument, command_adapter
 from app.schemas.health import HealthResponse
 from app.schemas.speech import SynthesisRequest, SynthesizedSpeech
 from app.schemas.teaching import (
+    Interrupt,
     LessonUpdate,
     Prefetch,
+    Resume,
     SegmentPlan,
     SessionView,
     TeachingContext,
@@ -39,6 +41,8 @@ def main() -> None:
         "timeline.v1": DrawingTimeline.model_json_schema(),
         "lesson-update.v1": LessonUpdate.model_json_schema(),
         "prefetch.v1": Prefetch.model_json_schema(),
+        "interrupt.v1": Interrupt.model_json_schema(),
+        "resume.v1": Resume.model_json_schema(),
     }
     for name, schema in schemas.items():
         target = REPO_ROOT / "contracts" / f"{name}.schema.json"

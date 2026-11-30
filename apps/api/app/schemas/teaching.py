@@ -95,6 +95,36 @@ class Prefetch(StrictModel):
     segmentIndex: Annotated[int, Field(ge=0, le=7)]
 
 
+class PlaybackCursor(StrictModel):
+    segmentIndex: Annotated[int, Field(ge=0, le=7)]
+    playbackId: Identifier
+    audioPositionSeconds: Annotated[float, Field(ge=0, le=60, allow_inf_nan=False)]
+    appliedOperationCount: Annotated[int, Field(ge=0, le=30)]
+
+
+class Interrupt(StrictModel):
+    requestId: RequestId
+    baseRevision: Revision
+    turnId: Identifier | None
+    epoch: Revision
+    cursor: PlaybackCursor | None = None
+    pendingRequestId: RequestId | None = None
+    listening: bool = False
+
+
+class Resume(StrictModel):
+    requestId: RequestId
+    baseRevision: Revision
+    epoch: Revision
+
+
+class InterruptedPosition(StrictModel):
+    turnId: Identifier
+    segmentIndex: Annotated[int, Field(ge=0, le=7)] | None = None
+    audioPositionSeconds: Annotated[float, Field(ge=0, le=60, allow_inf_nan=False)] = 0
+    appliedOperationCount: Annotated[int, Field(ge=0, le=30)] = 0
+
+
 class ChangePreferences(Preferences):
     requestId: RequestId
     baseRevision: Revision
@@ -192,6 +222,7 @@ class Message(StrictModel):
     text: Annotated[str, Field(max_length=2000)]
     check: Annotated[str, Field(max_length=200)] | None = None
     sourceReferences: Annotated[list[SourceReference], Field(max_length=5)] = []
+    interrupted: bool = False
 
 
 class TeachingError(StrictModel):
@@ -213,7 +244,7 @@ class TurnView(StrictModel):
     turnId: Identifier
     epoch: Revision
     mode: Literal["fixture", "live"]
-    status: Literal["generating", "complete", "failed"]
+    status: Literal["generating", "complete", "failed", "interrupted"]
     segments: Annotated[list[TextSegment], Field(max_length=8)]
     acknowledgedIndex: Annotated[int, Field(ge=-1, le=7)]
     hasMore: bool
@@ -237,6 +268,12 @@ class SessionView(Preferences):
     messages: Annotated[list[Message], Field(max_length=400)]
     concepts: Annotated[list[Concept], Field(max_length=20)]
     lesson: Lesson | None = None
+    state: Literal[
+        "IDLE", "LISTENING", "THINKING", "TEACHING", "INTERRUPTED", "ERROR", "COMPLETED"
+    ] = "IDLE"
+    currentTurnId: Identifier | None = None
+    resumeAvailable: bool = False
+    interruption: InterruptedPosition | None = None
 
 
 class LessonUpdate(StrictModel):

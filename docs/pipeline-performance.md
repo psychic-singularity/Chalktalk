@@ -6,9 +6,11 @@ The model is instructed to produce one coherent conceptual/drawing advance in 1�
 
 ## One step ahead
 
+Provider-completion failures are distinct from browser audio validation. OpenRouter responses must have one choice, finish_reason=stop and nonempty non-refused teaching text before plan validation. Errors distinguish output-limit completion (length), filtering, tool calls, provider error, unknown reason and malformed envelopes, with valid numeric completion-token count when supplied. No partial JSON is used or automatically retried. A failure does not mean the student's question was too long; capture the reported reason before changing budgets or providers. These safe diagnostics contain no raw model text or credentials.
+
 Actual `playing` starts one next-segment preparation request. The server allows only the successor of the current ready segment and deduplicates repeated requests. The browser synthesizes that successor while current speech plays. Its queue holds at most one current item and one future item. Future TTS errors are retained until transition, so useful current speech can finish. No whole lesson is generated or synthesized upfront, and pause/resume does not resubmit played items.
 
-The speculative plan uses a private projected board/catalog with explicit `summary.prospectivePlayback` and `prospectiveConceptIds`. The model can plan against the state expected after the current segment, and only that conditional context can use the pending prerequisite. Completed segments, introduced/delivered concepts, student evidence, messages, canonical board and committed visual bindings remain acknowledged-only. There is no second conversation history. When current speech ends, ordered delivery commits exactly that step. Only then may the prepared next audio/drawing timeline start, after its expected board is compared with the canonical snapshot. M4 media-clock ordering and snapshot seeking remain intact; M5 partial-prefix reconciliation is not implemented.
+The speculative plan uses a private projected board/catalog with explicit `summary.prospectivePlayback` and `prospectiveConceptIds`. The model can plan against the state expected after the current segment, and only that conditional context can use the pending prerequisite. Completed segments, introduced/delivered concepts, student evidence, messages, canonical board and committed visual bindings remain acknowledged-only. There is no second conversation history. When current speech ends, ordered delivery commits exactly that step. Only then may the prepared next audio/drawing timeline start, after its expected board is compared with the canonical snapshot. M4 media-clock ordering and snapshot seeking remain intact; M5 now reconciles registered interruption prefixes; see [sessions](sessions.md).
 
 Server admission is still two generation jobs per process. A canceled synchronous provider call may finish within its existing timeout; its result cannot publish, and its capacity slot stays occupied until the worker actually exits. An existing-turn continuation can wait for capacity without rejecting the completed current step. No automatic provider retries, fallback models, paid service changes, streaming or WebSockets were added.
 
@@ -42,6 +44,8 @@ The optional “Playback timing measurements” details panel summarizes rolling
 | Synchronization error | Absolute scheduled-event vs observed audio-time dispatch error; seek reconstruction excluded                                                          |
 
 Wall-time metrics use `performance.now()` / `perf_counter()`. They never drive drawing progress. Pause and buffering continue to obey actual audio time. Dispatch measurements do not establish hardware/output delay, visible paint time, pronunciation or phrase correctness.
+
+Known instrumentation limit: successful TTS/LLM request samples are not playback acceptance. The user subsequently reported good operation but also showed a generic decoded-duration/alignment rejection with zero request failures. `speech.ts` does not yet expose the individual metadata guard or a separate playback-validation failure counter. The failing branch, duration and alignment extents are unknown. This remains the next focused investigation in PROGRESS; no playback fix is claimed by these performance results.
 
 ## Before/after benchmark
 

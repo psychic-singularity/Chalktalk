@@ -86,4 +86,5 @@ export interface TimelineSink {
   seek(timeSeconds: number): void;
   finish(timeSeconds: number): void;
   dispose(): void;
+  interrupt?(timeSeconds: number): void;
 }

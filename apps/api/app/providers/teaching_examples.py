@@ -352,6 +352,54 @@ def example_plan(context):
     objects = context["board"]["objects"]
     # Follow-up questions use the same scene, rather than replaying an initial illustration.
     previous = [o for o in objects if (o.get("semantic") or {}).get("role") == key]
+    if (
+        key == "tcp_congestion_control"
+        and index == 0
+        and any(
+            term in context["question"].lower()
+            for term in ("double", "doubl", "har rtt", "every rtt")
+        )
+    ):
+        texts = {
+            "en": (
+                "Let's use the existing curve to explain slow start: "
+                "each ACK adds one MSS to cwnd. A window of W segments produces "
+                "about W ACKs over one RTT, so it grows to roughly 2W. "
+                "This idealized doubling differs from congestion avoidance; delayed ACKs, limits "
+                "and congestion can change actual growth."
+            ),
+            "hi": (
+                "मौजूदा curve से slow start समझें: हर ACK पर cwnd में एक MSS जुड़ता है। "
+                "W segments की window से एक RTT में लगभग W ACKs आते हैं, इसलिए window लगभग 2W होती है। "
+                "यह आदर्श doubling है, congestion avoidance नहीं; delayed ACKs, limits और congestion "
+                "से वृद्धि बदल सकती है।"
+            ),
+            "hinglish": (
+                "Existing curve se slow start samjhein: har ACK par cwnd mein ek MSS judta hai. "
+                "W segments ki window se ek RTT mein lagbhag W ACKs aate hain, "
+                "isliye window roughly 2W hoti hai. Yeh ideal doubling hai, "
+                "congestion avoidance nahi; delayed ACKs, limits "
+                "aur congestion growth badal sakte hain."
+            ),
+        }
+        target = (
+            previous[0] if previous else next((o for o in objects if o["author"] == "tutor"), None)
+        )
+        return SegmentPlan(
+            narration=texts[context["language"]],
+            operations=[
+                {
+                    "type": "highlight_object",
+                    "commandId": "tcp-doubling-focus",
+                    "objectId": target["id"],
+                    "active": True,
+                }
+            ]
+            if target
+            else [],
+            referencedObjectIds=[target["id"]] if target else [],
+            isFinal=True,
+        )
     if index == 0 and previous:
         if not any(term in context["question"].lower() for term in FOLLOWUP_TERMS[key]):
             return SegmentPlan(

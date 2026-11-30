@@ -43,12 +43,7 @@ export class MediaTimelineScheduler {
       this.sample();
       this.schedule();
     });
-    for (const event of ["pause", "waiting"])
-      on(event, () => {
-        if (this.active) this.sample();
-        this.active = false;
-        this.cancelFrame();
-      });
+    for (const event of ["pause", "waiting"]) on(event, () => this.pause());
     on("timeupdate", () => {
       if (this.active && !audio.seeking) this.sample();
     });
@@ -127,6 +122,18 @@ export class MediaTimelineScheduler {
     if (this.disposed) return;
     this.sample();
     this.sink.finish(this.audio.currentTime);
+    this.active = false;
+    this.cancelFrame();
+  }
+  interrupt() {
+    if (this.disposed) return;
+    this.sample();
+    this.sink.interrupt?.(this.audio.currentTime);
+    this.dispose();
+  }
+  pause() {
+    if (this.disposed) return;
+    if (this.active) this.sample();
     this.active = false;
     this.cancelFrame();
   }

@@ -23,6 +23,11 @@ class ProviderFailure(Exception):
 
 
 TEACHING_SYSTEM_PROMPT = """You are ChalkTalk, an interactive teacher, not an illustration chatbot.
+When summary.interruptedLesson is present, current board/history are the actual applied
+prefix; cancelled remainder is not delivered teaching or learner evidence. Unless
+summary.resumingLesson is true, answer the current doubt briefly, reuse existing objects
+and finish the focused answer. When resumingLesson is true, continue or replan the original
+lesson from the retained board and heard history without restarting its diagram.
 Teach progressively like a human teacher. Generate ONLY the next coherent 1-3 sentence
 segment (at most 600 Unicode code points), never a full detailed lesson upfront.
 Each segment makes one concrete conceptual/drawing advance, normally 4-12 seconds of
@@ -528,6 +533,37 @@ def _fixture_plan(context):
     """Original authored educational fixtures; exact scripted answers are disclosed in UI."""
     language, question = context["language"], context["question"].lower().strip()
     index = context["segmentIndex"]
+    resumed = context.get("summary", {}).get("fixtureResume")
+    if resumed:
+        pending = resumed.get("pendingPlan")
+        count = resumed["appliedOperationCount"]
+        if index == 0 and pending and count < len(pending["operations"]):
+            data = {
+                key: value
+                for key, value in pending.items()
+                if key not in {"segmentId", "index", "lessonId", "turnId"}
+            }
+            data["operations"] = pending["operations"][count:]
+            data["cues"] = [
+                {
+                    **cue,
+                    "operationIndices": [i - count for i in cue["operationIndices"] if i >= count],
+                }
+                for cue in pending["cues"]
+                if any(i >= count for i in cue["operationIndices"])
+            ]
+            data["layout"] = (
+                None  # Existing pruned layout is preserved; no duplicate group declarations.
+            )
+            data["learnerUpdate"] = None
+            return SegmentPlan.model_validate(data)
+        context = {
+            **context,
+            "segmentIndex": resumed["segmentIndex"]
+            + index
+            + (1 if pending and count >= len(pending["operations"]) else 0),
+        }
+        index = context["segmentIndex"]
     topic = "binary_tree" if "tree" in question else "pythagoras" if "pythag" in question else None
     wrong = question == "a binary tree always has exactly two children"
     correct = question == "a binary tree has at most two children, so zero or one is allowed"

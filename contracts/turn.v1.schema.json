@@ -2449,7 +2449,8 @@
       "enum": [
         "generating",
         "complete",
-        "failed"
+        "failed",
+        "interrupted"
       ],
       "title": "Status",
       "type": "string"

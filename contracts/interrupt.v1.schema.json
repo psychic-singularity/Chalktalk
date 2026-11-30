@@ -1,0 +1,107 @@
+{
+  "$defs": {
+    "PlaybackCursor": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedOperationCount": {
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Appliedoperationcount",
+          "type": "integer"
+        },
+        "audioPositionSeconds": {
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Audiopositionseconds",
+          "type": "number"
+        },
+        "playbackId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Playbackid",
+          "type": "string"
+        },
+        "segmentIndex": {
+          "maximum": 7,
+          "minimum": 0,
+          "title": "Segmentindex",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "segmentIndex",
+        "playbackId",
+        "audioPositionSeconds",
+        "appliedOperationCount"
+      ],
+      "title": "PlaybackCursor",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseRevision": {
+      "minimum": 0,
+      "title": "Baserevision",
+      "type": "integer"
+    },
+    "cursor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaybackCursor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "listening": {
+      "default": false,
+      "title": "Listening",
+      "type": "boolean"
+    },
+    "pendingRequestId": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pendingrequestid"
+    },
+    "requestId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Requestid",
+      "type": "string"
+    },
+    "turnId": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Turnid"
+    }
+  },
+  "required": [
+    "requestId",
+    "baseRevision",
+    "turnId",
+    "epoch"
+  ],
+  "title": "Interrupt",
+  "type": "object"
+}

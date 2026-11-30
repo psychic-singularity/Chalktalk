@@ -69,7 +69,7 @@ Explicit placement is a constraint, not an allocator hint: a blocked slot still 
 - The compact `summary.visualCatalog` contains committed keys, content, endpoint keys and delivered computation facts. Bindings from queued or failed segments are absent. Unregistered scene objects receive `existing_` reference keys; these are for highlighting, not adopting or overwriting student work. Full-length canonical IDs remain referenceable.
 - The complete board snapshot goes to the local compiler as a separate backend argument, never as a model command journal. The model's visual context remains the committed scene. Earlier creates in the same atomic batch can be referenced; other unplayed segments cannot.
 - Compilation runs against a private copy. Canonical schemas, reducer, teaching checks, ownership, source/evidence rules and layout metadata validate before publication. Create aliases become reserved session UUIDs through the existing preparation path. The corresponding key delta publishes with the turn but commits only after ordered segment delivery under the existing lock/epoch guards.
-- Deleted keys cannot resurrect IDs. Expiry/failure leaves committed bindings unchanged. Request replay retains existing delivery idempotency. M3/M4 partial-audio-prefix reconciliation must explicitly handle partially applied visual bindings; it is not implemented here.
+- Deleted keys cannot resurrect IDs. Expiry/failure leaves committed bindings unchanged. Request replay retains existing delivery idempotency. M5 now publishes interrupted-prefix bindings only when their complete primitive IDs and relevant updates belong to the applied prefix; unsafe/incomplete bindings are withheld. See [sessions](sessions.md).
 
 ## Layout and computation boundaries
 

@@ -1179,6 +1179,49 @@
       "title": "HighlightObject",
       "type": "object"
     },
+    "InterruptedPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "appliedOperationCount": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Appliedoperationcount",
+          "type": "integer"
+        },
+        "audioPositionSeconds": {
+          "default": 0,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Audiopositionseconds",
+          "type": "number"
+        },
+        "segmentIndex": {
+          "anyOf": [
+            {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segmentindex"
+        },
+        "turnId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Turnid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "turnId"
+      ],
+      "title": "InterruptedPosition",
+      "type": "object"
+    },
     "LayoutConnector": {
       "additionalProperties": false,
       "properties": {
@@ -1540,6 +1583,11 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
           "title": "Id",
           "type": "string"
+        },
+        "interrupted": {
+          "default": false,
+          "title": "Interrupted",
+          "type": "boolean"
         },
         "role": {
           "enum": [
@@ -2028,6 +2076,19 @@
           "title": "Concepts",
           "type": "array"
         },
+        "currentTurnId": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currentturnid"
+        },
         "epoch": {
           "minimum": 0,
           "title": "Epoch",
@@ -2041,6 +2102,17 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
           "title": "Id",
           "type": "string"
+        },
+        "interruption": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InterruptedPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "language": {
           "default": "hinglish",
@@ -2122,6 +2194,25 @@
           "const": "1.0",
           "default": "1.0",
           "title": "Protocolversion",
+          "type": "string"
+        },
+        "resumeAvailable": {
+          "default": false,
+          "title": "Resumeavailable",
+          "type": "boolean"
+        },
+        "state": {
+          "default": "IDLE",
+          "enum": [
+            "IDLE",
+            "LISTENING",
+            "THINKING",
+            "TEACHING",
+            "INTERRUPTED",
+            "ERROR",
+            "COMPLETED"
+          ],
+          "title": "State",
           "type": "string"
         }
       },
@@ -2646,7 +2737,8 @@
           "enum": [
             "generating",
             "complete",
-            "failed"
+            "failed",
+            "interrupted"
           ],
           "title": "Status",
           "type": "string"

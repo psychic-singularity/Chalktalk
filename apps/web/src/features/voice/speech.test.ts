@@ -266,6 +266,86 @@ it.each(["decode", "duration", "delivery"])(
   },
 );
 
+it.each([12.864, 12.864855])(
+  "accepts bounded endpoint rounding (%s) against the reported decoded duration",
+  async (endpoint) => {
+    const { player, audios } = setup(
+      vi.fn<typeof synthesize>().mockResolvedValue({
+        ...speech,
+        alignment: {
+          ...speech.alignment,
+          character_end_times_seconds: [0.1, endpoint],
+        },
+        timeline: {
+          protocolVersion: "timeline.v1",
+          durationSeconds: endpoint,
+          events: [],
+        },
+      }),
+    );
+    const ended = vi.fn();
+    player.enqueue({ ...item(), onEnded: ended });
+    await vi.waitFor(() => expect(player.state).toBe("playing"));
+    audios[0].duration = 12.863855;
+    audios[0].currentTime = 12.863855;
+    audios[0].onloadedmetadata?.(new Event("loadedmetadata"));
+    expect(player.state).toBe("playing");
+    await audios[0].onended?.(new Event("ended"));
+    expect(ended).toHaveBeenCalledOnce();
+    expect(player.state).toBe("idle");
+  },
+);
+
+it.each(["alignment", "timeline"])(
+  "rejects a %s endpoint more than 1 ms beyond the decoded duration",
+  async (source) => {
+    const { player, audios, update } = setup(
+      vi.fn<typeof synthesize>().mockResolvedValue({
+        ...speech,
+        alignment: {
+          ...speech.alignment,
+          character_end_times_seconds: [
+            0.1,
+            source === "alignment" ? 12.865 : 12,
+          ],
+        },
+        timeline: {
+          protocolVersion: "timeline.v1",
+          durationSeconds: source === "timeline" ? 12.865 : 12,
+          events: [],
+        },
+      }),
+    );
+    player.enqueue(item());
+    await vi.waitFor(() => expect(player.state).toBe("playing"));
+    audios[0].duration = 12.863855;
+    audios[0].onloadedmetadata?.(new Event("loadedmetadata"));
+    expect(player.state).toBe("error");
+    expect(update).toHaveBeenLastCalledWith(
+      "error",
+      `Audio timing mismatch: decoded 12.863855 s; narration end ${source === "alignment" ? "12.865000" : "12.000000"} s; drawing end ${source === "timeline" ? "12.865000" : "12.000000"} s; excess 1.145000 ms (allowed 1 ms). Use text teaching.`,
+    );
+  },
+);
+
+it.each([NaN, Infinity, 0, -1, 61])(
+  "reports the specific duration validation failure for %s",
+  async (duration) => {
+    const { player, audios, update } = setup();
+    player.enqueue(item());
+    await vi.waitFor(() => expect(player.state).toBe("playing"));
+    audios[0].duration = duration;
+    audios[0].onloadedmetadata?.(new Event("loadedmetadata"));
+    expect(player.state).toBe("error");
+    expect(update).toHaveBeenLastCalledWith(
+      "error",
+      duration === 61
+        ? "Audio is too long: 61.000000 seconds; limit 60 seconds. Use text teaching."
+        : `Audio duration is invalid or unavailable (${String(duration)} seconds). Retry or use text teaching.`,
+    );
+  },
+);
+
 it("lesson playback follows incremental server delivery and cancels on session replacement", async () => {
   const store = createSessionStore();
   const session = sessionSchema.parse(teaching.session.valid[0]);
@@ -422,6 +502,38 @@ it("aborts queued synthesis and discards late prefetch results on stop", async (
   await Promise.resolve();
   expect(audios).toHaveLength(1);
   expect(player.state).toBe("idle");
+});
+
+it("exposes pending events during synthesis and clears future events on interruption", async () => {
+  const cases = JSON.parse(
+    readFileSync(
+      resolve(process.cwd(), "../../fixtures/interruptions.json"),
+      "utf8",
+    ),
+  );
+  const request = synthesisRequestSchema.parse(cases.synthesisRequest.valid[0]);
+  let completeSynthesis!: (value: Speech) => void;
+  const load = vi.fn<typeof synthesize>().mockImplementation(
+    () =>
+      new Promise((r) => {
+        completeSynthesis = r;
+      }),
+  );
+  const { player, audios } = setup(load);
+  const pending = request.segment!.operations.map(
+    (command) => command.commandId,
+  );
+  player.enqueue({
+    ...item(),
+    narration: request.narration,
+    segment: request.segment!,
+  });
+  expect(player.snapshot().pendingActionIds).toEqual(pending);
+  expect(player.interrupt()).toBeNull();
+  expect(player.snapshot().pendingActionIds).toEqual([]);
+  completeSynthesis(speech);
+  await Promise.resolve();
+  expect(audios).toHaveLength(0);
 });
 
 it("starts one generation request on actual playing and cancels it when the session changes", async () => {

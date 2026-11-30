@@ -4,7 +4,7 @@ The engine is local and provider-free. It implements structured commands and det
 
 ## Public boundaries
 
-Optional `semantic` metadata now carries a human label, role and bounded object relationships through existing create/update commands and snapshots. Legacy input remains valid. See ARCHITECTURE.md for the readiness contract; natural-language/voice reference resolution is not implemented yet.
+Optional `semantic` metadata carries a human label, role and bounded object relationships through existing create/update commands and snapshots. Legacy input remains valid. See ARCHITECTURE.md for the readiness contract. M2 now supplies bounded text reference resolution for existing objects; general multilingual/voice-command resolution remains unimplemented.
 
 The optional layout extension is documented in [diagram-layout.md](diagram-layout.md): painted bounds, collision diagnostics, flat groups, row/column/alignment helpers and labeled connectors. It compiles to the existing drawing commands and introduces no graph-layout dependency.
 
@@ -93,7 +93,7 @@ Equations permit only the small macro list in `equation.ts`/`board.py`, balanced
 
 New geometry uses normalized SVG `pathLength=1` and CSS stroke-dashoffset animation. Text/equations use a reveal animation. `durationMs` is optional, 0–4,000; zero disables it. Reduced-motion preference disables animation. Updates keep stable React keys; pan/zoom do not replay drawings. Restoring a snapshot disables creation animations.
 
-These are **M1 cosmetic animations**, independent of lesson timing. M4 must adapt the animation driver to the audio-clock scheduler and interruption semantics; no audio synchronization is claimed here.
+These are **M1 cosmetic animations**, independent of lesson timing. M4 now supplies separate media-clock progress for synchronized classroom strokes and snapshot seeking; cosmetic M1/playground animation tests alone do not establish audio synchronization. Server applied-prefix interruption reconciliation remains M5.
 
 `serialize()` returns compact JSON with version `1.0`, board revision, ordered objects, tombstones, and the applied command journal. The journal stores structured commands, so identity checks survive serialization without cross-language string/float-format dependence. `restore()` validates the entire document atomically. Snapshots exclude animations, viewport and UI errors. Limits: 200 active objects, 1,000 tombstones, 2,000 journal entries and 1 MiB UTF-8; reset/start a new board when limits are reached. Snapshots validate shape and invariants, not authenticity. M5 will provide authoritative session reconciliation; no server persistence exists in M1.
 

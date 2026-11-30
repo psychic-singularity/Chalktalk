@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from app.board.reducer import CREATE_TYPES, empty_board, execute_commands
+from app.board.reducer import CREATE_TYPES, canonical, empty_board, execute_commands, prune_layout
 from app.providers.openrouter import OpenRouterPlanner
 from app.providers.teaching import GeminiPlanner, ProviderFailure, fixture_plan, repair_feedback
 from app.providers.teaching_examples import lesson_for_question
@@ -18,6 +18,7 @@ from app.schemas.board import BoardDocument, LayoutMetadata, command_adapter
 from app.schemas.teaching import (
     LearnerUpdate,
     Lesson,
+    Question,
     SegmentPlan,
     SessionView,
     TeachingContext,
@@ -75,6 +76,11 @@ class Record:
     lesson: dict | None = None
     visual_keys: dict = field(default_factory=dict)
     pending_check: str | None = None
+    state: str = "IDLE"
+    current_turn: str | None = None
+    interruption: dict | None = None
+    resume_context: dict | None = None
+    cancelled_requests: set = field(default_factory=set)
 
 
 class TeachingService:
@@ -97,6 +103,9 @@ class TeachingService:
         now = self.clock()
         for sid, session in list(self.sessions.items()):
             if now - session.touched >= 3600:
+                for turn in session.turns.values():
+                    for speech_task in turn.get("speechTasks", set()):
+                        speech_task.cancel()
                 del self.sessions[sid]
                 for task in self.tasks:
                     if task.get_name().startswith(sid + ":"):
@@ -113,6 +122,10 @@ class TeachingService:
 
     async def close(self):
         self.closing = True
+        for session in self.sessions.values():
+            for turn in session.turns.values():
+                for speech_task in turn.get("speechTasks", set()):
+                    speech_task.cancel()
         for task in self.tasks:
             task.cancel()
         await asyncio.gather(*self.tasks, return_exceptions=True)
@@ -143,6 +156,10 @@ class TeachingService:
                 "messages": s.messages,
                 "concepts": list(s.concepts.values()),
                 "lesson": s.lesson,
+                "state": s.state,
+                "currentTurnId": s.current_turn,
+                "resumeAvailable": s.resume_context is not None,
+                "interruption": s.interruption,
             }
         ).model_dump(exclude_unset=True)
 
@@ -232,9 +249,11 @@ class TeachingService:
             s.touched = self.clock()
             return self.remember(s, body, "preferences", self.view(s))
 
-    async def question(self, sid, body):
+    async def question(self, sid, body, *, resuming=None):
         s = self.get(sid)
         async with s.lock:
+            if body.requestId in s.cancelled_requests:
+                raise SessionError(409, "question_cancelled", "This question was interrupted.")
             if (prior := self.replay(s, body, "question")) is not None:
                 return prior
             if s.active:
@@ -245,12 +264,16 @@ class TeachingService:
                 raise SessionError(
                     429, "history_limit", "Start a new session; history limit reached."
                 )
-            if self.jobs >= 2:
+            if self.jobs >= 2 and s.resume_context is None:
                 raise SessionError(
                     429, "generation_limit", "Two segments are being prepared. Retry shortly."
                 )
-            next_lesson = lesson_for_question(
-                body.topic or body.question, s.lesson, uid, explicit=body.topic is not None
+            next_lesson = (
+                deepcopy(resuming["lesson"])
+                if resuming
+                else lesson_for_question(
+                    body.topic or body.question, s.lesson, uid, explicit=body.topic is not None
+                )
             )
             response_to = body.responseToMessageId
             if body.intent == "question" and response_to:
@@ -303,8 +326,12 @@ class TeachingService:
                 "lesson": next_lesson,
                 "responseToMessageId": response_to,
                 "documentContext": [d.model_dump() for d in body.documentContext],
+                "interruptionContext": deepcopy(s.resume_context),
+                "resuming": resuming is not None,
+                "resumeEpoch": resuming.get("resumeEpoch") if resuming else None,
             }
             s.turns[tid], s.active = t, tid
+            s.current_turn, s.state = tid, "THINKING"
             self.schedule(s, t)
             return self.remember(s, body, "question", self.turn_view(s, tid))
 
@@ -435,6 +462,289 @@ class TeachingService:
             raise SessionError(409, "stale_turn", "Lesson response belongs to an older turn.")
         return {"session": self.view(s), "turn": self.turn_view(s, tid)}
 
+    def playback_segment(self, scope):
+        s = self.get(scope.sessionId)
+        t = s.turns.get(scope.turnId)
+        if not t or s.active != scope.turnId or s.epoch != scope.epoch:
+            raise SessionError(409, "stale_playback", "Audio belongs to an inactive turn.")
+        if not t["ack"] < scope.segmentIndex <= t["ack"] + 2:
+            raise SessionError(
+                409, "playback_order", "Audio must be current or one ready step ahead."
+            )
+        if scope.segmentIndex >= len(t["segments"]):
+            raise SessionError(409, "segment_pending", "This teaching segment is not ready.")
+        return s, t, t["segments"][scope.segmentIndex]
+
+    async def validate_playback(self, body):
+        if body.playbackScope is None:
+            return
+        s = self.get(body.playbackScope.sessionId)
+        async with s.lock:
+            s, t, segment = self.playback_segment(body.playbackScope)
+            expected = {
+                key: value
+                for key, value in segment.items()
+                if key not in {"segmentId", "index", "lessonId", "turnId"}
+            }
+            if canonical(plan_payload(body.segment)) != canonical(expected):
+                raise SessionError(
+                    422, "playback_plan", "Audio plan differs from the ready segment."
+                )
+            board = deepcopy(s.board)
+            for prior in t["segments"][t["ack"] + 1 : body.playbackScope.segmentIndex]:
+                if prior["operations"]:
+                    board = execute_commands(board, prior["operations"])
+                if prior.get("layout"):
+                    board["layout"] = prior["layout"]
+            if canonical(body.board.model_dump(exclude_unset=True)) != canonical(board):
+                raise SessionError(
+                    409, "playback_board", "Audio snapshot differs from its expected board."
+                )
+            return t
+
+    async def register_playback(self, body, speech):
+        if body.playbackScope is None:
+            return speech
+        s = self.get(body.playbackScope.sessionId)
+        async with s.lock:
+            _, t, segment = self.playback_segment(body.playbackScope)
+            records = t.setdefault("playbacks", {})
+            if len(records) >= 32:
+                raise SessionError(
+                    429, "playback_limit", "Audio replay limit reached for this turn."
+                )
+            if speech.timeline is None:
+                raise SessionError(502, "timeline_missing", "Synchronized audio has no timeline.")
+            token = uid()
+            records[token] = {
+                "index": segment["index"],
+                "alignment": speech.alignment.model_dump(),
+                "timeline": speech.timeline.model_dump(),
+            }
+            speech = speech.model_copy(deep=True)
+            speech.playbackId = token
+            return speech
+
+    async def interrupt(self, sid, body):
+        s = self.get(sid)
+        async with s.lock:
+            data = {"operation": "interrupt", **body.model_dump()}
+            if body.requestId in s.requests:
+                previous, response = s.requests[body.requestId]
+                if previous != data:
+                    raise SessionError(409, "request_reused", "Interruption request ID was reused.")
+                return deepcopy(response)
+            if len(s.requests) >= 500 or len(s.cancelled_requests) >= 500:
+                raise SessionError(
+                    429, "request_limit", "Start a new session; request limit reached."
+                )
+            tid, expected_epoch = body.turnId, body.epoch
+            pending_cancel = None
+            if tid is None and body.pendingRequestId:
+                accepted = s.requests.get(body.pendingRequestId)
+                if accepted:
+                    request, result = accepted
+                    if request["operation"] != "question":
+                        raise SessionError(409, "stale_turn", "Pending request was not a question.")
+                    tid = result["turnId"]
+                    expected_epoch += 1
+                else:
+                    if s.active is not None or s.epoch != body.epoch:
+                        raise SessionError(409, "stale_turn", "The pending question scope changed.")
+                    pending_cancel = body.pendingRequestId
+            t = s.turns.get(tid) if tid else None
+            cursor = body.cursor
+            acknowledged_race = bool(
+                t
+                and t["ack"] >= 0
+                and (cursor is None or t["ack"] == cursor.segmentIndex)
+                and any(
+                    request["operation"] == "delivery"
+                    and request["turnId"] == tid
+                    and request["segmentIndex"] == t["ack"]
+                    and request["baseRevision"] == body.baseRevision
+                    for request, _ in s.requests.values()
+                )
+            )
+            completed_race = bool(
+                t
+                and s.active is None
+                and s.current_turn == tid
+                and t["status"] == "complete"
+                and acknowledged_race
+            )
+            if tid is not None and (
+                not t or (s.active != tid and not completed_race) or s.epoch != expected_epoch
+            ):
+                raise SessionError(409, "stale_turn", "Interruption belongs to an inactive turn.")
+            if tid is None and (s.active is not None or s.epoch != expected_epoch):
+                raise SessionError(409, "stale_turn", "Refresh the current teaching session.")
+            if body.baseRevision != s.board["revision"] and not acknowledged_race:
+                raise SessionError(409, "revision_conflict", "Board changed before interruption.")
+            position = None
+            if t:
+                applied_count, offset, index = 0, 0, None
+                if cursor:
+                    playback = t.get("playbacks", {}).get(cursor.playbackId)
+                    if not playback or playback["index"] != cursor.segmentIndex:
+                        raise SessionError(
+                            409, "playback_missing", "Audio cursor is not registered to this step."
+                        )
+                    due = sum(
+                        event["startTimeSeconds"] <= cursor.audioPositionSeconds
+                        for event in playback["timeline"]["events"]
+                    )
+                    if due != cursor.appliedOperationCount:
+                        raise SessionError(
+                            422,
+                            "interrupt_cursor",
+                            "Drawing cursor differs from aligned audio time.",
+                        )
+                if cursor and not acknowledged_race:
+                    index, offset = cursor.segmentIndex, cursor.audioPositionSeconds
+                    if index != t["ack"] + 1:
+                        raise SessionError(
+                            409, "interrupt_order", "Interrupt the current playback step."
+                        )
+                    applied_count = due
+                    segment = t["segments"][index]
+                    operations = segment["operations"][:applied_count]
+                    board = (
+                        execute_commands(s.board, operations) if operations else deepcopy(s.board)
+                    )
+                    if segment.get("layout"):
+                        board = BoardDocument.model_validate(
+                            {**board, "layout": prune_layout(segment["layout"], board["objects"])}
+                        ).model_dump(exclude_unset=True)
+                    ids = {obj["id"] for obj in board["objects"]}
+                    bindings = t.get("visualBindings", {}).get(segment["segmentId"], {})
+                    for key, binding in bindings.items():
+                        touches = [
+                            i
+                            for i, op in enumerate(segment["operations"])
+                            if op.get("id", op.get("objectId")) in binding.ids
+                        ]
+                        if set(binding.ids).issubset(ids) and all(
+                            i < applied_count for i in touches
+                        ):
+                            s.visual_keys.setdefault(segment["lessonId"], {})[key] = binding
+                    s.board = board
+                    # Only characters whose actual aligned end has played enter interrupted history.
+                    alignment = playback["alignment"]
+                    heard = "".join(
+                        char
+                        for char, end in zip(
+                            alignment["characters"],
+                            alignment["character_end_times_seconds"],
+                            strict=True,
+                        )
+                        if end <= offset
+                    ).strip()
+                    if heard:
+                        s.messages.append(
+                            {
+                                "id": uid(),
+                                "role": "tutor",
+                                "turnId": tid,
+                                "text": heard,
+                                "check": None,
+                                "sourceReferences": [],
+                                "interrupted": True,
+                            }
+                        )
+                    s.lesson = segment["lesson"]
+                elif cursor:
+                    index, offset, applied_count = (
+                        cursor.segmentIndex,
+                        cursor.audioPositionSeconds,
+                        cursor.appliedOperationCount,
+                    )
+                if not completed_race and (
+                    s.resume_context is None
+                    or not t.get("interruptionContext")
+                    or t.get("resuming")
+                ):
+                    s.resume_context = {
+                        "question": t["question"],
+                        "lesson": deepcopy(t["lesson"]),
+                        "turnId": tid,
+                        "segmentIndex": index if index is not None else t["ack"] + 1,
+                        "audioPositionSeconds": offset,
+                        "appliedOperationCount": applied_count,
+                        "documentContext": deepcopy(t.get("documentContext", [])),
+                        "pendingPlan": deepcopy(
+                            t["segments"][index if index is not None else t["ack"] + 1]
+                        )
+                        if (index if index is not None else t["ack"] + 1) < len(t["segments"])
+                        else None,
+                    }
+                task = t.get("generationTask")
+                if task:
+                    task.cancel()
+                for speech_task in t.get("speechTasks", set()):
+                    speech_task.cancel()
+                t["generationWaiting"] = False
+                t["generationTask"], t["generatingIndex"] = None, None
+                t["status"] = "interrupted"
+                t["error"] = None
+                # Lesson identity/topic are planning metadata, not delivered coverage.
+                # Keep them even if interruption beat the very first ready segment.
+                s.lesson = deepcopy(t["lesson"])
+                position = {
+                    "turnId": tid,
+                    "segmentIndex": index,
+                    "audioPositionSeconds": offset,
+                    "appliedOperationCount": applied_count,
+                }
+            s.epoch += 1
+            if pending_cancel:
+                s.cancelled_requests.add(pending_cancel)
+            s.active = None
+            s.interruption = position
+            s.state = "LISTENING" if body.listening else "INTERRUPTED"
+            return self.remember(s, body, "interrupt", self.view(s))
+
+    async def resume(self, sid, body):
+        s = self.get(sid)
+        async with s.lock:
+            # The existing question request registry gives resume the same idempotency protection.
+            accepted = s.requests.get(body.requestId)
+            if accepted:
+                request, result = accepted
+                previous_turn = s.turns.get(result.get("turnId"))
+                if (
+                    request.get("operation") != "question"
+                    or previous_turn is None
+                    or previous_turn.get("resumeEpoch") != body.epoch
+                    or request.get("baseRevision") != body.baseRevision
+                ):
+                    raise SessionError(409, "request_reused", "Resume request ID was reused.")
+                return self.bundle_view(s, result["turnId"])
+            if s.active or s.epoch != body.epoch or s.board["revision"] != body.baseRevision:
+                raise SessionError(
+                    409, "resume_scope", "Finish the current answer before resuming the lesson."
+                )
+            context = deepcopy(s.resume_context)
+            if context is None:
+                raise SessionError(
+                    409, "resume_missing", "There is no interrupted lesson to resume."
+                )
+            context["resumeEpoch"] = body.epoch
+        result = await self.question(
+            sid,
+            Question(
+                requestId=body.requestId,
+                baseRevision=body.baseRevision,
+                question=context["question"],
+                topic=context["lesson"]["topic"],
+                intent="question",
+                documentContext=context["documentContext"],
+            ),
+            resuming=context,
+        )
+        async with s.lock:
+            return self.bundle_view(s, result["turnId"])
+
     def context(self, s, t):
         # Canonical contexts contain delivered state. Explicit prefetch uses a
         # private, labeled prospective board; completed history/evidence stay real.
@@ -494,6 +804,18 @@ class TeachingService:
             "teachingFocus": teaching_focus(lesson["topic"], introduced + prospective_concepts),
             "messages": history,
             "summary": {
+                "interruptedLesson": {
+                    key: deepcopy(value)
+                    for key, value in (t.get("interruptionContext") or {}).items()
+                    if key not in {"pendingPlan", "documentContext"}
+                }
+                or None,
+                "resumingLesson": t.get("resuming", False),
+                **(
+                    {"fixtureResume": deepcopy(t["interruptionContext"])}
+                    if self.settings.app_mode == "fixture" and t.get("resuming")
+                    else {}
+                ),
                 "semanticGraph": graph_context(s.board, s.visual_keys.get(lesson["lessonId"], {})),
                 "answeringCheck": next(
                     (m["check"] for m in s.messages if m["id"] == t.get("responseToMessageId")),
@@ -713,6 +1035,7 @@ class TeachingService:
         t["status"], t["error"] = "failed", {"code": code, "message": message, "retryable": True}
         if s.active == t["id"]:
             s.active = None
+            s.state = "ERROR"
 
     async def generate(self, s, t):
         job = self.job_info.get(
@@ -832,6 +1155,7 @@ class TeachingService:
                 )
                 t["lesson"] = plan.lesson.model_dump()
                 t["segments"].append(plan_payload(segment))
+                s.state = "TEACHING"
                 t.setdefault("visualBindings", {})[segment.segmentId] = getattr(
                     prepared, "visual_bindings", {}
                 )
@@ -964,6 +1288,9 @@ class TeachingService:
                 s.pending_check = None
             if segment["isFinal"]:
                 s.active = None
+                s.state = "IDLE" if segment["check"] else "COMPLETED"
+                if t.get("resuming"):
+                    s.resume_context = None
             elif t.get("prefetchError"):
                 error = t["prefetchError"]
                 self.fail(s, t, error["code"], error["message"])

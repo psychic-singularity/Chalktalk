@@ -4,9 +4,11 @@ from app.schemas.teaching import (
     ChangePreferences,
     CreateSession,
     Delivery,
+    Interrupt,
     LessonUpdate,
     Prefetch,
     Question,
+    Resume,
     SessionView,
     TurnView,
 )
@@ -98,3 +100,17 @@ async def prefetch(sid: str, tid: str, body: Prefetch, request: Request):
 )
 async def cancel_prefetch(sid: str, tid: str, body: Prefetch, request: Request):
     return await request.app.state.teaching.cancel_prefetch(sid, tid, body)
+
+
+@router.post(
+    "/sessions/{sid}/interrupt", response_model=SessionView, response_model_exclude_unset=True
+)
+async def interrupt(sid: str, body: Interrupt, request: Request):
+    return await request.app.state.teaching.interrupt(sid, body)
+
+
+@router.post(
+    "/sessions/{sid}/resume", response_model=LessonUpdate, response_model_exclude_unset=True
+)
+async def resume(sid: str, body: Resume, request: Request):
+    return await request.app.state.teaching.resume(sid, body)

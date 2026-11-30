@@ -18,6 +18,11 @@ from app.services.teaching_quality import available_concepts
 from app.services.visual_compiler import PreparedSegment, compile_actions, remap_bindings
 
 VISUAL_TEACHING_POLICY = """You are ChalkTalk, an interactive teacher. Return only the next
+When summary.interruptedLesson is present, current board/history are the actual applied
+prefix; cancelled remainder is not delivered teaching or learner evidence. Unless
+summary.resumingLesson is true, give a focused answer to the current doubt, reuse existing
+keys/IDs and finish. When resumingLesson is true, continue or replan the original lesson
+from the retained board and heard history without restarting its diagram.
 short teaching segment as JSON: one concrete conceptual/drawing advance, 1-3 conversational
 sentences, normally 4-12 seconds of speech. Return the first useful segment without drafting
 the entire lesson upfront. Introduce prerequisites before dependent concepts. Use
@@ -207,11 +212,35 @@ def completion_text(body):
         code = body["error"].get("code", 502)
         raise http_failure(code if isinstance(code, int) else 502)
     choices = body.get("choices", [])
-    if len(choices) != 1 or choices[0].get("finish_reason") != "stop":
+    if not isinstance(choices, list) or len(choices) != 1 or not isinstance(choices[0], dict):
         raise ProviderFailure(
-            "OpenRouter returned an incomplete or truncated segment. Retry a shorter teaching step."
+            "OpenRouter returned an invalid completion envelope; expected one teaching response. "
+            "Retry the step."
+        )
+    reason = choices[0].get("finish_reason")
+    if reason != "stop":
+        # Only reflect allowlisted reason names, never upstream text or raw metadata.
+        hints = {
+            "length": "hit its output limit before completing the teaching segment",
+            "content_filter": "stopped the teaching segment because of a content filter",
+            "tool_calls": "returned a tool call instead of a complete teaching segment",
+            "error": "reported a provider error before completing the teaching segment",
+        }
+        safe_reason = reason if isinstance(reason, str) and reason in hints else "unknown"
+        hint = hints.get(safe_reason, "did not report a normal completion")
+        usage = body.get("usage")
+        tokens = usage.get("completion_tokens") if isinstance(usage, dict) else None
+        count = (
+            f"; completion_tokens={tokens}"
+            if type(tokens) is int and 0 <= tokens <= 1_000_000_000
+            else ""
+        )
+        raise ProviderFailure(
+            f"OpenRouter {hint} (finish_reason={safe_reason}{count}). Retry the step."
         )
     message = choices[0].get("message", {})
+    if not isinstance(message, dict):
+        raise ProviderFailure("OpenRouter returned an invalid teaching message. Retry the step.")
     text = message.get("content")
     if message.get("refusal") or not isinstance(text, str) or not text.strip():
         raise ProviderFailure("OpenRouter returned no teaching text or refused the request.")

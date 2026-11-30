@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "baseRevision": {
+      "minimum": 0,
+      "title": "Baserevision",
+      "type": "integer"
+    },
+    "epoch": {
+      "minimum": 0,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "requestId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Requestid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "requestId",
+    "baseRevision",
+    "epoch"
+  ],
+  "title": "Resume",
+  "type": "object"
+}

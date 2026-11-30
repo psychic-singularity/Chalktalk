@@ -1,0 +1,546 @@
+{
+  "provenance": "Authored M5 protocol cases; synthetic text/alignment/MP3 header only, no provider audio or personal content.",
+  "interrupt": {
+    "valid": [
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": null,
+        "epoch": 1,
+        "cursor": null,
+        "listening": true,
+        "pendingRequestId": "00000000-0000-4000-8000-000000000002"
+      }
+    ],
+    "invalid": [
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": -1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      },
+      {
+        "requestId": "not-a-uuid",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true,
+        "extra": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 31
+        },
+        "listening": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 61,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 8,
+          "playbackId": "playback-fixture",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000001",
+        "baseRevision": 0,
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "cursor": {
+          "segmentIndex": 0,
+          "playbackId": "",
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        },
+        "listening": true
+      }
+    ]
+  },
+  "resume": {
+    "valid": [
+      {
+        "requestId": "00000000-0000-4000-8000-000000000003",
+        "baseRevision": 0,
+        "epoch": 2
+      }
+    ],
+    "invalid": [
+      {
+        "requestId": "00000000-0000-4000-8000-000000000003",
+        "baseRevision": 0,
+        "epoch": -1
+      },
+      {
+        "requestId": "00000000-0000-4000-8000-000000000003",
+        "baseRevision": -1,
+        "epoch": 2
+      },
+      {
+        "requestId": "bad",
+        "baseRevision": 0,
+        "epoch": 2
+      }
+    ]
+  },
+  "session": {
+    "valid": [
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "unspecified",
+        "academicTerminologyLanguage": "en",
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "pendingCheckId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": [],
+        "lesson": null,
+        "state": "IDLE",
+        "currentTurnId": null,
+        "resumeAvailable": false,
+        "interruption": null
+      },
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "unspecified",
+        "academicTerminologyLanguage": "en",
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "pendingCheckId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": [],
+        "lesson": null,
+        "state": "LISTENING",
+        "currentTurnId": "turn-fixture",
+        "resumeAvailable": true,
+        "interruption": {
+          "turnId": "turn-fixture",
+          "segmentIndex": 0,
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 1
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "unspecified",
+        "academicTerminologyLanguage": "en",
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "pendingCheckId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": [],
+        "lesson": null,
+        "state": "PAUSED",
+        "currentTurnId": null,
+        "resumeAvailable": false,
+        "interruption": null
+      },
+      {
+        "language": "hinglish",
+        "pace": "normal",
+        "captionsEnabled": true,
+        "proficiency": "unspecified",
+        "academicTerminologyLanguage": "en",
+        "protocolVersion": "1.0",
+        "id": "session-fixture",
+        "epoch": 0,
+        "boardRevision": 0,
+        "learnerRevision": 0,
+        "activeTurnId": null,
+        "pendingCheckId": null,
+        "expiresAt": "2026-11-28T12:00:00Z",
+        "mode": "fixture",
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": [],
+          "layout": null
+        },
+        "messages": [],
+        "concepts": [],
+        "lesson": null,
+        "state": "LISTENING",
+        "currentTurnId": "turn-fixture",
+        "resumeAvailable": true,
+        "interruption": {
+          "turnId": "turn-fixture",
+          "segmentIndex": 0,
+          "audioPositionSeconds": 0.5,
+          "appliedOperationCount": 31
+        }
+      }
+    ]
+  },
+  "turn": {
+    "valid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "interrupted",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "1.0",
+        "turnId": "turn-fixture",
+        "epoch": 1,
+        "mode": "fixture",
+        "status": "cancelled",
+        "segments": [
+          {
+            "protocolVersion": "1.0",
+            "narration": "Binary tree ??? at most two children ???? ????",
+            "operations": [],
+            "isFinal": true,
+            "check": null,
+            "learnerUpdate": null,
+            "segmentId": "segment-fixture",
+            "index": 0
+          }
+        ],
+        "acknowledgedIndex": -1,
+        "hasMore": false,
+        "error": null
+      }
+    ]
+  },
+  "synthesisRequest": {
+    "valid": [
+      {
+        "narration": "Draw the circumference. Mark the center. Draw the radius.",
+        "segment": {
+          "narration": "Draw the circumference. Mark the center. Draw the radius.",
+          "operations": [
+            {
+              "commandId": "circle-outline",
+              "id": "circumference",
+              "durationMs": 700,
+              "type": "draw_circle",
+              "data": {
+                "kind": "circle",
+                "x": 400.0,
+                "y": 350.0,
+                "radius": 150.0
+              }
+            },
+            {
+              "commandId": "circle-center",
+              "id": "center",
+              "durationMs": 200,
+              "type": "draw_circle",
+              "data": {
+                "kind": "circle",
+                "x": 400.0,
+                "y": 350.0,
+                "radius": 4.0
+              }
+            },
+            {
+              "commandId": "circle-radius",
+              "id": "radius",
+              "durationMs": 500,
+              "type": "draw_line",
+              "data": {
+                "kind": "line",
+                "x1": 400.0,
+                "y1": 350.0,
+                "x2": 550.0,
+                "y2": 350.0
+              }
+            }
+          ],
+          "isFinal": true,
+          "cues": [
+            {
+              "cueId": "cue-0",
+              "phrase": "circumference",
+              "operationIndices": [0]
+            },
+            {
+              "cueId": "cue-1",
+              "phrase": "center",
+              "operationIndices": [1]
+            },
+            {
+              "cueId": "cue-2",
+              "phrase": "radius",
+              "operationIndices": [2]
+            }
+          ]
+        },
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": []
+        },
+        "playbackScope": {
+          "sessionId": "session-fixture",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "segmentIndex": 0
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "narration": "Draw the circumference. Mark the center. Draw the radius.",
+        "segment": {
+          "narration": "Draw the circumference. Mark the center. Draw the radius.",
+          "operations": [
+            {
+              "commandId": "circle-outline",
+              "id": "circumference",
+              "durationMs": 700,
+              "type": "draw_circle",
+              "data": {
+                "kind": "circle",
+                "x": 400.0,
+                "y": 350.0,
+                "radius": 150.0
+              }
+            },
+            {
+              "commandId": "circle-center",
+              "id": "center",
+              "durationMs": 200,
+              "type": "draw_circle",
+              "data": {
+                "kind": "circle",
+                "x": 400.0,
+                "y": 350.0,
+                "radius": 4.0
+              }
+            },
+            {
+              "commandId": "circle-radius",
+              "id": "radius",
+              "durationMs": 500,
+              "type": "draw_line",
+              "data": {
+                "kind": "line",
+                "x1": 400.0,
+                "y1": 350.0,
+                "x2": 550.0,
+                "y2": 350.0
+              }
+            }
+          ],
+          "isFinal": true,
+          "cues": [
+            {
+              "cueId": "cue-0",
+              "phrase": "circumference",
+              "operationIndices": [0]
+            },
+            {
+              "cueId": "cue-1",
+              "phrase": "center",
+              "operationIndices": [1]
+            },
+            {
+              "cueId": "cue-2",
+              "phrase": "radius",
+              "operationIndices": [2]
+            }
+          ]
+        },
+        "board": {
+          "protocolVersion": "1.0",
+          "revision": 0,
+          "objects": [],
+          "tombstones": [],
+          "appliedCommands": []
+        },
+        "playbackScope": {
+          "sessionId": "session-fixture",
+          "turnId": "turn-fixture",
+          "epoch": -1,
+          "segmentIndex": 0
+        }
+      },
+      {
+        "narration": "Hello",
+        "playbackScope": {
+          "sessionId": "session-fixture",
+          "turnId": "turn-fixture",
+          "epoch": 1,
+          "segmentIndex": 0
+        }
+      }
+    ]
+  },
+  "speech": {
+    "valid": [
+      {
+        "protocolVersion": "synthesis.v1",
+        "mimeType": "audio/mpeg",
+        "provider": "elevenlabs",
+        "audio_base64": "SUQzAAAA",
+        "alignment": {
+          "characters": ["H", "i"],
+          "character_start_times_seconds": [0, 0.1],
+          "character_end_times_seconds": [0.1, 0.2]
+        },
+        "normalized_alignment": {
+          "characters": ["H", "I"],
+          "character_start_times_seconds": [0, 0.1],
+          "character_end_times_seconds": [0.1, 0.2]
+        },
+        "playbackId": "playback-fixture"
+      }
+    ],
+    "invalid": [
+      {
+        "protocolVersion": "synthesis.v1",
+        "mimeType": "audio/mpeg",
+        "provider": "elevenlabs",
+        "audio_base64": "SUQzAAAA",
+        "alignment": {
+          "characters": ["H", "i"],
+          "character_start_times_seconds": [0, 0.1],
+          "character_end_times_seconds": [0.1, 0.2]
+        },
+        "normalized_alignment": {
+          "characters": ["H", "I"],
+          "character_start_times_seconds": [0, 0.1],
+          "character_end_times_seconds": [0.1, 0.2]
+        },
+        "playbackId": ""
+      }
+    ]
+  }
+}

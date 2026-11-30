@@ -5,10 +5,18 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from app.schemas.board import BoardDocument
+from app.schemas.board import BoardDocument, Identifier
 from app.schemas.teaching import SegmentPlan
 from app.schemas.timeline import DrawingTimeline
 from app.schemas.voice import VoiceLanguage
+
+
+class PlaybackScope(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    sessionId: Identifier
+    turnId: Identifier
+    epoch: int = Field(ge=0)
+    segmentIndex: int = Field(ge=0, le=7)
 
 
 class SynthesisRequest(BaseModel):
@@ -20,6 +28,7 @@ class SynthesisRequest(BaseModel):
     cacheable: bool = False
     segment: SegmentPlan | None = None
     board: BoardDocument | None = None
+    playbackScope: PlaybackScope | None = None
 
     @model_validator(mode="after")
     def synchronized_request(self):
@@ -27,6 +36,8 @@ class SynthesisRequest(BaseModel):
             raise ValueError("Synchronized synthesis requires both segment and board")
         if self.segment is not None and self.segment.narration != self.narration:
             raise ValueError("Synthesis narration must exactly match segment narration")
+        if self.playbackScope is not None and self.segment is None:
+            raise ValueError("Session playback requires the validated segment and board")
         return self
 
 
@@ -82,3 +93,4 @@ class SynthesizedSpeech(ProviderSpeech):
     mimeType: Literal["audio/mpeg"]
     provider: Literal["elevenlabs"]
     timeline: DrawingTimeline | None = None
+    playbackId: Identifier | None = None

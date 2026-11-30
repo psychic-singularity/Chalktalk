@@ -31,11 +31,17 @@ export function TeachingAudio({
     };
   }, [lesson]);
   useEffect(() => {
-    if (autoStart && session.turn && !session.busy && !started.current) {
+    if (
+      autoStart &&
+      session.turn &&
+      !session.busy &&
+      !session.capturing &&
+      !started.current
+    ) {
       started.current = true;
       lesson.start();
     }
-  }, [autoStart, session.turn, session.busy, lesson]);
+  }, [autoStart, session.turn, session.busy, session.capturing, lesson]);
   const next = session.turn?.segments.find(
     (item) => item.index === session.turn!.acknowledgedIndex + 1,
   );
@@ -50,9 +56,10 @@ export function TeachingAudio({
       className="space-y-2 rounded-xl border p-4"
     >
       <p className="text-sm">
-        Live ElevenLabs tutor audio. Drawings follow aligned spoken phrases.
-        Stop freezes the current preview; whole steps commit after playback
-        ends. Text-only delivery remains available.
+        Live ElevenLabs tutor audio. Drawings follow aligned spoken phrases. Use
+        the microphone to ask a doubt, or Stop audio and Resume lesson to
+        continue later. Completed drawings are kept. Text teaching remains
+        available.
       </p>
       <div className="flex flex-wrap gap-3">
         <button
@@ -88,7 +95,12 @@ export function TeachingAudio({
           type="button"
           disabled={!view.running}
           className="rounded border px-4 py-2 disabled:opacity-50"
-          onClick={() => lesson.stop()}
+          onClick={() =>
+            void store
+              .getState()
+              .interrupt()
+              .catch(() => {})
+          }
         >
           Stop audio
         </button>

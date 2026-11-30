@@ -85,6 +85,35 @@ function setup(timeline?: DrawingTimeline) {
   };
 }
 
+it("finishes endpoint events exactly once for the reported 0.145 ms duration discrepancy", () => {
+  const timeline = timelineSchema.parse(fixture.valid[0]);
+  timeline.durationSeconds = 12.864;
+  const last = timeline.events.at(-1)!;
+  last.startTimeSeconds = 12.864;
+  last.durationSeconds = 0;
+  const s = setup(timeline);
+  s.clock.currentTime = 12.863855;
+  s.scheduler.finish();
+  expect(s.board.getState().document.appliedCommands).toHaveLength(
+    timeline.events.length,
+  );
+  expect(
+    Object.values(s.board.getState().progress).every((value) => value === 1),
+  ).toBe(true);
+  s.scheduler.finish();
+  expect(s.board.getState().document.appliedCommands).toHaveLength(
+    timeline.events.length,
+  );
+  s.scheduler.dispose();
+});
+
+it("still rejects playback ending more than 1 ms before the timeline", () => {
+  const s = setup();
+  s.clock.currentTime = s.source.durationSeconds - 0.0011;
+  expect(() => s.scheduler.finish()).toThrow("Audio ended before");
+  s.scheduler.dispose();
+});
+
 it("agrees with Pydantic timeline envelopes and replays the entire board before playback", () => {
   fixture.valid.forEach((input: unknown) =>
     expect(timelineSchema.safeParse(input).success).toBe(true),
@@ -140,6 +169,8 @@ it("runs events once and computes stroke progress from audio time, freezing on p
   s.tick(first.startTimeSeconds + first.durationSeconds / 2);
   expect(s.board.getState().progress[first.objectId!]).toBeCloseTo(0.5);
   const revision = s.board.getState().document.revision;
+  s.scheduler.pause(); // Freeze synchronously before the native pause event/UI update.
+  expect(s.frames.callbacks.size).toBe(0);
   s.clock.emit("pause");
   for (let i = 0; i < 20; i++) s.frames.step();
   expect(s.board.getState().progress[first.objectId!]).toBeCloseTo(0.5);

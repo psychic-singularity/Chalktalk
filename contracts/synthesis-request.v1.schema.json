@@ -1545,6 +1545,40 @@
       "title": "NarrationCue",
       "type": "object"
     },
+    "PlaybackScope": {
+      "additionalProperties": false,
+      "properties": {
+        "epoch": {
+          "minimum": 0,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "segmentIndex": {
+          "maximum": 7,
+          "minimum": 0,
+          "title": "Segmentindex",
+          "type": "integer"
+        },
+        "sessionId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Sessionid",
+          "type": "string"
+        },
+        "turnId": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+          "title": "Turnid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sessionId",
+        "turnId",
+        "epoch",
+        "segmentIndex"
+      ],
+      "title": "PlaybackScope",
+      "type": "object"
+    },
     "PlotFunction": {
       "additionalProperties": false,
       "properties": {
@@ -2515,6 +2549,17 @@
       "pattern": "\\S",
       "title": "Narration",
       "type": "string"
+    },
+    "playbackScope": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaybackScope"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "segment": {
       "anyOf": [

@@ -1,8 +1,10 @@
 # Implementation roadmap
 
-Updated: 2026-11-30. M0/M1, layout and semantic readiness are verified. M2 text teaching and M3 speech input/timestamped TTS/sequential playback are implemented to their scoped boundaries. Live teaching quality and voice acceptance remain open; TTS probes failed before returning audio. M4 core synchronization is implemented with synthetic acceptance; prefix reconciliation and M5–M9 remain future work. Implement only the requested subset; dependency order is not automatic authorization. The authoritative continuation handoff is at the top of PROGRESS.md; older checkpoints below are history.
+Updated: 2026-11-30. M0/M1, layout and semantic readiness are verified. M2 text teaching and M3 speech input/timestamped TTS/sequential playback are implemented to their scoped boundaries. Live teaching quality and voice acceptance remain open. Historical provider probes failed, later user feedback reports usable playback, and the measured 0.145 ms metadata rejection is corrected by D39; live replay remains pending. M4 core synchronization is implemented with synthetic acceptance; M5 requested interruption/resume behavior now has controlled acceptance; refresh recovery/live core quality and M6–M9 remain future work. Implement only the requested subset; dependency order is not automatic authorization. The authoritative continuation handoff is at the top of PROGRESS.md; older checkpoints below are history.
 
-Current continuation: the user-requested M4 responsiveness follow-up is implemented with controlled before/after benchmarks and one-ahead generation/TTS. See the current PROGRESS handoff and D37. Live provider quality/performance acceptance remains open; no automatic M5 or deployment follows.
+Current continuation: M5 push-to-talk interruption/resume passes controlled API/frontend/browser gates. See D38, docs/sessions.md and current PROGRESS. A repeat generic playback rejection after D39 remains undiagnosed; cause-specific visible duration/timing diagnostics are implemented. Capture the next error before changing tolerance; verify the serving frontend if old wording persists. Live physical-device and multilingual acceptance remain open. Do not start later milestones automatically.
+
+The subsequent BFS/check-answer OpenRouter completion rejection also needs a new reason/token-count capture after backend restart. Generic "truncated" wording previously covered every abnormal finish; cause-specific completion errors now preserve this distinction without increasing budgets or retrying paid requests. This is the immediate continuation task; no model switch or M6 work is authorized by the failure.
 
 ## M0 — Project initialization
 
@@ -93,7 +95,7 @@ Acceptance: curated multilingual utterances transcribe/synthesize with reviewed 
 
 ## M4 — Audio-driven synchronization
 
-Status: **requested M4 engine implemented; core mocked-clock tests and twenty-event foreground silent-browser gate pass**. Timeline generation, independent scheduling/execution/rendering, progressive audio-time strokes, current-segment seeking, cancellation and resource cleanup are executable. The authored circle demo supports configured live TTS and a separately labeled keyless silent timing fixture. See [synchronization](docs/synchronization.md) and current PROGRESS for exact commands and measured dispatch error. Live semantic/voice quality and first-playable-segment latency P50/P95 remain unverified; this does not complete M2/M3 provider-quality acceptance or M5 reconciliation.
+Status: **requested M4 engine implemented; core mocked-clock tests and twenty-event foreground silent-browser gate pass**. Timeline generation, independent scheduling/execution/rendering, progressive audio-time strokes, current-segment seeking, cancellation and resource cleanup are executable. The authored circle demo supports configured live TTS and a separately labeled keyless silent timing fixture. See [synchronization](docs/synchronization.md) and current PROGRESS for exact commands and measured dispatch error. Live semantic/voice quality and live first-playable-segment latency P50/P95 remain unverified; controlled fixture distributions are recorded in D37; this does not complete M2/M3 provider-quality acceptance or M5 reconciliation.
 
 Dependencies: M1–M3.
 
@@ -102,6 +104,8 @@ Tasks: resolve phrase anchors against actual TTS alignment, stable event sequenc
 Acceptance: at least 20 foreground fixture events dispatch within 150 ms of media timestamps; pause, buffering, rate changes and resume do not advance an independent drawing clock or duplicate operations. First segment plays while later generation is pending. Measure latency P50/P95 against the provisional 8-second target.
 
 ## M5 — Interruption safety and contextual adaptive sessions
+
+Status: **the user-requested push-to-talk session/interruption/resume slice is implemented with controlled acceptance**. Registered alignment/timeline cursors commit applied prefixes and heard history, preserve IDs/bindings and reject stale turns; local cancellation, explicit states and fresh-turn resume are tested during LLM/TTS/audio/drawing and rapid repeated capture. The TCP cwnd question/resume demo passes. See [sessions](docs/sessions.md), D38 and current PROGRESS for counts and local pause-call measurements. This does not close M2/M3 live quality, general bilingual/adaptive acceptance or persistent/refresh recovery; the broader core gate below remains a target until those dependencies are demonstrated. Do not start M6 automatically.
 
 Dependencies: M4; extends the minimal M2 in-memory session foundation.
 

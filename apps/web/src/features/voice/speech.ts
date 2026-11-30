@@ -12,6 +12,11 @@ import {
   type SyncMeasurement,
 } from "../sync/scheduler";
 import { PipelineMetrics } from "./metrics";
+import {
+  exceedsMediaEndpoint,
+  MEDIA_ENDPOINT_TOLERANCE_SECONDS,
+} from "../sync/timing";
+import type { InterruptionCursor, PlaybackSnapshot } from "../session/machine";
 
 export const alignmentSchema = z
   .strictObject({
@@ -58,6 +63,11 @@ export const speechSchema = z.strictObject({
   alignment: alignmentSchema,
   normalized_alignment: alignmentSchema.nullable(),
   timeline: timelineSchema.nullable().optional(),
+  playbackId: z
+    .string()
+    .regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/)
+    .nullable()
+    .optional(),
 });
 export type Speech = z.infer<typeof speechSchema>;
 export const synthesisRequestSchema = z
@@ -71,10 +81,20 @@ export const synthesisRequestSchema = z
     cacheable: z.boolean().optional(),
     segment: segmentPlanSchema.nullable().optional(),
     board: boardDocumentSchema.nullable().optional(),
+    playbackScope: z
+      .strictObject({
+        sessionId: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/),
+        turnId: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/),
+        epoch: z.number().int().nonnegative(),
+        segmentIndex: z.number().int().min(0).max(7),
+      })
+      .nullable()
+      .optional(),
   })
   .refine(
     (value) =>
       Boolean(value.segment) === Boolean(value.board) &&
+      (!value.playbackScope || Boolean(value.segment)) &&
       (!value.segment || value.segment.narration === value.narration),
     "Segment and snapshot must be supplied together with matching narration",
   );
@@ -86,6 +106,12 @@ export type SpeechItem = {
   board?: BoardDocument;
   onTimeline?: (timeline: DrawingTimeline) => TimelineSink;
   onStarted?: () => void;
+  playbackScope?: {
+    sessionId: string;
+    turnId: string;
+    epoch: number;
+    segmentIndex: number;
+  };
   onEnded?: () => Promise<void>;
 };
 export type PlaybackState =
@@ -99,6 +125,7 @@ export async function synthesize(
     narration: item.narration,
     language: item.language,
     ...(item.segment ? { segment: item.segment, board: item.board } : {}),
+    ...(item.playbackScope ? { playbackScope: item.playbackScope } : {}),
   });
   const response = await fetch("/api/voice/synthesize", {
     method: "POST",
@@ -155,6 +182,44 @@ export class SpeechPlayer {
   }
   get duration() {
     return this.audio?.duration ?? 0;
+  }
+  snapshot(): PlaybackSnapshot {
+    const time = this.audio?.currentTime ?? 0;
+    const events = this.speech?.timeline?.events ?? [];
+    const actions = events.length
+      ? events.map((event) => event.actionId)
+      : (this.current?.segment?.operations.map(
+          (command) => command.commandId,
+        ) ?? []);
+    const count = this.started
+      ? events.filter((event) => event.startTimeSeconds <= time).length
+      : 0;
+    return {
+      cursor:
+        this.started && this.speech?.playbackId && this.current?.playbackScope
+          ? {
+              segmentIndex: this.current.playbackScope.segmentIndex,
+              playbackId: this.speech.playbackId,
+              audioPositionSeconds: time,
+              appliedOperationCount: count,
+            }
+          : null,
+      completedActionIds: events.slice(0, count).map((event) => event.actionId),
+      pendingActionIds: [
+        ...actions.slice(count),
+        ...this.queue.flatMap(
+          (item) =>
+            item.segment?.operations.map((command) => command.commandId) ?? [],
+        ),
+      ],
+    };
+  }
+  interrupt(): InterruptionCursor | null {
+    this.audio?.pause();
+    const cursor = this.snapshot().cursor;
+    if (this.started) this.scheduler?.interrupt();
+    this.stop();
+    return cursor;
   }
   seek(seconds: number) {
     if (
@@ -250,6 +315,7 @@ export class SpeechPlayer {
     this.paused = true;
     this.attempt++;
     this.audio?.pause();
+    this.scheduler?.pause();
     this.set("paused");
   }
 
@@ -379,21 +445,36 @@ export class SpeechPlayer {
       audio.src = this.url;
       audio.onloadedmetadata = () => {
         if (this.audio !== audio || epoch !== this.epoch) return;
-        if (
-          !Number.isFinite(audio.duration) ||
-          audio.duration <= 0 ||
-          audio.duration > 60 ||
-          (speech.timeline !== undefined &&
-            speech.timeline !== null &&
-            speech.timeline.durationSeconds > audio.duration + 1e-6) ||
-          speech.alignment.character_end_times_seconds.some(
-            (end) => end > audio.duration + 1e-6,
-          )
-        )
+        const duration = audio.duration;
+        if (!Number.isFinite(duration) || duration <= 0) {
           this.fail(
             epoch,
-            "Audio exceeds the short-segment limit or cannot be decoded. Use text teaching.",
+            `Audio duration is invalid or unavailable (${String(duration)} seconds). Retry or use text teaching.`,
           );
+          return;
+        }
+        if (duration > 60) {
+          this.fail(
+            epoch,
+            `Audio is too long: ${duration.toFixed(6)} seconds; limit 60 seconds. Use text teaching.`,
+          );
+          return;
+        }
+        const alignmentEnd = Math.max(
+          ...speech.alignment.character_end_times_seconds,
+        );
+        const timelineEnd = speech.timeline?.durationSeconds;
+        if (
+          exceedsMediaEndpoint(alignmentEnd, duration) ||
+          (timelineEnd != null && exceedsMediaEndpoint(timelineEnd, duration))
+        ) {
+          const excessMs =
+            (Math.max(alignmentEnd, timelineEnd ?? 0) - duration) * 1000;
+          this.fail(
+            epoch,
+            `Audio timing mismatch: decoded ${duration.toFixed(6)} s; narration end ${alignmentEnd.toFixed(6)} s; drawing end ${timelineEnd == null ? "none" : `${timelineEnd.toFixed(6)} s`}; excess ${excessMs.toFixed(6)} ms (allowed ${MEDIA_ENDPOINT_TOLERANCE_SECONDS * 1000} ms). Use text teaching.`,
+          );
+        }
       };
       audio.onerror = () => {
         if (this.audio !== audio || epoch !== this.epoch) return;

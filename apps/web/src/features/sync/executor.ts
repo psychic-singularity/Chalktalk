@@ -1,6 +1,7 @@
 import { isCreateCommand, type BoardDocument } from "../board/schema";
 import type { BoardStoreApi } from "../board/store";
 import { applyCommand } from "../board/reducer";
+import { exceedsMediaEndpoint } from "./timing";
 import {
   validateTimeline,
   type DrawingTimeline,
@@ -69,11 +70,23 @@ export class BoardTimelineExecutor implements TimelineSink {
     this.advance(time);
   }
   finish(time: number) {
-    if (time + 1e-6 < this.timeline.durationSeconds)
+    if (exceedsMediaEndpoint(this.timeline.durationSeconds, time))
       throw new Error("Audio ended before the drawing timeline");
-    this.advance(time);
+    // At ended only, settle the bounded rounding tail, including end-edge events.
+    this.advance(Math.max(time, this.timeline.durationSeconds));
   }
   dispose() {
     this.disposed = true;
+  }
+  interrupt(time: number) {
+    this.advance(time);
+    // Operations are atomic. Finish started strokes; never apply future commands.
+    this.store.setState({
+      progress: Object.fromEntries(
+        Object.keys(this.store.getState().progress).map((id) => [id, 1]),
+      ),
+      animations: {},
+    });
+    this.dispose();
   }
 }

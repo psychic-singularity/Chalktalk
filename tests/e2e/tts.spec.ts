@@ -89,7 +89,9 @@ test("audio restriction recovery, real MP3 playback and ordered whole-step deliv
   await audio.getByRole("button", { name: "Pause audio" }).click();
   await expect(audio.getByRole("status")).toContainText("paused");
   await expect(page.locator("[data-object-id]")).toHaveCount(0);
-  expect(narrations).toHaveLength(1);
+  // One successor may already be prefetched; pause does not resynthesize either clip.
+  expect(narrations.length).toBeGreaterThanOrEqual(1);
+  expect(narrations.length).toBeLessThanOrEqual(2);
   await audio.getByRole("button", { name: "Resume audio" }).click();
   await expect.poll(() => narrations.length).toBe(2);
   await expect(page.getByLabel("Delivered conversation")).toContainText(
@@ -100,6 +102,9 @@ test("audio restriction recovery, real MP3 playback and ordered whole-step deliv
   await expect(audio.getByRole("status")).toContainText("stopped");
   await expect(
     page.getByRole("button", { name: "Show next segment" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Resume lesson", exact: true }),
   ).toBeEnabled();
   await page.getByRole("button", { name: "Start fresh session" }).click();
   await expect(page.locator("[data-object-id]")).toHaveCount(0);

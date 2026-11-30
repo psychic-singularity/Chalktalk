@@ -9,8 +9,17 @@ import {
   type Preferences,
   documentExcerptSchema,
   lessonStateSchema,
+  interruptSchema,
+  resumeSchema,
 } from "./schema";
 import { PipelineMetrics } from "../voice/metrics";
+import {
+  transition,
+  type PlaybackController,
+  type PlaybackSnapshot,
+  type SessionState,
+} from "./machine";
+import type { PlaybackState } from "../voice/speech";
 
 export type QuestionOptions = {
   intent?: "auto" | "question" | "answer";
@@ -28,7 +37,7 @@ class ApiError extends Error {
   }
 }
 
-async function request<T>(
+async function networkRequest<T>(
   path: string,
   schema: z.ZodType<T>,
   body?: unknown,
@@ -58,6 +67,42 @@ export function createSessionStore() {
   const board = createBoardStore();
   const metrics = new PipelineMetrics();
   const observedTimings = new Set<string>();
+  let scope = 0;
+  const requests = new Set<AbortController>();
+  let controller: PlaybackController | undefined;
+  let pendingQuestionRequestId: string | undefined;
+  let interruption: Promise<void> | undefined;
+  let captureFailed = false;
+  async function request<T>(
+    path: string,
+    schema: z.ZodType<T>,
+    body?: unknown,
+    method = "POST",
+    signal?: AbortSignal,
+  ): Promise<T> {
+    const epoch = scope,
+      abort = new AbortController();
+    requests.add(abort);
+    try {
+      const result = await networkRequest(
+        path,
+        schema,
+        body,
+        method,
+        signal ? AbortSignal.any([signal, abort.signal]) : abort.signal,
+      );
+      if (epoch !== scope)
+        throw new DOMException("Stale session response", "AbortError");
+      return result;
+    } finally {
+      requests.delete(abort);
+    }
+  }
+  const invalidate = () => {
+    scope++;
+    requests.forEach((request) => request.abort());
+    requests.clear();
+  };
   return createStore<{
     session: Session | null;
     turn: Turn | null;
@@ -72,11 +117,30 @@ export function createSessionStore() {
     board: typeof board;
     metrics: PipelineMetrics;
     prefetch: (index: number, signal: AbortSignal) => Promise<void>;
+    phase: SessionState;
+    capturing: boolean;
+    registerPlayback: (playback: PlaybackController) => () => void;
+    playback: () => PlaybackSnapshot;
+    reportPlayback: (state: PlaybackState) => void;
+    interrupt: (listening?: boolean) => Promise<void>;
+    beginListening: () => Promise<boolean>;
+    finishListening: (failed?: boolean) => void;
+    resume: () => Promise<void>;
   }>()((set, get) => {
+    const phaseFor = (session: Session): SessionState =>
+      get().capturing
+        ? "LISTENING"
+        : session.state === "LISTENING"
+          ? captureFailed
+            ? "ERROR"
+            : session.resumeAvailable
+              ? "INTERRUPTED"
+              : "IDLE"
+          : session.state;
     const accept = (session: Session) => {
       if (!board.getState().restore(JSON.stringify(session.board)))
         throw new Error("Invalid board snapshot.");
-      set({ session });
+      set({ session, phase: phaseFor(session) });
     };
     const observeTurn = (turn: Turn) => {
       for (const timing of turn.timings) {
@@ -93,15 +157,22 @@ export function createSessionStore() {
       if (!board.getState().restore(JSON.stringify(value.session.board)))
         throw new Error("Invalid board snapshot.");
       observeTurn(value.turn);
-      set({ session: value.session, turn: value.turn });
+      set({
+        session: value.session,
+        turn: value.turn,
+        phase: phaseFor(value.session),
+      });
     };
     const mutate = async (action: () => Promise<void>) => {
       if (get().busy) return;
+      const operationScope = scope;
       set({ busy: true, error: null });
       try {
         await action();
+        if (operationScope !== scope) return;
         set({ retry: null });
       } catch (error) {
+        if (operationScope !== scope) return;
         if (
           error instanceof ApiError &&
           [404, 409, 422].includes(error.status)
@@ -127,15 +198,16 @@ export function createSessionStore() {
               /* Keep the last known board; starting a fresh session remains available. */
             }
           }
-          set({ error: error.message, retry: null });
+          set({ error: error.message, retry: null, phase: "ERROR" });
           return;
         }
         set({
+          phase: "ERROR",
           error: error instanceof Error ? error.message : "Request failed.",
           retry: () => mutate(action),
         });
       } finally {
-        set({ busy: false });
+        if (operationScope === scope) set({ busy: false });
       }
     };
     return {
@@ -146,8 +218,180 @@ export function createSessionStore() {
       retry: null,
       board,
       metrics,
+      phase: "IDLE",
+      capturing: false,
+      registerPlayback: (playback) => {
+        controller = playback;
+        return () => {
+          if (controller === playback) controller = undefined;
+        };
+      },
+      playback: () => {
+        const current = controller?.snapshot() ?? {
+          cursor: null,
+          completedActionIds: [],
+          pendingActionIds: [],
+        };
+        return {
+          ...current,
+          completedActionIds: [
+            ...new Set([
+              ...(board
+                .getState()
+                .document.appliedCommands.map((command) => command.commandId) ??
+                []),
+              ...current.completedActionIds,
+            ]),
+          ],
+        };
+      },
+      reportPlayback: (state) => {
+        if (get().capturing || interruption) return;
+        if (state === "error") set({ phase: "ERROR" });
+        else if (
+          get().session?.activeTurnId &&
+          state === "playing" &&
+          ["THINKING", "TEACHING"].includes(get().phase)
+        )
+          set({ phase: transition(get().phase, "teach") });
+        else if (
+          get().session?.activeTurnId &&
+          ["loading", "waiting"].includes(state)
+        )
+          set({ phase: "THINKING" });
+      },
+      interrupt: (listening = false) => {
+        if (interruption) return interruption;
+        const s = get().session;
+        if (!s) return Promise.resolve();
+        const cursor = controller?.interrupt() ?? null;
+        const pendingRequestId = pendingQuestionRequestId;
+        if (!s.activeTurnId && !pendingRequestId) {
+          set({ phase: "INTERRUPTED" });
+          return Promise.resolve();
+        }
+        const body = interruptSchema.parse({
+          requestId: crypto.randomUUID(),
+          baseRevision: s.boardRevision,
+          turnId: s.activeTurnId,
+          epoch: get().turn?.epoch ?? s.epoch,
+          cursor,
+          listening,
+          ...(pendingRequestId ? { pendingRequestId } : {}),
+        });
+        invalidate();
+        pendingQuestionRequestId = undefined;
+        set({
+          turn: null,
+          busy: true,
+          error: null,
+          retry: null,
+          phase: "INTERRUPTED",
+        });
+        const operationScope = scope;
+        const reconcile = async () => {
+          set({ busy: true, error: null });
+          try {
+            const canonical = await request(
+              `/sessions/${s.id}/interrupt`,
+              sessionSchema,
+              body,
+            );
+            if (operationScope !== scope) return;
+            accept(canonical);
+            set({ turn: null, retry: null });
+          } catch (error) {
+            if (operationScope !== scope) return;
+            set({
+              error:
+                error instanceof Error
+                  ? error.message
+                  : "Interruption reconciliation failed.",
+              phase: "ERROR",
+              retry: () => launch(),
+            });
+            throw error;
+          } finally {
+            if (operationScope === scope) set({ busy: false });
+          }
+        };
+        const launch = (): Promise<void> => {
+          if (interruption) return interruption;
+          const running = reconcile().finally(() => {
+            if (interruption === running) interruption = undefined;
+          });
+          interruption = running;
+          return running;
+        };
+        return launch();
+      },
+      beginListening: async () => {
+        captureFailed = false;
+        const contextual = !!(
+          get().session?.activeTurnId ||
+          pendingQuestionRequestId ||
+          interruption ||
+          get().session?.resumeAvailable
+        );
+        const gate = pendingQuestionRequestId
+          ? get().interrupt(true)
+          : get().retry
+            ? get().retry!()
+            : contextual
+              ? get().interrupt(true)
+              : Promise.resolve();
+        set({ capturing: true, phase: "LISTENING" });
+        await gate;
+        return contextual;
+      },
+      finishListening: (failed = false) => {
+        captureFailed = failed;
+        set({
+          capturing: false,
+          phase: failed
+            ? "ERROR"
+            : interruption || get().session?.resumeAvailable
+              ? "INTERRUPTED"
+              : get().session?.state === "LISTENING"
+                ? "IDLE"
+                : (get().session?.state ?? "IDLE"),
+        });
+      },
+      resume: async () => {
+        if (get().session?.activeTurnId || pendingQuestionRequestId)
+          await get().interrupt();
+        const s = get().session;
+        if (!s?.resumeAvailable || get().busy || get().retry) return;
+        const body = resumeSchema.parse({
+          requestId: crypto.randomUUID(),
+          baseRevision: s.boardRevision,
+          epoch: s.epoch,
+        });
+        set({ phase: "THINKING" });
+        metrics.beginTurn();
+        await mutate(async () =>
+          acceptLesson(
+            await request(`/sessions/${s.id}/resume`, lessonStateSchema, body),
+          ),
+        );
+      },
       start: async (p) => {
-        if (get().retry) return;
+        if (
+          get().session?.activeTurnId ||
+          pendingQuestionRequestId ||
+          interruption
+        ) {
+          try {
+            await get().interrupt();
+          } catch {
+            /* Explicit fresh session may discard uncertain old context. */
+          }
+        }
+        controller?.stop();
+        captureFailed = false;
+        invalidate();
+        pendingQuestionRequestId = undefined;
+        set({ busy: false, retry: null, capturing: false, phase: "IDLE" });
         const body = { ...p, requestId: crypto.randomUUID() };
         await mutate(async () => {
           accept(await request("/sessions", sessionSchema, body));
@@ -157,6 +401,8 @@ export function createSessionStore() {
         });
       },
       ask: async (question, options = {}) => {
+        if (get().busy || get().retry) return;
+        if (get().session?.activeTurnId) await get().interrupt();
         const s = get().session;
         if (!s || s.activeTurnId || get().retry) return;
         const body = {
@@ -166,6 +412,9 @@ export function createSessionStore() {
           baseRevision: s.boardRevision,
         };
         metrics.beginTurn();
+        pendingQuestionRequestId = body.requestId;
+        captureFailed = false;
+        set({ phase: "THINKING" });
         await mutate(async () => {
           acceptLesson(
             await metrics.measure("question_http", () =>
@@ -176,6 +425,7 @@ export function createSessionStore() {
               ),
             ),
           );
+          pendingQuestionRequestId = undefined;
         });
       },
       deliver: async () => {

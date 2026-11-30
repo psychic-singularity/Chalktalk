@@ -22,6 +22,67 @@ from app.services.teaching import TeachingService
 from app.services.teaching_quality import validate_teaching
 
 
+@pytest.mark.parametrize(
+    ("reason", "expected"),
+    [
+        ("length", "hit its output limit"),
+        ("content_filter", "content filter"),
+        ("tool_calls", "tool call"),
+        ("error", "provider error"),
+        (None, "finish_reason=unknown"),
+        ("PRIVATE_PROVIDER_PAYLOAD", "finish_reason=unknown"),
+        ({"secret": "PRIVATE_PROVIDER_PAYLOAD"}, "finish_reason=unknown"),
+    ],
+)
+def test_incomplete_completion_reports_safe_reason_without_returning_content(reason, expected):
+    with pytest.raises(ProviderFailure) as error:
+        completion_text(
+            {
+                "choices": [{"finish_reason": reason, "message": {"content": "PRIVATE"}}],
+                "usage": {"completion_tokens": 8192},
+            }
+        )
+    message = str(error.value)
+    assert expected in message
+    assert "completion_tokens=8192" in message
+    assert "PRIVATE" not in message
+
+
+@pytest.mark.parametrize("tokens", [None, True, -1, 1.5, "PRIVATE", {}, 1_000_000_001])
+def test_incomplete_completion_omits_invalid_usage_metadata(tokens):
+    with pytest.raises(ProviderFailure) as error:
+        completion_text(
+            {
+                "choices": [{"finish_reason": "length", "message": {"content": "PRIVATE"}}],
+                "usage": {"completion_tokens": tokens},
+            }
+        )
+    assert "completion_tokens" not in str(error.value)
+    assert "PRIVATE" not in str(error.value)
+
+
+@pytest.mark.parametrize("choices", [None, {}, [], [None], [{}, {}]])
+def test_malformed_completion_envelopes_fail_explicitly(choices):
+    with pytest.raises(ProviderFailure, match="invalid completion envelope"):
+        completion_text({"choices": choices})
+
+
+def test_truncated_completion_does_not_retry_or_publish_partial_plan():
+    calls = []
+
+    def transport(payload):
+        calls.append(payload)
+        return completion_text(
+            {"choices": [{"finish_reason": "length", "message": {"content": "partial"}}]}
+        )
+
+    planner = OpenRouterPlanner(Settings(_env_file=None, openrouter_api_key="test"), transport)
+    with pytest.raises(ProviderFailure, match="finish_reason=length"):
+        planner.next({}, lambda plan: pytest.fail("Partial plan must not be validated"))
+    assert len(calls) == 1
+    assert calls[0]["max_tokens"] == 8192
+
+
 @pytest.mark.parametrize("repair", ["advance", "clarify", "fail"])
 def test_array_noop_repair_uses_committed_scene_and_preserves_state(repair):
     async def run():

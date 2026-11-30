@@ -6,9 +6,33 @@ import {
 } from "../board/schema";
 import { layoutMetadataSchema } from "../board/layout-schema";
 import { hasPhrase } from "../sync/narration";
+import { SESSION_STATES } from "./machine";
 
 const id = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/);
 const revision = z.number().int().nonnegative();
+const requestId = z
+  .string()
+  .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+export const interruptionCursorSchema = z.strictObject({
+  segmentIndex: z.number().int().min(0).max(7),
+  playbackId: id,
+  audioPositionSeconds: z.number().finite().min(0).max(60),
+  appliedOperationCount: z.number().int().min(0).max(30),
+});
+export const interruptSchema = z.strictObject({
+  requestId,
+  baseRevision: revision,
+  turnId: id.nullable(),
+  epoch: revision,
+  cursor: interruptionCursorSchema.nullable().default(null),
+  pendingRequestId: requestId.nullable().default(null),
+  listening: z.boolean().default(false),
+});
+export const resumeSchema = z.strictObject({
+  requestId,
+  baseRevision: revision,
+  epoch: revision,
+});
 const cp = (limit: number) =>
   z.string().refine((v) => Array.from(v).length <= limit);
 export const languageSchema = z.enum(["en", "hi", "hinglish"]);
@@ -138,7 +162,7 @@ export const turnSchema = z.strictObject({
   turnId: id,
   epoch: revision,
   mode: z.enum(["fixture", "live"]),
-  status: z.enum(["generating", "complete", "failed"]),
+  status: z.enum(["generating", "complete", "failed", "interrupted"]),
   segments: z.array(textSegmentSchema).max(8),
   acknowledgedIndex: z.number().int().min(-1).max(7),
   hasMore: z.boolean(),
@@ -165,6 +189,7 @@ export const turnSchema = z.strictObject({
   lesson: lessonSchema.nullable().default(null),
 });
 export const messageSchema = z.strictObject({
+  interrupted: z.boolean().default(false),
   sourceReferences: z.array(sourceReferenceSchema).max(5).default([]),
   id,
   role: z.enum(["student", "tutor"]),
@@ -184,6 +209,18 @@ export const conceptSchema = z.strictObject({
     .default("scripted_rubric"),
 });
 export const sessionSchema = preferencesSchema.extend({
+  state: z.enum(SESSION_STATES).default("IDLE"),
+  currentTurnId: id.nullable().default(null),
+  resumeAvailable: z.boolean().default(false),
+  interruption: z
+    .strictObject({
+      turnId: id,
+      segmentIndex: z.number().int().min(0).max(7).nullable().default(null),
+      audioPositionSeconds: z.number().finite().min(0).max(60).default(0),
+      appliedOperationCount: z.number().int().min(0).max(30).default(0),
+    })
+    .nullable()
+    .default(null),
   protocolVersion: z.literal("1.0").default("1.0"),
   id,
   epoch: revision,

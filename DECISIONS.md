@@ -1,8 +1,32 @@
 # Architectural decisions
 
+## D39 - Bounded media endpoint precision tolerance
+
+Date: 2026-11-30. Status: implemented for the user-observed playback rejection.
+
+Evidence: Brave decoded duration 12.863855 s versus original alignment and timeline end 12.864 s; a 0.145 ms excess triggered the previous 1 microsecond check. Accept up to 1 ms of endpoint excess, inclusively with machine-epsilon comparison precision, using one shared browser helper. This is a narrow precision policy supported by the observed clip, not a claim that MP3 always has a particular error margin. Keep finite/positive duration, the 60-second maximum and original-alignment fidelity checks. Reject larger excesses.
+
+Follow-up: a repeated generic rejection without new metadata does not justify expanding this bound. The browser now distinguishes invalid duration, over-limit duration and timing mismatch, showing numeric endpoints/excess for the latter. No audio/text/key logging or additional timing fallback. Capture the new error, and verify the serving frontend if the removed generic wording persists. The separate playback-validation metric remains deferred.
+
+Apply the same bound on actual ended; settle the timeline endpoint to finish accepted trailing commands/strokes. All ordinary dispatch, pause, seeking and interruption retain actual media time. Alternatives rejected: lifting all duration checks, a broad frame-sized/percentage tolerance, estimating or scaling timestamps, and changing only startup (which would still fail final delivery). No protocol/provider/backend/dependency changes. Regression proof uses the exact reported values and rejection/terminal-completion cases. Broader diagnostics/telemetry and live replay remain outside this fix. This supersedes the undiagnosed-error status in earlier handoffs for this measured case only.
+
+## D38 — Scoped audio cursors reconcile interrupted teaching prefixes
+
+Date: 2026-11-30. Status: implemented for the explicitly requested M5 push-to-talk/session/resume slice; controlled acceptance and live limits in PROGRESS and [sessions](docs/sessions.md).
+
+Retain the in-memory REST session and explicit local/server state machine. Before emitting scoped speech, validate the ready segment and expected board against server state; register original alignment/timeline metadata under playbackId. On microphone press, synchronously pause/sample/dispose browser playback, finish due-started strokes atomically and cancel future work before awaiting a server transaction. Reconcile only that registered operation prefix, safe visual bindings/layout and aligned heard text. Partial segments cannot commit their full check/learner update or become delivered prerequisite coverage. An already accepted whole-step acknowledgement remains canonical, with exact revision/turn proof rather than duplicate replay.
+
+Use request IDs plus turn IDs/epochs/revisions, tombstones for unknown in-flight question requests, cancellable HTTP/TTS and stale publication fences. Retain generation capacity until an uncancellable synchronous worker actually exits. Retry uncertain reconciliation using the original cursor/body/key and coalesce concurrent retries. Keep capture independent of the server round trip; submit an interruption transcript only after reconciliation. Ordinary idle STT remains reviewable/manual. Actual capture/playing state is browser-owned; canonical topic/history/board/preferences remain server-owned. Do not remount recording solely because busy/turn epoch changes.
+
+Resume explicitly creates a fresh turn against the preserved scene and saved original question/lesson, allowing focused doubt answers and continuation/replanning without restarting canceled audio or drawing IDs. Nested doubts retain the original resume context. Keep planned topic metadata even when interruption beats the first ready segment; it does not establish delivered learning coverage. The authored TCP fixture demonstrates ACK-driven idealized slow-start growth and original-curve reuse. Server-registered tokens bind timing to a plan; they are not authentication credentials and cannot prove physical audibility.
+
+Alternatives rejected: losing/clearing the board, committing an entire unheard step, saving fractional SVG geometry, replaying old audio, trusting arbitrary client snapshots/unregistered timing, counting tutor output as learner evidence, blocking microphone capture on the network, adding VAD/WebSockets/database infrastructure, or silently changing providers. Atomic finish of a partly drawn due operation is a visible tradeoff that preserves the existing reducer grammar and ID/revision semantics. Refresh/durable recovery and live physical-device quality remain outside verified acceptance; the prior generic media-metadata error is not repaired by this task. Contracts are additive (`interrupt.v1`, `resume.v1`, scoped synthesis IDs, session state/position, interrupted turn/message metadata); teaching/drawing version remains 1.0. No dependencies, configured model, secrets, billing or deployment changes.
+
 ## D37 — One-ahead preparation and measured REST responsiveness
 
 Date: 2026-11-30. Status: implemented for the explicitly requested pipeline optimization; controlled before/after measurements and regression evidence in PROGRESS and [pipeline performance](docs/pipeline-performance.md).
+
+Continuation review, 2026-11-30 (documentation only): the user reports good operation, but a screenshot also shows a generic browser metadata rejection. Successful TTS-request counters do not measure decoded-audio/playback acceptance; the rejected condition and clip metadata were not captured. Do not interpret prior 402/404 provider probes as a current universal blocker, or infer a duration/padding cause from the wording. Cause-specific numeric diagnostics, a playback-validation error counter and any validated correction remain proposed next work, not delivered features. Retain the existing 60-second/alignment bounds and original-vs-normalized distinction until evidence supports a narrow policy change. Current configuration presence and user feedback do not replace systematic live quality/performance evidence. No new protocol, dependency, provider or implementation decision is made by this handoff.
 
 Begin speech from the first validated short segment, with auto-speech enabled for new lessons and an explicit text-only option. On actual playing, request only the next teaching segment and synthesize it during current playback. Retain one current and one queued speech item. A prepared successor cannot play or draw until current ended and canonical delivery succeeds. Keep failures of speculative work separate from useful current speech; no hidden provider retries. Preserve existing short segment/operation/turn bounds rather than split validated plans or request full lessons upfront.
 
@@ -26,7 +50,7 @@ Keep server history and committed board authoritative through the existing ended
 
 Alternatives rejected: guessed text-length timing, independent CSS animation clocks, using normalized speech as original text without a span map, reordering dependency-bearing commands by timestamp, changing the drawing grammar, silently retrying paid synthesis, or prematurely implementing M5 state transactions. A conservative error/text fallback preserves timing and spending provenance. Changes to cue acceptance (NFKD/casefold/punctuation matching) are shared in Python/TypeScript; teaching protocol version remains 1.0. Affected contracts: synthesis-request.v1, synthesis.v1 and new timeline.v1; canonical drawing/session/turn fields are unchanged.
 
-Updated: 2026-11-28. **Accepted** means a user requirement; **proposed** is the default design to implement and validate; **implemented** has milestone evidence in `PROGRESS.md`; **open** requires evidence/selection. The earlier Node/Canvas/whole-lesson proposal is superseded by this specification. Provider integrations remain unverified.
+Updated: 2026-11-28. **Accepted** means a user requirement; **proposed** is the default design to implement and validate; **implemented** has milestone evidence in `PROGRESS.md`; **open** requires evidence/selection. The earlier Node/Canvas/whole-lesson proposal is superseded by this specification. D01-D35 below preserve dated decision history: implementation-status wording is historical where superseded by D36/D37 and the authoritative PROGRESS handoff. Provider evidence must be assessed per provider/model and test scope, not from old blanket status labels.
 
 ## D01 — Required stack
 
@@ -265,6 +289,8 @@ Evaluate through actual session generation and delivery using eight safe authore
 Affected contracts: additive TeachingStep/TeachingFocus plus completed-segment coverage fields in SegmentPlan, TeachingContext and matching Zod/versioned exports. See `docs/teaching-evaluation.md` and PROGRESS for actual results. No dependency, fine-tuning, multi-agent architecture, TTS/timeline scheduler or infrastructure was introduced.
 
 ## D25 - User-selected OpenRouter Nemotron teaching transport
+
+Completion diagnostics follow-up (2026-11-30): reject all non-stop completions as before, but distinguish length, content_filter, tool_calls and error using allowlisted reason names. Missing/unrecognized reasons and malformed choice/message envelopes receive explicit safe failures. Include only a valid bounded integer completion-token count when supplied, never arbitrary upstream text/native metadata. A generic "truncated" message is insufficient evidence to raise budgets or introduce retries. The short-answer BFS report has no retained finish metadata, so its exact cause remains open. Request limits, model/reasoning settings, retry budget and public schemas are unchanged; tests prove a rejected partial completion makes exactly one transport call. See current PROGRESS and the [official response contract](https://openrouter.ai/docs/api/reference/overview).
 
 Date: 2026-11-29. Status: accepted and implemented for the user's explicit request to use Nemotron 3.5 Lightning with an existing root `.env` OpenRouter key.
 
