@@ -1,5 +1,13 @@
 # Lightweight diagram layout
 
+## Current classroom/compiler polish (D40)
+
+The classroom is board-first on desktop and stacked on mobile. Semantic node labels center within validated boxes. Explicit array_cell labels in compact `index: value [pointer]` form show pointer/value/index rows; long or unknown content uses existing wrapping. Classification uses semantic container relationships, not topic keywords. Fit diagram changes only the camera with padding/max 2x, never coordinates; no automatic camera move occurs during narration. Screen-transform-based pan supports letterboxing. Existing media-clock strokes and interruption behavior remain authoritative.
+
+Backend VisualCompiler retains strict explicit slots, while automatic array cells prefer equal-size horizontal rows. New semantic graphs use centered half-column offsets in an internal placement plan, validated before publication. Supporting annotations prefer a lower band before a 16px actual-dimension free-space search and reserve wrapped capacity. Later steps preserve IDs/geometry. Computed current nodes are indigo and processed nodes green. Existing edge routing remains. No temporary-object lifecycle exists, so nothing is auto-deleted; an exhausted board fails transactionally. Raw commands retain explicit positions. Older M1 helper descriptions below remain valid for those helpers.
+
+Acceptance: from `apps/api`, run `python -m tests.test_visual_polish` to export authored snapshots into ignored `.cache`; against the isolated fixture API/frontend, enable `POLISH_E2E=1` and run `npx playwright test tests/e2e/polish.spec.ts --workers=1`. Every array/BFS/DFS stage is checked for SVG glyph clipping and overlap diagnostics, plus desktop/mobile layout. Current commands/results are in PROGRESS. These snapshots do not establish live generation or speech quality.
+
 This is an M1 whiteboard extension, not an automatic graph solver. It uses existing drawing commands and no new dependencies. The development playground includes **Layout · Flowchart**, **Binary tree**, **Array**, **Geometric figure** and **Neural network**. Select one to see its generated commands and diagram. “Show layout bounds” displays object boxes in pink and group boxes in blue; “Layout diagnostics” separates errors from declared intentional overlaps.
 
 ## Modules and use

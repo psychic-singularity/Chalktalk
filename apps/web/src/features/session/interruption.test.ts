@@ -141,6 +141,48 @@ it("stops synchronously and coalesces rapid mic interruptions until canonical re
   expect(s.store.getState().busy).toBe(false);
 });
 
+it("coalesces concurrent submissions during interruption without replacing the accepted request ID", async () => {
+  const s = setup();
+  let reconcile!: (response: Response) => void;
+  const fetcher = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+    (url, init) => {
+      if (url.endsWith("/interrupt")) {
+        if (fetcher.mock.calls.length === 1)
+          return new Promise((complete) => {
+            reconcile = complete;
+          });
+        return Promise.resolve(Response.json({ ...s.interrupted, epoch: 3 }));
+      }
+      if (url.endsWith("/lesson-turns"))
+        return new Promise((_complete, reject) => {
+          init.signal?.addEventListener(
+            "abort",
+            () => reject(new DOMException("Aborted", "AbortError")),
+            { once: true },
+          );
+        });
+      throw Error("Unexpected request");
+    },
+  );
+  vi.stubGlobal("fetch", fetcher);
+  const first = s.store
+    .getState()
+    .ask("Why is a BFS node not processed twice?", { intent: "question" });
+  const duplicate = s.store
+    .getState()
+    .ask("Why is a BFS node not processed twice?", { intent: "question" });
+  reconcile(Response.json(s.interrupted));
+  await vi.waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2));
+  const accepted = JSON.parse(fetcher.mock.calls[1][1].body as string);
+  await s.store.getState().beginListening();
+  const interrupted = JSON.parse(fetcher.mock.calls[2][1].body as string);
+  expect(interrupted.pendingRequestId).toBe(accepted.requestId);
+  await Promise.all([first, duplicate]);
+  expect(
+    fetcher.mock.calls.filter(([url]) => url.endsWith("/lesson-turns")),
+  ).toHaveLength(1);
+});
+
 it("tombstones an unknown in-flight question and ignores its late response even if fetch ignores abort", async () => {
   const s = setup(false);
   let oldResolve!: (response: Response) => void;
@@ -261,6 +303,41 @@ it("resumes under a fresh turn while retaining the canonical board and original 
   await s.store.getState().resume();
   expect(s.store.getState().turn?.turnId).toBe("resumed-turn");
   expect(s.store.getState().session?.board).toEqual(s.session.board);
+});
+
+it("interrupts a pending automatic resume and discards its late response", async () => {
+  const s = setup();
+  s.store.setState({ session: s.interrupted, turn: null });
+  let completeResume!: (response: Response) => void;
+  const fetcher = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+    (url) => {
+      if (url.endsWith("/resume"))
+        return new Promise((complete) => {
+          completeResume = complete;
+        });
+      return Promise.resolve(Response.json({ ...s.interrupted, epoch: 3 }));
+    },
+  );
+  vi.stubGlobal("fetch", fetcher);
+  const resume = s.store.getState().resume();
+  await s.store.getState().resume();
+  expect(fetcher).toHaveBeenCalledOnce();
+  const accepted = JSON.parse(fetcher.mock.calls[0][1].body as string);
+  await s.store.getState().beginListening();
+  expect(fetcher.mock.calls[0][1].signal?.aborted).toBe(true);
+  expect(
+    JSON.parse(fetcher.mock.calls[1][1].body as string).pendingRequestId,
+  ).toBe(accepted.requestId);
+  completeResume(
+    Response.json({
+      session: { ...s.interrupted, epoch: 3, activeTurnId: s.turn.turnId },
+      turn: { ...s.turn, epoch: 3 },
+    }),
+  );
+  await resume;
+  expect(s.store.getState().turn).toBeNull();
+  expect(s.store.getState().session?.activeTurnId).toBeNull();
+  expect(s.store.getState().capturing).toBe(true);
 });
 
 it("coalesces repeated reconciliation retries before permitting a new turn", async () => {

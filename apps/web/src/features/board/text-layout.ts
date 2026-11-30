@@ -1,4 +1,17 @@
 /** Matches the renderer's deterministic wrapping; boxes remain the clipping authority. */
+export function parseArrayLabel(text: string) {
+  const match = /^(\d{1,3})\s*:\s*([^\[\]\n]+?)(?:\s*\[([^\]\n]+)\])?$/.exec(
+    text,
+  );
+  if (
+    !match ||
+    Array.from(match[2].trim()).length > 6 ||
+    Array.from(match[3] ?? "").length > 12
+  )
+    return null;
+  return { index: match[1], value: match[2].trim(), pointers: match[3] ?? "" };
+}
+
 export function wrapText(
   text: string,
   width: number,

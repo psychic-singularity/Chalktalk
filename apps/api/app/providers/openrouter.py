@@ -3,6 +3,7 @@
 import json
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 from app.board.reducer import CREATE_TYPES
 from app.providers.teaching import (
@@ -14,17 +15,19 @@ from app.providers.teaching import (
 from app.schemas.semantic_graph import SemanticGraph
 from app.schemas.visual_actions import visual_actions_adapter
 from app.services.semantic_graph import graph_strategy
-from app.services.teaching_quality import available_concepts
+from app.services.teaching_diagnostics import request_trace, trace_event
+from app.services.teaching_quality import available_concepts, is_contextual_doubt
 from app.services.visual_compiler import PreparedSegment, compile_actions, remap_bindings
 
 VISUAL_TEACHING_POLICY = """You are ChalkTalk, an interactive teacher. Return only the next
+short teaching segment as JSON.
 When summary.interruptedLesson is present, current board/history are the actual applied
 prefix; cancelled remainder is not delivered teaching or learner evidence. Unless
 summary.resumingLesson is true, give a focused answer to the current doubt, reuse existing
 keys/IDs and finish. When resumingLesson is true, continue or replan the original lesson
 from the retained board and heard history without restarting its diagram.
-short teaching segment as JSON: one concrete conceptual/drawing advance, 1-3 conversational
-sentences, normally 4-12 seconds of speech. Return the first useful segment without drafting
+Make one concrete conceptual/drawing advance in 1-3 conversational sentences, normally
+4-12 seconds of speech. Return the first useful segment without drafting
 the entire lesson upfront. Introduce prerequisites before dependent concepts. Use
 teachingFocus when provided; otherwise choose a prerequisite-free first concept. Reuse
 introducedConceptIds as delivered coverage, never evidence of student mastery.
@@ -156,7 +159,7 @@ FORMAT_EXAMPLE = {
 }
 
 
-def compile_visual_batch(raw):
+def compile_visual_batch(raw, *, contextual_doubt=False):
     """Compile one model-declared visual batch; canonical validation still runs afterward."""
     try:
         plan = json.loads(raw)
@@ -170,6 +173,7 @@ def compile_visual_batch(raw):
     purpose = teaching.get("visualPurpose") if isinstance(teaching, dict) else None
     if (
         isinstance(operations, list)
+        and (operations or not contextual_doubt)
         and isinstance(narration, str)
         and isinstance(purpose, str)
         and purpose.strip()
@@ -271,7 +275,32 @@ class OpenRouterPlanner(BoundedPlanner):
             ) from None
         if len(raw) > 262144:
             raise ProviderFailure("OpenRouter response exceeded the 256 KiB limit.")
-        return completion_text(json.loads(raw))
+        body = json.loads(raw)
+        if self.settings.teaching_diagnostics:
+            choices = body.get("choices")
+            reason = (
+                choices[0].get("finish_reason")
+                if isinstance(choices, list) and len(choices) == 1 and isinstance(choices[0], dict)
+                else None
+            )
+            safe_reason = (
+                reason
+                if isinstance(reason, str)
+                and reason in {"stop", "length", "content_filter", "tool_calls", "error"}
+                else "unknown"
+            )
+            usage = body.get("usage")
+            tokens = usage.get("completion_tokens") if isinstance(usage, dict) else None
+            trace_event(
+                self.settings,
+                "llm_response",
+                **(request_trace.get() or {}),
+                finish_reason=safe_reason,
+                completion_tokens=tokens
+                if type(tokens) is int and 0 <= tokens <= 1_000_000_000
+                else None,
+            )
+        return completion_text(body)
 
     def _next(self, context, validate, *, board=None):
         if (
@@ -402,7 +431,10 @@ class OpenRouterPlanner(BoundedPlanner):
             ]
         semantic = context.get("summary", {}).get("semanticGraph")
         strategy = graph_strategy(context)
-        graph_mode = bool(semantic or strategy)
+        focused_doubt = is_contextual_doubt(context)
+        graph_mode = bool(semantic or strategy) and not focused_doubt
+        if focused_doubt:
+            schema["properties"]["narration"]["maxLength"] = 600
         if graph_mode:
             graph_schema = SemanticGraph.model_json_schema()
             schema["$defs"].update(graph_schema.pop("$defs", {}))
@@ -447,16 +479,30 @@ class OpenRouterPlanner(BoundedPlanner):
         schema = provider_schema(schema)
         rejected = None
         compiled_bindings = {}
+        attempt = 0
 
         def transport(request):
-            nonlocal rejected
-            rejected = self.transport(request)
-            return rejected
+            nonlocal rejected, attempt
+            attempt += 1
+            identities = {
+                "turn_id": context.get("turnId"),
+                "question_id": context.get("studentMessageId"),
+                "segment_index": context.get("segmentIndex"),
+                "attempt": attempt,
+                "provider_request_id": str(uuid4()),
+            }
+            token = request_trace.set(identities)
+            trace_event(self.settings, "llm_request", **identities)
+            try:
+                rejected = self.transport(request)
+                return rejected
+            finally:
+                request_trace.reset(token)
 
         def compile_output(raw):
             nonlocal compiled_bindings
             compiled, compiled_bindings = compile_actions(raw, context, board=board)
-            return compile_visual_batch(compiled)
+            return compile_visual_batch(compiled, contextual_doubt=focused_doubt)
 
         def validate_output(plan):
             prepared = validate(plan)
@@ -613,6 +659,21 @@ class OpenRouterPlanner(BoundedPlanner):
                     "When answering a check, graph stays null and learnerUpdate is REQUIRED "
                     "with the current studentMessageId and literal evidenceQuote. Give feedback "
                     "without redrawing the scene. Omit lesson or copy it unchanged."
+                )
+            if focused_doubt:
+                request["messages"][0]["content"] += (
+                    "\nCONTEXTUAL DOUBT, not automatic lesson traversal. "
+                    "Answer the current question directly using the preserved board and heard "
+                    "history as reference. Do not repeat or prepend previous narration or its "
+                    "visualPurpose. Do not advance a graph frame or restart the lesson. "
+                    "For a verbal explanation emit visualActions=[] and teaching=null; up to "
+                    "600 code points of complete spoken sentences are available. For an actual "
+                    "visual change keep purpose plus narration within 600 code points total. "
+                    "Default to continuation=complete when the doubt is answered, then wait for "
+                    "the student or explicit Resume lesson. If more explanation is needed, "
+                    "continue with a different, non-repetitive segment; do not repeat its opening. "
+                    "End every segment with complete sentences. "
+                    "Do not emit graph or traverse_graph."
                 )
             if rejected is not None:
                 original, feedback = prompt.rsplit("\nRepair JSON:\n", 1)

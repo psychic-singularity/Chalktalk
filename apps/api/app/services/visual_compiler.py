@@ -13,7 +13,7 @@ from app.schemas.visual_actions import Connect, Highlight, TraverseGraph, Visual
 from app.services.connector_routing import route_orthogonal, segment_hits_box
 from app.services.graph_facts import traversal
 from app.services.teaching_diagnostics import commands as diagnostic_commands
-from app.services.teaching_quality import TeachingValidationError
+from app.services.teaching_quality import TeachingValidationError, is_contextual_doubt
 from app.services.text_layout import text_height
 
 
@@ -111,10 +111,11 @@ def catalog(board, bindings):
 
 
 class VisualCompiler:
-    def __init__(self, board, bindings, lesson_id):
+    def __init__(self, board, bindings, lesson_id, *, node_positions=None):
         self.board = BoardDocument.model_validate(deepcopy(board)).model_dump(exclude_unset=True)
         self.bindings = dict(bindings)
         self.lesson_id = lesson_id
+        self.node_positions = node_positions or {}
         self.operations, self.delta = [], {}
         self.layout = {"groups": [], "labels": [], "connectors": [], "allowedOverlaps": []}
 
@@ -176,16 +177,40 @@ class VisualCompiler:
                     return False
         return True
 
-    def place(self, width, height, placement=None, *, node=False):
+    def place(
+        self,
+        width,
+        height,
+        placement=None,
+        *,
+        node=False,
+        preferred=None,
+        annotation=False,
+        array=False,
+    ):
+        if preferred is not None:
+            if self.available((*preferred, width, height)):
+                return preferred
+            failure(
+                "visual_layout_full",
+                "The planned diagram region is occupied; existing objects stay fixed.",
+            )
         if placement:
             candidates = [(24 + 224 * placement.column, 24 + 128 * placement.row)]
         else:
-            candidates = [(x, y) for y in range(24, 777, 32) for x in range(24, 1177, 32)]
+            candidates = [(x, y) for y in range(104, 777, 16) for x in range(24, 1177, 16)]
+            if annotation:
+                # Prefer a separate supporting band; fall back to all actual free space.
+                candidates = [(x, y) for y in (616, 696, 536) for x in (48, 456, 864)] + candidates
             if node:
                 # A small spread avoids making every initial connection pass through a row.
                 candidates = [
                     (24 + 224 * column, 24 + 128 * row)
                     for row, column in ((0, 0), (1, 1), (1, 0), (0, 1))
+                ] + candidates
+            if array:
+                candidates = [
+                    (24 + 224 * column, 152 + 128 * row) for row in range(5) for column in range(5)
                 ] + candidates
         for x, y in candidates:
             if self.available((x, y, width, height)):
@@ -290,7 +315,14 @@ class VisualCompiler:
                         {"type": "update_object", "objectId": binding.ids[0], "semantic": semantic}
                     )
             else:
-                x, y = self.place(180, 96, action.placement, node=True)
+                x, y = self.place(
+                    180,
+                    96,
+                    action.placement,
+                    node=True,
+                    preferred=self.node_positions.get(action.key),
+                    array=action.role == "array_cell",
+                )
                 if shape == "box":
                     primary = {"kind": "rectangle", "x": x, "y": y, "width": 180, "height": 96}
                 elif shape == "circle":
@@ -340,7 +372,10 @@ class VisualCompiler:
                 self.update(binding.ids[0], data)
             else:
                 width, height = (360, 220) if kind == "plot" else (400, 72)
-                x, y = self.place(width, height)
+                if kind == "text":
+                    # Reserve enough wrapped height for any valid future 64-character update.
+                    height = text_height("x" * 64, width, 20)
+                x, y = self.place(width, height, annotation=kind != "plot")
                 data.update(x=x, y=y, width=width, height=height)
                 if kind != "plot":
                     data["fontSize"] = 20
@@ -574,7 +609,8 @@ class VisualCompiler:
                 identity = binding.ids[index]
                 self.update(identity, {**self.objects()[identity]["data"], "text": text})
             else:
-                x, y = self.place(400, 72)
+                height = text_height("x" * 64, 400, 20)
+                x, y = self.place(400, height, annotation=True)
                 identity = self.create(
                     "write_text",
                     {
@@ -582,7 +618,7 @@ class VisualCompiler:
                         "x": x,
                         "y": y,
                         "width": 400,
-                        "height": 72,
+                        "height": height,
                         "fontSize": 20,
                         "text": text,
                     },
@@ -592,6 +628,19 @@ class VisualCompiler:
         self.bindings[action.key] = self.delta[action.key] = VisualBinding(
             "traversal", tuple(ids), computation=facts
         )
+        for key in facts["visited"] + facts["frontier"]:
+            identity = self.resolve(key).ids[0]
+            obj = self.objects()[identity]
+            color = (
+                "blue" if key == facts["current"] else "green" if key in facts["visited"] else "ink"
+            )
+            style = {
+                **obj["style"],
+                "stroke": color,
+                "fill": color if key in facts["visited"] else "none",
+            }
+            if style != obj["style"]:
+                self.emit({"type": "update_object", "objectId": identity, "style": style})
         for key, value in self.bindings.items():
             if value.kind == "node" and key != facts["current"]:
                 self.emit({"type": "highlight_object", "objectId": value.ids[0], "active": False})
@@ -657,6 +706,22 @@ def compile_actions(raw, context, *, board=None):
         board if board is not None else context["board"], bindings, context["lesson"]["lessonId"]
     )
     actions = data.pop("visualActions")
+    if is_contextual_doubt(context) and (
+        "graph" in data
+        or (
+            isinstance(actions, list)
+            and any(
+                action.get("action") == "traverse_graph"
+                for action in actions
+                if isinstance(action, dict)
+            )
+        )
+    ):
+        failure(
+            "doubt_advances_lesson",
+            "Answer the doubt without advancing traversal. Omit graph "
+            "and traverse_graph; use existing objects or a verbal explanation.",
+        )
     if "graph" in data:
         from app.services.semantic_graph import compile_graph
 

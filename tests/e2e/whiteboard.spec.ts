@@ -95,7 +95,7 @@ test.describe("whiteboard development playground", () => {
     }
     await expect(page.locator('[data-object-kind="circle"]')).toHaveCount(8);
     await expect(page.locator('[data-object-kind="arrow"]')).toHaveCount(8);
-    await expect(page.locator('[data-object-kind="line"]')).toHaveCount(8);
+    await expect(page.locator('[data-object-kind="line"]')).toHaveCount(9);
     await page
       .getByLabel("Interactive whiteboard")
       .screenshot({ path: ".cache/routed-graph.png" });

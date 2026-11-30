@@ -143,7 +143,7 @@ export class VoiceRecorder {
         );
       };
       recorder.onstop = async () => {
-        if (epoch !== this.epoch) return;
+        if (epoch !== this.epoch || this.recorder !== recorder) return;
         this.recorder = undefined;
         this.release();
         this.set("processing");

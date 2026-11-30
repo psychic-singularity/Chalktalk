@@ -134,6 +134,7 @@ async function beginHold(page: Page) {
   await talk.focus();
   const interrupt = page.waitForResponse(
     (r) => /\/interrupt$/.test(r.url()) && r.request().method() === "POST",
+    { timeout: 10000 },
   );
   await page.keyboard.down("Space");
   await expect(
@@ -186,7 +187,10 @@ test("TCP tutor accepts a mid-stroke doubt, preserves objects, and resumes its o
       ),
     )
     .toBe(1);
-  await expect(page.getByLabel("Session state")).toContainText("TEACHING");
+  await expect(page.getByLabel("Session state")).toHaveAttribute(
+    "data-session-state",
+    "TEACHING",
+  );
   await expect
     .poll(() => page.locator("[data-object-id]").count())
     .toBeGreaterThan(0);
@@ -209,7 +213,10 @@ test("TCP tutor accepts a mid-stroke doubt, preserves objects, and resumes its o
     .then((response) => response.json());
   const unheardNarration = oldManifest.segments[0].narration;
   const interrupted = await beginHold(page);
-  await expect(page.getByLabel("Session state")).toContainText("LISTENING");
+  await expect(page.getByLabel("Session state")).toHaveAttribute(
+    "data-session-state",
+    "LISTENING",
+  );
   expect(interrupted.epoch).toBeGreaterThan(original.epoch);
   expect(interrupted.activeTurnId).toBeNull();
   expect(interrupted.resumeAvailable).toBe(true);
@@ -277,6 +284,10 @@ test("TCP tutor accepts a mid-stroke doubt, preserves objects, and resumes its o
     )
     .toBe(3);
   await finishCurrentClip(page);
+  await page
+    .locator("summary")
+    .filter({ hasText: /^Session settings$/ })
+    .click();
   await expect(
     page.getByRole("button", { name: "Save preferences", exact: true }),
   ).toBeEnabled();
@@ -288,6 +299,112 @@ test("TCP tutor accepts a mid-stroke doubt, preserves objects, and resumes its o
     final.messages.some((message) => /acknowledg|ACK/i.test(message.text)),
   ).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test("duplicate capture callbacks submit once; later voice/text doubts and resume remain independent", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => {
+    const start = MediaRecorder.prototype.start;
+    MediaRecorder.prototype.start = function (timeslice?: number) {
+      const stopped = this.onstop;
+      if (stopped)
+        this.onstop = function (event) {
+          stopped.call(this, event);
+          stopped.call(this, event);
+        };
+      return start.call(this, timeslice);
+    };
+  });
+  let transcriptions = 0;
+  const questions: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/voice/transcribe")) transcriptions++;
+    if (
+      request.url().endsWith("/lesson-turns") &&
+      request.method() === "POST" &&
+      request.postDataJSON()?.question === QUESTION
+    )
+      questions.push(request.postDataJSON().requestId);
+  });
+  const original = await setup(page);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as typeof window & { __m5: MediaProbe }).__m5.playing.length,
+      ),
+    )
+    .toBe(1);
+  const turns = new Set<string>();
+  for (let index = 1; index <= 2; index++) {
+    if (index === 1) await beginHold(page);
+    else {
+      // No active clip remains: local capture needs no server interruption RPC.
+      await page
+        .getByRole("button", { name: "Hold to talk", exact: true })
+        .focus();
+      await page.keyboard.down("Space");
+      await expect(
+        page.getByLabel("Voice input").getByRole("status"),
+      ).toContainText("Recording");
+    }
+    const answer = await finishHold(page);
+    turns.add(answer.turn.turnId);
+    await expect(page.getByLabel("Current narration")).toContainText(
+      /ACK|acknowledg/i,
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as typeof window & { __m5: MediaProbe }).__m5.playing
+              .length,
+        ),
+      )
+      .toBe(index + 1);
+    await finishCurrentClip(page);
+    await expect
+      .poll(async () => (await canonical(page, original.id)).activeTurnId)
+      .toBeNull();
+    expect(questions).toHaveLength(index);
+    expect(transcriptions).toBe(index);
+  }
+  expect(turns.size).toBe(2);
+  await page
+    .getByRole("textbox", { name: "Question or check answer" })
+    .fill(QUESTION);
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(page.getByLabel("Current narration")).toContainText(
+    /ACK|acknowledg/i,
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as typeof window & { __m5: MediaProbe }).__m5.playing.length,
+      ),
+    )
+    .toBe(4);
+  await finishCurrentClip(page);
+  await expect
+    .poll(async () => (await canonical(page, original.id)).activeTurnId)
+    .toBeNull();
+  expect(new Set(questions).size).toBe(3);
+  expect(questions).toHaveLength(3);
+  await page
+    .getByRole("button", { name: "Resume lesson", exact: true })
+    .click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as typeof window & { __m5: MediaProbe }).__m5.playing.length,
+      ),
+    )
+    .toBe(5);
+  expect(questions).toHaveLength(3);
 });
 
 test("push-to-talk cancels LLM work before first audio and discards a late old turn response", async ({

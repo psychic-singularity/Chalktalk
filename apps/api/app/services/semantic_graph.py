@@ -70,7 +70,7 @@ def graph_positions(graph):
     rows = [[key for key in nodes if levels[key] == row] for row in range(max(levels.values()) + 1)]
     width = max(map(len, rows))
     return {
-        key: (row, (width - len(keys)) // 2 + col)
+        key: (row, (width - len(keys)) / 2 + col)
         for row, keys in enumerate(rows)
         for col, key in enumerate(keys)
     }
@@ -90,12 +90,20 @@ def compile_graph(raw_graph, context, board, bindings):
         positions = graph_positions(graph)
         height, width = (
             max(p[0] for p in positions.values()) + 1,
-            max(p[1] for p in positions.values()) + 1,
+            math.ceil(max(p[1] for p in positions.values()) + 1),
         )
         last_error = None
         for dy in range(6 - height + 1):
             for dx in range(5 - width + 1):
-                compiler = VisualCompiler(board, bindings, context["lesson"]["lessonId"])
+                compiler = VisualCompiler(
+                    board,
+                    bindings,
+                    context["lesson"]["lessonId"],
+                    node_positions={
+                        node_keys[key]: (24 + 224 * (column + dx), 104 + 128 * (row + dy))
+                        for key, (row, column) in positions.items()
+                    },
+                )
                 try:
                     compiler.compile(
                         [
@@ -105,10 +113,6 @@ def compile_graph(raw_graph, context, board, bindings):
                                 "label": node.label,
                                 "shape": "circle",
                                 "role": "graph_vertex",
-                                "placement": {
-                                    "row": positions[node.id][0] + dy,
-                                    "column": positions[node.id][1] + dx,
-                                },
                             }
                             for node in sorted(graph.nodes, key=lambda node: node.id)
                         ]

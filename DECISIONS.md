@@ -1,5 +1,23 @@
 # Architectural decisions
 
+## D41 - Doubts do not automatically advance a retained graph lesson
+
+Date: 2026-11-30. Status: implemented for the BFS interruption bug; controlled evidence in PROGRESS.
+
+Retain authoritative board/history/progress while excluding focused doubts from automatic graph-mode schema/compilation. Explicit Resume and delivered-check answers retain existing paths. Allow direct completion or multiple distinct answer segments; do not force a single segment or deduplicate intentional later questions by text. Reject graph/traverse_graph lesson advancement during a doubt. Do not prepend a visual-purpose prefix for an empty focused-doubt batch; preserve legacy behavior outside this scope. Verbal doubt answers use teaching=null and may use the existing 600-character bound. Unclosed sentences/exact repeats use the existing one-repair budget; provider cutoffs are never parsed or published as complete output.
+
+Claim recorder/capture callbacks once and recheck submission state after interruption. Retain server request-ID replay, segment queues, media clock and history idempotency. Temporary opt-in ID/finish-reason traces distinguish separate questions, valid segment continuations, repairs and provider failures; no content in new traces. No public schema/version, provider/token-budget, UI or dependency redesign. Human semantic quality remains a separate acceptance gate.
+
+## D40 - Hackathon polish at rendering and deterministic placement seams
+
+Date: 2026-11-30. Status: implemented for the explicit hackathon polish request; controlled acceptance in PROGRESS.
+
+Reuse the React/Zustand classroom, SVG renderer, visual-action compiler and media-clock player. Make the board primary, put transcript/composer beside it and supported controls below; disclose technical settings/metrics. No UI library, external API or alternate playback engine. Keep actual audio and session states distinct.
+
+Interpret arrays only through explicit array_cell semantics and bounded existing labels; unknown content retains generic wrapping. Center labels within their existing boxes. Fit changes only the camera on explicit request. New array cells prefer aligned rows; internal first-placement semantic graph plans allow centered half-columns without changing provider schemas. Supporting text prefers a separate band and reserves wrapped capacity. Existing IDs/revisions, explicit slots, collision validation and transactions stay authoritative. Full layout still fails safely; no eviction or temporary lifecycle is invented. Computed traversal facts style current/processed nodes via ordinary commands.
+
+Rejected: hardcoded product demo sequences, provider/orchestration changes for aesthetics, moving existing objects during narration, broad scaling or silent clears, weaker collision tests and new dependencies. Regenerated routed fixtures change geometry/segment counts and must retain Python/browser overlap proof. No public schema/version change; live voice/model quality remains separate.
+
 ## D39 - Bounded media endpoint precision tolerance
 
 Date: 2026-11-30. Status: implemented for the user-observed playback rejection.

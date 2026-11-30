@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { BoardObjectView } from "./object-view";
 import type { BoardStoreApi } from "./store";
-import { INITIAL_VIEW, zoomAt } from "./viewport";
+import { INITIAL_VIEW, zoomAt, fitViewport } from "./viewport";
 import { objectBounds, unionBounds } from "./layout-geometry";
 
 function logicalPoint(svg: SVGSVGElement, clientX: number, clientY: number) {
@@ -62,17 +62,32 @@ export function Whiteboard({
 
   return (
     <section
-      className="overflow-hidden rounded-2xl border border-emerald-900/15 bg-white shadow-sm"
+      className="whiteboard-panel overflow-hidden"
       aria-label="Whiteboard engine"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
         <p className="text-sm font-semibold">
           Whiteboard{" "}
-          <span className="ml-2 font-normal text-slate-500">
+          <span className="board-revision ml-2 font-normal text-slate-500">
             {document.objects.length} objects · revision {document.revision}
           </span>
         </p>
         <div className="flex items-center gap-2 text-sm">
+          <button
+            type="button"
+            className="board-tool"
+            onClick={() =>
+              setView(
+                fitViewport(
+                  document.objects.length
+                    ? unionBounds(document.objects.map(objectBounds))
+                    : null,
+                ),
+              )
+            }
+          >
+            Fit diagram
+          </button>
           <button
             type="button"
             aria-label="Zoom out"
@@ -107,7 +122,7 @@ export function Whiteboard({
         aria-label="Interactive whiteboard"
         aria-describedby={helpId}
         tabIndex={0}
-        className="block aspect-[3/2] w-full cursor-grab touch-none focus-visible:outline-2 focus-visible:outline-emerald-700 active:cursor-grabbing"
+        className="board-canvas block aspect-[3/2] w-full cursor-grab touch-none focus-visible:outline-2 focus-visible:outline-indigo-600 active:cursor-grabbing"
         viewBox={`${view.x} ${view.y} ${1200 / view.zoom} ${800 / view.zoom}`}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0) return;
@@ -119,9 +134,10 @@ export function Whiteboard({
             originX: view.x,
             originY: view.y,
             scale:
+              event.currentTarget.getScreenCTM()?.inverse().a ??
               1200 /
-              view.zoom /
-              event.currentTarget.getBoundingClientRect().width,
+                view.zoom /
+                event.currentTarget.getBoundingClientRect().width,
           };
         }}
         onPointerMove={(event) => {
@@ -188,7 +204,7 @@ export function Whiteboard({
             height={40}
             patternUnits="userSpaceOnUse"
           >
-            <circle cx={1} cy={1} r={1} fill="#dce5e1" />
+            <circle cx={1} cy={1} r={0.8} fill="#e1e0da" />
           </pattern>
         </defs>
         <rect x={0} y={0} width={1200} height={800} fill={`url(#${gridId})`} />
@@ -196,6 +212,13 @@ export function Whiteboard({
           <BoardObjectView
             key={object.id}
             object={object}
+            container={document.objects.find((candidate) =>
+              object.semantic?.relationships?.some(
+                (relation) =>
+                  relation.type === "labels" &&
+                  relation.targetId === candidate.id,
+              ),
+            )}
             progress={
               Object.hasOwn(progress, object.id)
                 ? progress[object.id]
@@ -264,8 +287,8 @@ export function Whiteboard({
         id={helpId}
         className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500"
       >
-        Drag to pan. Scroll or use +/− to zoom. Arrow keys pan; Home resets.
-        Logical canvas: 1200 × 800.
+        Drag to pan. Scroll or use +/− to zoom. Arrow keys pan; Home resets. Fit
+        diagram to focus on your work.
       </p>
     </section>
   );

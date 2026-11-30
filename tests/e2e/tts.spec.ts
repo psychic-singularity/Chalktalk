@@ -106,6 +106,10 @@ test("audio restriction recovery, real MP3 playback and ordered whole-step deliv
   await expect(
     page.getByRole("button", { name: "Resume lesson", exact: true }),
   ).toBeEnabled();
+  await page
+    .locator("summary")
+    .filter({ hasText: /^Session settings$/ })
+    .click();
   await page.getByRole("button", { name: "Start fresh session" }).click();
   await expect(page.locator("[data-object-id]")).toHaveCount(0);
   await expect(
@@ -233,6 +237,10 @@ test("Ask autoplays validated audio and prepares one successor before current sp
       ),
     )
     .toBeGreaterThan(0);
+  await page
+    .locator("summary")
+    .filter({ hasText: /^Session settings$/ })
+    .click();
   await expect(
     page.getByRole("button", { name: "Save preferences", exact: true }),
   ).toBeEnabled({ timeout: 20000 });
@@ -250,6 +258,8 @@ test("Ask autoplays validated audio and prepares one successor before current sp
   expect(prefetchedBeforeFirstEnded).toBe(true);
   await expect(page.locator("[data-object-id]")).toHaveCount(9);
   await expect(
-    page.locator("details").filter({ hasText: "Playback timing measurements" }),
+    page
+      .getByText("Playback timing measurements", { exact: true })
+      .locator(".."),
   ).toContainText("Question to first audio");
 });

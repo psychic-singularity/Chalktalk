@@ -92,6 +92,24 @@ it("records, releases microphone, processes, then delivers editable transcript",
   expect(recorder.state).toBe("idle");
 });
 
+it("repeated stop callbacks upload and publish one transcript per capture", async () => {
+  vi.mocked(fetch).mockImplementation(async () => Response.json(recognized));
+  const text = vi.fn();
+  const recorder = new VoiceRecorder(vi.fn(), text);
+  await recorder.start("en");
+  const duplicateStop = FakeRecorder.current.onstop!;
+  recorder.stop();
+  duplicateStop();
+  await vi.waitFor(() => expect(text).toHaveBeenCalledOnce());
+  expect(fetch).toHaveBeenCalledOnce();
+  duplicateStop();
+  expect(fetch).toHaveBeenCalledOnce();
+  await recorder.start("en");
+  recorder.stop();
+  await vi.waitFor(() => expect(text).toHaveBeenCalledTimes(2));
+  expect(fetch).toHaveBeenCalledTimes(2);
+});
+
 it("permission release race stops late stream without recording/upload", async () => {
   let grant!: (value: MediaStream) => void;
   vi.mocked(navigator.mediaDevices.getUserMedia).mockReturnValue(

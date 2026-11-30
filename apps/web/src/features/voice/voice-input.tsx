@@ -25,6 +25,7 @@ export function VoiceInput({
   const [error, setError] = useState<string>();
   const [transcript, setTranscript] = useState("");
   const captureEpoch = useRef(0);
+  const completedCapture = useRef(-1);
   const gate = useRef<Promise<{ contextual: boolean; error?: string }>>(
     Promise.resolve({ contextual: false }),
   );
@@ -55,6 +56,13 @@ export function VoiceInput({
         async (text) => {
           const epoch = captureEpoch.current,
             captured = gate.current;
+          if (completedCapture.current === epoch) return;
+          completedCapture.current = epoch;
+          if (process.env.NODE_ENV === "development")
+            console.debug("teaching_trace", {
+              event: "capture_result",
+              capture_id: epoch,
+            });
           setTranscript(text);
           callbacks.current.onTranscript(text);
           const result = await captured;
@@ -90,6 +98,11 @@ export function VoiceInput({
     if (["requesting", "recording"].includes(recorder.state)) return;
     captureEpoch.current++;
     recorder.cancel(false);
+    if (process.env.NODE_ENV === "development")
+      console.debug("teaching_trace", {
+        event: "capture_started",
+        capture_id: captureEpoch.current,
+      });
     gate.current = (
       callbacks.current.onCaptureStart?.() ?? Promise.resolve(false)
     ).then(
@@ -130,9 +143,10 @@ export function VoiceInput({
   return (
     <section
       aria-label="Voice input"
-      className="space-y-2 rounded-xl border p-4"
+      className="voice-control"
+      data-voice-state={state}
     >
-      <p className="text-sm">
+      <p className="sr-only">
         Live Sarvam speech recognition · hold to talk, release to transcribe (25
         seconds maximum). During teaching, pressing stops the tutor immediately;
         the recognized interruption is sent after the board is reconciled.
@@ -141,7 +155,7 @@ export function VoiceInput({
       </p>
       <button
         type="button"
-        className="rounded bg-emerald-800 px-4 py-3 text-white disabled:opacity-50 touch-none"
+        className="microphone-button touch-none"
         disabled={disabled}
         aria-label="Hold to talk"
         onPointerDown={(event) => {
@@ -173,6 +187,18 @@ export function VoiceInput({
           }
         }}
       >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <rect x="8" y="2" width="8" height="13" rx="4" />
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+        </svg>
         {state === "recording"
           ? "Recording… release to transcribe"
           : "Hold to talk"}

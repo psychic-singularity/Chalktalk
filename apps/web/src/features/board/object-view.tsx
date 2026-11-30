@@ -4,11 +4,11 @@ import { useId, useMemo, type CSSProperties, type SVGProps } from "react";
 import { dataBounds, type BoardData, type BoardObject } from "./schema";
 import { renderEquation } from "./equation";
 import { sampleFunction } from "./expression";
-import { wrapText } from "./text-layout";
+import { wrapText, parseArrayLabel } from "./text-layout";
 
 export const COLORS = {
-  ink: "#18352d",
-  blue: "#2563eb",
+  ink: "#273448",
+  blue: "#4f46e5",
   red: "#dc2626",
   green: "#15803d",
   purple: "#7c3aed",
@@ -154,10 +154,12 @@ export function BoardObjectView({
   object,
   durationMs,
   progress,
+  container,
 }: {
   object: BoardObject;
   durationMs?: number;
   progress?: number;
+  container?: BoardObject;
 }) {
   const clipId = useId();
   const { data, style } = object;
@@ -188,6 +190,7 @@ export function BoardObjectView({
           y={data.y}
           width={data.width}
           height={data.height}
+          rx={object.semantic ? 10 : 0}
         />
       );
       break;
@@ -238,7 +241,15 @@ export function BoardObjectView({
         />
       );
       break;
-    case "text":
+    case "text": {
+      const lines = wrapText(data.text, data.width, data.fontSize);
+      const centered = object.semantic?.role === "node_label";
+      const cell =
+        container?.semantic?.role === "array_cell" &&
+        data.height >= 64 &&
+        data.width >= 150
+          ? parseArrayLabel(data.text)
+          : null;
       node = (
         <>
           <defs>
@@ -252,23 +263,69 @@ export function BoardObjectView({
             </clipPath>
           </defs>
           <g clipPath={`url(#${clipId})`} className={writeClass}>
-            <text
-              x={data.x + 2}
-              y={data.y + data.fontSize + 2}
-              fill={COLORS[style.stroke]}
-              stroke="none"
-              fontSize={data.fontSize}
-            >
-              {wrapText(data.text, data.width, data.fontSize).map((line, i) => (
-                <tspan key={i} x={data.x + 2} dy={i ? data.fontSize * 1.35 : 0}>
-                  {line}
+            {cell ? (
+              <text
+                x={data.x + data.width / 2}
+                textAnchor="middle"
+                stroke="none"
+                fill={COLORS.ink}
+              >
+                <tspan
+                  x={data.x + data.width / 2}
+                  y={data.y + 13}
+                  fontSize={12}
+                  fill={COLORS.blue}
+                >
+                  {cell.pointers}
                 </tspan>
-              ))}
-            </text>
+                <tspan
+                  x={data.x + data.width / 2}
+                  y={data.y + 38}
+                  fontSize={24}
+                  fontWeight={600}
+                >
+                  {cell.value}
+                </tspan>
+                <tspan
+                  x={data.x + data.width / 2}
+                  y={data.y + 58}
+                  fontSize={12}
+                  fill="#64748b"
+                >
+                  index {cell.index}
+                </tspan>
+              </text>
+            ) : (
+              <text
+                x={centered ? data.x + data.width / 2 : data.x + 2}
+                textAnchor={centered ? "middle" : "start"}
+                y={
+                  centered
+                    ? data.y +
+                      (data.height - lines.length * data.fontSize * 1.35) / 2 +
+                      data.fontSize
+                    : data.y + data.fontSize + 2
+                }
+                fill={COLORS[style.stroke]}
+                stroke="none"
+                fontSize={data.fontSize}
+              >
+                {lines.map((line, i) => (
+                  <tspan
+                    key={i}
+                    x={centered ? data.x + data.width / 2 : data.x + 2}
+                    dy={i ? data.fontSize * 1.35 : 0}
+                  >
+                    {line}
+                  </tspan>
+                ))}
+              </text>
+            )}
           </g>
         </>
       );
       break;
+    }
     case "equation":
       node = <Equation data={data} className={writeClass} />;
       break;
@@ -285,6 +342,7 @@ export function BoardObjectView({
     <g
       data-object-id={object.id}
       data-object-kind={data.kind}
+      data-object-role={object.semantic?.role}
       data-object-revision={object.revision}
       data-draw-progress={progress}
       style={
@@ -309,9 +367,9 @@ export function BoardObjectView({
           width={bounds.width + 16}
           height={bounds.height + 16}
           rx={8}
-          fill="#fbbf24"
-          fillOpacity={0.2}
-          stroke="#d97706"
+          fill="#6366f1"
+          fillOpacity={0.12}
+          stroke="#4f46e5"
           strokeWidth={2}
         />
       )}

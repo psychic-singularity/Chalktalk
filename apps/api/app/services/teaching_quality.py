@@ -96,8 +96,41 @@ def available_concepts(context):
     return list(dict.fromkeys(introduced))
 
 
+def is_contextual_doubt(context):
+    summary = context.get("summary", {})
+    return bool(summary.get("interruptedLesson")) and not (
+        summary.get("resumingLesson") or context.get("responseToMessageId")
+    )
+
+
 def validate_teaching(plan, context):
     """Validate teaching contracts before publication; allow one upstream repair."""
+    if is_contextual_doubt(context):
+        previous = [
+            segment["narration"]
+            for segment in context.get("completedSegments", [])
+            if segment.get("turnId") == context.get("turnId")
+        ]
+        prospective = context.get("summary", {}).get("prospectivePlayback")
+        if prospective:
+            previous.append(prospective["narration"])
+        normalized = " ".join(plan.narration.casefold().split())
+        if any(normalized == " ".join(text.casefold().split()) for text in previous):
+            raise TeachingValidationError(
+                "repeated_doubt_segment",
+                "Continue with a different "
+                "explanation; do not repeat the preceding answer segment.",
+                "narration",
+            )
+    if is_contextual_doubt(context) and not re.search(
+        r"[.!?\u0964][\"'\u2019\u201d)]*$", plan.narration.strip()
+    ):
+        raise TeachingValidationError(
+            "incomplete_doubt_sentence",
+            "Return complete spoken sentences ending in punctuation within the narration limit; "
+            "do not cut off an explanation or append punctuation to an unfinished clause.",
+            "narration",
+        )
     if plan.operations and not plan.cues:
         raise TeachingValidationError(
             "missing_triggers", "Supply exact narration cues covering every operation.", "cues"

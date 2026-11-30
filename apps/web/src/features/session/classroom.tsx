@@ -7,6 +7,8 @@ import { createSessionStore } from "./store";
 import type { Preferences } from "./schema";
 import { VoiceInput } from "@/features/voice/voice-input";
 import { TeachingAudio } from "@/features/voice/teaching-audio";
+import { BackendStatus } from "@/components/backend-status";
+import Link from "next/link";
 import { PlaybackMetrics } from "@/features/voice/metrics-view";
 
 export function TeachingClassroom() {
@@ -62,343 +64,394 @@ export function TeachingClassroom() {
     (s) => s.index === state.turn!.acknowledgedIndex + 1,
   );
   return (
-    <section className="space-y-5" aria-label="Text teaching classroom">
-      <p aria-label="Session state" data-session-state={state.phase}>
-        Session: {state.phase}
-      </p>
-      <p className="rounded-xl bg-amber-50 p-4 text-sm">
-        {state.session
-          ? state.session.mode === "fixture"
-            ? "Demo · scripted text teaching, no live generation"
-            : "Live · AI text teaching"
-          : "Text teaching · mode shown when session starts"}
-        . Speech uses live Sarvam/ElevenLabs when configured; drawings follow
-        the active audio clock. Sessions expire after 60 minutes idle; reload
-        starts a fresh session.
-      </p>
-      {state.session?.lesson && (
-        <section aria-label="Current lesson" className="rounded-xl border p-4">
-          <h2 className="text-xl font-semibold">
-            {state.session.lesson.topic}
-          </h2>
-          <ul className="list-inside list-disc">
-            {state.session.lesson.learningObjectives.map((objective) => (
-              <li key={objective}>{objective}</li>
-            ))}
-          </ul>
-          {state.session.lesson.outline && (
-            <details>
-              <summary>Lesson outline</summary>
-              <ol className="list-inside list-decimal">
-                {state.session.lesson.outline.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-            </details>
-          )}
-        </section>
-      )}
-      <div className="flex flex-wrap items-end gap-4">
-        <label>
-          Starting level
-          <select
-            aria-label="Starting level"
-            className="block rounded border p-2"
-            disabled={waiting || locked}
-            value={preferences.proficiency ?? "unspecified"}
-            onChange={(e) =>
-              setPreferences({
-                ...preferences,
-                proficiency: e.target.value as Preferences["proficiency"],
-              })
-            }
-          >
-            <option value="unspecified">Not specified</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
-          </select>
-        </label>
-        {state.session && (
-          <button
-            className="rounded border px-4 py-2"
-            disabled={locked}
-            onClick={() => void state.start(preferences)}
-          >
-            Start fresh session
-          </button>
-        )}
-        <label>
-          Language
-          <select
-            aria-label="Language"
-            className="block rounded border p-2"
-            disabled={waiting || locked}
-            value={preferences.language}
-            onChange={(e) =>
-              setPreferences({
-                ...preferences,
-                language: e.target.value as Preferences["language"],
-              })
-            }
-          >
-            <option value="hinglish">Hinglish</option>
-            <option value="hi">Hindi</option>
-            <option value="en">English</option>
-          </select>
-        </label>
-        <label>
-          Pace preference
-          <select
-            aria-label="Pace preference"
-            className="block rounded border p-2"
-            disabled={waiting || locked}
-            value={preferences.pace}
-            onChange={(e) =>
-              setPreferences({
-                ...preferences,
-                pace: e.target.value as Preferences["pace"],
-              })
-            }
-          >
-            <option value="slow">Slow</option>
-            <option value="normal">Normal</option>
-            <option value="fast">Fast</option>
-          </select>
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={preferences.captionsEnabled}
-            disabled={waiting || locked}
-            onChange={(e) =>
-              setPreferences({
-                ...preferences,
-                captionsEnabled: e.target.checked,
-              })
-            }
-          />{" "}
-          Captions preference (for future audio)
-        </label>
-        <button
-          className="rounded bg-emerald-800 px-4 py-2 text-white disabled:opacity-50"
-          disabled={waiting || locked}
-          onClick={() =>
-            void (state.session
-              ? state.preferences(preferences)
-              : state.start(preferences))
-          }
+    <section className="classroom" aria-label="Text teaching classroom">
+      <header className="classroom-nav">
+        <Link href="/" className="brand" aria-label="ChalkTalk home">
+          <span className="brand-mark">C</span>ChalkTalk
+          <span className="brand-ai">AI</span>
+        </Link>
+        <div className="nav-topic" aria-label="Current lesson">
+          <h1>{state.session?.lesson?.topic ?? "Welcome to the classroom."}</h1>
+          <span>
+            {state.session?.mode === "fixture"
+              ? "Demo \u00b7 scripted text teaching, no live generation"
+              : state.session
+                ? "Live \u00b7 AI text teaching"
+                : "Your personal learning space"}
+          </span>
+        </div>
+        <span
+          className="session-indicator"
+          aria-label="Session state"
+          data-session-state={state.phase}
         >
-          {state.session ? "Save preferences" : "Start session"}
-        </button>
-      </div>
-      <div className="flex flex-wrap gap-2" aria-label="Demo examples">
-        {[
-          "Explain binary tree",
-          "Explain binary search in Hinglish",
-          "Explain Pythagoras",
-          "Explain TCP congestion control",
-          "Explain gradient descent",
-          "Explain the left node",
-          "Highlight the second equation",
-          "Remove the right subtree",
-        ].map((text) => (
-          <button
-            className="rounded border px-3 py-2 text-sm"
-            key={text}
-            onClick={() => {
-              setQuestion(text);
-              setSeparateFor(pendingCheck);
-            }}
-          >
-            {text}
-          </button>
-        ))}
-      </div>
-      <label className="block">
-        Lesson topic (optional)
-        <input
-          aria-label="Lesson topic"
-          className="ml-3 rounded border p-2"
-          maxLength={160}
-          placeholder={state.session?.lesson?.topic ?? "Use my question"}
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-        />
-      </label>
-      {replyTo && (
-        <p>
-          Answering:{" "}
+          <span className="state-dot" />
           {
-            state.session?.messages.find((message) => message.id === replyTo)
-              ?.check
-          }{" "}
-          <button
-            className="underline"
-            onClick={() => setSeparateFor(pendingCheck)}
-          >
-            Ask a separate question
-          </button>
-        </p>
-      )}
-      <VoiceInput
-        key={`${state.session?.id ?? "none"}:${state.session?.language ?? preferences.language}`}
-        language={state.session?.language ?? preferences.language}
-        disabled={!state.session}
-        onTranscript={setQuestion}
-        metrics={state.metrics}
-        onCaptureStart={() => store.getState().beginListening()}
-        onCaptureEnd={(failed) => store.getState().finishListening(failed)}
-        onCapturedQuestion={async (text, contextual) => {
-          if (!contextual) return;
-          await store.getState().ask(text, { intent: "question" });
-          if (!store.getState().error)
-            setQuestion((current) => (current === text ? "" : current));
-        }}
-      />
-      <form
-        className="flex gap-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const submitted = question;
-          void state
-            .ask(question, {
-              ...(topic.trim() ? { topic: topic.trim() } : {}),
-              intent: replyTo ? "answer" : "question",
-              ...(replyTo ? { responseToMessageId: replyTo } : {}),
-            })
-            .then(() => {
-              if (!store.getState().error)
-                setQuestion((current) =>
-                  current === submitted ? "" : current,
-                );
-            });
-        }}
-      >
-        <label className="grow">
-          Question or check answer
-          <input
-            className="mt-1 block w-full rounded border p-3"
-            aria-label="Question or check answer"
-            maxLength={2000}
-            required
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-          />
-        </label>
-        <button
-          className="self-end rounded bg-emerald-800 px-4 py-3 text-white disabled:opacity-50"
-          disabled={
-            !state.session || locked || !question.trim() || state.capturing
+            {
+              IDLE: "Ready to learn",
+              LISTENING: "Listening",
+              THINKING: "Thinking",
+              TEACHING: "Teaching",
+              INTERRUPTED: "Lesson interrupted",
+              ERROR: "Needs attention",
+              COMPLETED: "Lesson complete",
+            }[state.phase]
           }
-        >
-          Ask
-        </button>
-      </form>
-      <button
-        type="button"
-        className="rounded border px-4 py-2"
-        disabled={!state.session?.resumeAvailable || locked || state.capturing}
-        onClick={() =>
-          void store
-            .getState()
-            .resume()
-            .catch(() => {})
-        }
-      >
-        Resume lesson
-      </button>
-      <label className="block text-sm">
-        <input
-          type="checkbox"
-          checked={speakAutomatically}
-          onChange={(event) => setSpeakAutomatically(event.target.checked)}
-        />{" "}
-        Speak new lessons automatically when the first segment is ready
-      </label>
-      {state.session?.mode === "fixture" && (
-        <details className="text-sm">
-          <summary>Scripted concept check answers</summary>
-          <p>
-            Use “A binary tree always has exactly two children” to trigger
-            remediation, then “A binary tree has at most two children, so zero
-            or one is allowed” to revise the hypothesis. Other answers do not
-            establish mastery in this demo.
-          </p>
-        </details>
-      )}
-      {(state.error || pollError) && (
-        <p role="alert">
-          {state.error || pollError}{" "}
-          {state.retry && (
-            <button
-              className="underline"
-              disabled={state.busy}
-              onClick={() => void state.retry?.()}
-            >
-              Retry same request
-            </button>
-          )}
-        </p>
-      )}
-      {waiting && (
-        <p>
-          {next
-            ? "Next text segment is ready."
-            : "Preparing the next text segment…"}
-        </p>
-      )}
-      <TeachingAudio
-        key={`${state.session?.id ?? "none"}:${state.turn?.turnId ?? "none"}`}
-        store={store}
-        autoStart={speakAutomatically}
-      />
-      <PlaybackMetrics metrics={state.metrics} />
-      <Whiteboard store={state.board} />
-      <div aria-label="Delivered conversation" className="space-y-3">
-        {state.session?.messages.map((m) => (
-          <p key={m.id} className="rounded-xl border p-4">
-            <strong>{m.role === "student" ? "You" : "Tutor"}: </strong>
-            {m.text}
-            {m.check && m.id === pendingCheck && (
-              <button
-                className="ml-3 underline"
+        </span>
+      </header>
+      <div className="classroom-settings">
+        <details open={!state.session}>
+          <summary>Session settings</summary>
+          <div className="flex flex-wrap items-end gap-4">
+            <label>
+              Starting level
+              <select
+                aria-label="Starting level"
+                className="block rounded border p-2"
                 disabled={waiting || locked}
-                onClick={() => {
-                  setSeparateFor(null);
-                  setTopic("");
-                  setQuestion("");
-                }}
+                value={preferences.proficiency ?? "unspecified"}
+                onChange={(e) =>
+                  setPreferences({
+                    ...preferences,
+                    proficiency: e.target.value as Preferences["proficiency"],
+                  })
+                }
               >
-                Answer this check
+                <option value="unspecified">Not specified</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+            {state.session && (
+              <button
+                className="rounded border px-4 py-2"
+                disabled={locked}
+                onClick={() => void state.start(preferences)}
+              >
+                Start fresh session
               </button>
             )}
-            {m.sourceReferences.map((source) => (
-              <span
-                className="ml-2 text-sm"
-                key={`${source.documentId}-${source.chunkId}`}
+            <label>
+              Language
+              <select
+                aria-label="Language"
+                className="block rounded border p-2"
+                disabled={waiting || locked}
+                value={preferences.language}
+                onChange={(e) =>
+                  setPreferences({
+                    ...preferences,
+                    language: e.target.value as Preferences["language"],
+                  })
+                }
               >
-                Provided source {source.documentId}, page {source.page}
-              </span>
-            ))}
-          </p>
-        ))}
+                <option value="hinglish">Hinglish</option>
+                <option value="hi">Hindi</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <label>
+              Pace preference
+              <select
+                aria-label="Pace preference"
+                className="block rounded border p-2"
+                disabled={waiting || locked}
+                value={preferences.pace}
+                onChange={(e) =>
+                  setPreferences({
+                    ...preferences,
+                    pace: e.target.value as Preferences["pace"],
+                  })
+                }
+              >
+                <option value="slow">Slow</option>
+                <option value="normal">Normal</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={preferences.captionsEnabled}
+                disabled={waiting || locked}
+                onChange={(e) =>
+                  setPreferences({
+                    ...preferences,
+                    captionsEnabled: e.target.checked,
+                  })
+                }
+              />{" "}
+              Show narration captions
+            </label>
+            <button
+              className="rounded bg-emerald-800 px-4 py-2 text-white disabled:opacity-50"
+              disabled={waiting || locked}
+              onClick={() =>
+                void (state.session
+                  ? state.preferences(preferences)
+                  : state.start(preferences))
+              }
+            >
+              {state.session ? "Save preferences" : "Start session"}
+            </button>
+          </div>
+
+          <label className="topic-input">
+            Lesson topic (optional)
+            <input
+              aria-label="Lesson topic"
+              maxLength={160}
+              placeholder={state.session?.lesson?.topic ?? "Use my question"}
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            />
+          </label>
+          <BackendStatus />
+          <Link href="/sync-demo">Circle synchronization demonstration</Link>
+        </details>
+        <label className="auto-speech">
+          <input
+            type="checkbox"
+            checked={speakAutomatically}
+            onChange={(event) => setSpeakAutomatically(event.target.checked)}
+          />{" "}
+          Speak new lessons automatically when the first segment is ready
+        </label>
       </div>
-      {!!state.session?.concepts.length && (
-        <aside aria-label="Learning evidence">
-          <h2 className="font-semibold">Session learning evidence</h2>
-          {state.session.concepts.map((c) => (
-            <p key={c.conceptId}>
-              {c.conceptId}: {c.understanding}; misconception{" "}
-              {c.misconception ?? "unknown"} · {c.evidenceMessageIds.length}{" "}
-              student evidence message(s)
-              {c.assessment === "model_hypothesis" &&
-                " · provisional model assessment"}
-              {c.description && ` · ${c.description}`}
-            </p>
-          ))}
+      <div className="classroom-workspace">
+        <main className="board-workspace">
+          <div className="board-context">
+            <span className="eyebrow">LEARN BY SEEING</span>
+            <span>
+              {state.session?.lesson?.learningObjectives[0] ??
+                "One idea at a time. Ask, listen, explore."}
+            </span>
+          </div>
+          <Whiteboard store={state.board} />
+          {!state.session?.messages.length && (
+            <div className="lesson-suggestions" aria-label="Demo examples">
+              <span>Try a lesson</span>
+              {[
+                "Explain binary search in Hinglish",
+                "Explain DFS using a small graph",
+                "Explain BFS using a small graph",
+              ].map((text) => (
+                <button
+                  key={text}
+                  onClick={() => {
+                    setQuestion(text);
+                    setSeparateFor(pendingCheck);
+                  }}
+                >
+                  {text
+                    .replace("Explain ", "")
+                    .replace(" in Hinglish", "")
+                    .replace(" using a small graph", "")}
+                </button>
+              ))}
+            </div>
+          )}
+        </main>
+        <aside className="conversation-panel" aria-label="Lesson conversation">
+          <div className="panel-heading">
+            <h2>Conversation</h2>
+            <span>{state.session?.language ?? preferences.language}</span>
+          </div>
+          <div className="conversation-scroll">
+            <div aria-label="Delivered conversation" className="space-y-3">
+              {state.session?.messages.map((m) => (
+                <p key={m.id} className="rounded-xl border p-4">
+                  <strong>{m.role === "student" ? "You" : "Tutor"}: </strong>
+                  {m.text}
+                  {m.check && m.id === pendingCheck && (
+                    <button
+                      className="ml-3 underline"
+                      disabled={waiting || locked}
+                      onClick={() => {
+                        setSeparateFor(null);
+                        setTopic("");
+                        setQuestion("");
+                      }}
+                    >
+                      Answer this check
+                    </button>
+                  )}
+                  {m.sourceReferences.map((source) => (
+                    <span
+                      className="ml-2 text-sm"
+                      key={`${source.documentId}-${source.chunkId}`}
+                    >
+                      Provided source {source.documentId}, page {source.page}
+                    </span>
+                  ))}
+                </p>
+              ))}
+            </div>
+
+            {!state.session?.messages.length && (
+              <div className="conversation-empty">
+                <span className="empty-symbol">?</span>
+                <h3>Every question opens a door.</h3>
+                <p>
+                  Start a session, then ask a question or hold the microphone.
+                  You can interrupt your tutor at any time.
+                </p>
+              </div>
+            )}
+            {(state.error || pollError) && (
+              <p role="alert">
+                {state.error || pollError}{" "}
+                {state.retry && (
+                  <button
+                    className="underline"
+                    disabled={state.busy}
+                    onClick={() => void state.retry?.()}
+                  >
+                    Retry same request
+                  </button>
+                )}
+              </p>
+            )}
+            {waiting && (
+              <p>
+                {next
+                  ? "Next text segment is ready."
+                  : "Preparing the next text segment…"}
+              </p>
+            )}
+          </div>
+          <div className="question-composer">
+            {replyTo && (
+              <p>
+                Answering:{" "}
+                {
+                  state.session?.messages.find(
+                    (message) => message.id === replyTo,
+                  )?.check
+                }{" "}
+                <button
+                  className="underline"
+                  onClick={() => setSeparateFor(pendingCheck)}
+                >
+                  Ask a separate question
+                </button>
+              </p>
+            )}
+            <form
+              className="flex gap-3"
+              onSubmit={(event) => {
+                event.preventDefault();
+                const submitted = question;
+                void state
+                  .ask(question, {
+                    ...(topic.trim() ? { topic: topic.trim() } : {}),
+                    intent: replyTo ? "answer" : "question",
+                    ...(replyTo ? { responseToMessageId: replyTo } : {}),
+                  })
+                  .then(() => {
+                    if (!store.getState().error)
+                      setQuestion((current) =>
+                        current === submitted ? "" : current,
+                      );
+                  });
+              }}
+            >
+              <label className="grow">
+                Question or check answer
+                <input
+                  className="mt-1 block w-full rounded border p-3"
+                  aria-label="Question or check answer"
+                  maxLength={2000}
+                  required
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                />
+              </label>
+              <button
+                className="self-end rounded bg-emerald-800 px-4 py-3 text-white disabled:opacity-50"
+                disabled={
+                  !state.session ||
+                  locked ||
+                  !question.trim() ||
+                  state.capturing
+                }
+              >
+                Ask
+              </button>
+            </form>
+          </div>
         </aside>
-      )}
+      </div>
+      <footer className="classroom-controls">
+        <VoiceInput
+          key={`${state.session?.id ?? "none"}:${state.session?.language ?? preferences.language}`}
+          language={state.session?.language ?? preferences.language}
+          disabled={!state.session}
+          onTranscript={setQuestion}
+          metrics={state.metrics}
+          onCaptureStart={() => store.getState().beginListening()}
+          onCaptureEnd={(failed) => store.getState().finishListening(failed)}
+          onCapturedQuestion={async (text, contextual) => {
+            if (!contextual) return;
+            await store.getState().ask(text, { intent: "question" });
+            if (!store.getState().error)
+              setQuestion((current) => (current === text ? "" : current));
+          }}
+        />
+
+        <div className="playback-controls">
+          <TeachingAudio
+            key={`${state.session?.id ?? "none"}:${state.turn?.turnId ?? "none"}`}
+            store={store}
+            autoStart={speakAutomatically}
+          />
+          <div className="resume-lesson">
+            {" "}
+            <button
+              type="button"
+              className="rounded border px-4 py-2"
+              disabled={
+                !state.session?.resumeAvailable || locked || state.capturing
+              }
+              onClick={() =>
+                void store
+                  .getState()
+                  .resume()
+                  .catch(() => {})
+              }
+            >
+              Resume lesson
+            </button>
+          </div>
+        </div>
+      </footer>
+      <details className="session-details">
+        <summary>Session details &amp; timing</summary>
+        <PlaybackMetrics metrics={state.metrics} />
+        {!!state.session?.concepts.length && (
+          <aside aria-label="Learning evidence">
+            <h2 className="font-semibold">Session learning evidence</h2>
+            {state.session.concepts.map((c) => (
+              <p key={c.conceptId}>
+                {c.conceptId}: {c.understanding}; misconception{" "}
+                {c.misconception ?? "unknown"} · {c.evidenceMessageIds.length}{" "}
+                student evidence message(s)
+                {c.assessment === "model_hypothesis" &&
+                  " · provisional model assessment"}
+                {c.description && ` · ${c.description}`}
+              </p>
+            ))}
+          </aside>
+        )}
+
+        {state.session?.mode === "fixture" && (
+          <p>
+            Scripted demo. Speech uses configured providers; text teaching is
+            available without audio. Reload starts a fresh session.
+          </p>
+        )}
+      </details>
     </section>
   );
 }

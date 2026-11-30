@@ -414,6 +414,116 @@ it("lesson playback follows incremental server delivery and cancels on session r
   expect(lesson.player.state).toBe("idle");
 });
 
+it.each([
+  "finish",
+  "pause",
+  "stop",
+  "interrupt",
+  "unmount",
+  "checkpoint",
+  "ordinary",
+])(
+  "clarification completion: %s respects automatic continuation intent",
+  async (action) => {
+    const store = createSessionStore();
+    const session = sessionSchema.parse(teaching.session.valid[0]);
+    const turn = turnSchema.parse(teaching.turn.valid[0]);
+    const final = {
+      ...turn.segments[0],
+      index: 0,
+      segmentId: "doubt-final",
+      narration: "Hi",
+      operations: [],
+      cues: [],
+      isFinal: true,
+      continuation:
+        action === "checkpoint"
+          ? ("awaiting_answer" as const)
+          : ("complete" as const),
+      check: action === "checkpoint" ? "Why?" : null,
+    };
+    store.setState({
+      session: {
+        ...session,
+        activeTurnId: turn.turnId,
+        resumeAvailable: action !== "ordinary",
+        pendingCheckId: null,
+        expiresAt: new Date(Date.now() + 60000).toISOString(),
+      },
+      turn: {
+        ...turn,
+        segments: [final],
+        acknowledgedIndex: -1,
+        status: "complete",
+      },
+    });
+    const { load, create, audios } = setup();
+    load.mockResolvedValue({
+      ...speech,
+      timeline: {
+        protocolVersion: "timeline.v1",
+        durationSeconds: 0.2,
+        events: [],
+      },
+    });
+    const lesson = new LessonAudio(
+      store,
+      vi.fn(),
+      (notify) => new SpeechPlayer(notify, load, create),
+    );
+    const dispose = lesson.connect();
+    cleanups.push(dispose);
+    let acknowledge!: () => void;
+    const pending = new Promise<void>((complete) => {
+      acknowledge = complete;
+    });
+    const resume = vi.fn(async () => {
+      // The completed clip has released its handlers before a new turn is requested.
+      expect(audios[0].onended).toBeNull();
+    });
+    const deliver = vi.fn(async () => {
+      store.setState({ busy: true });
+      await pending;
+      if (action === "interrupt") return;
+      store.setState({
+        session: {
+          ...store.getState().session!,
+          activeTurnId: null,
+          pendingCheckId: action === "checkpoint" ? "check-id" : null,
+        },
+        turn: { ...store.getState().turn!, acknowledgedIndex: 0 },
+        busy: false,
+      });
+    });
+    store.setState({ deliver, resume });
+    const board = structuredClone(store.getState().board.getState().document);
+    lesson.start();
+    await vi.waitFor(() => expect(lesson.player.state).toBe("playing"));
+    const ended = audios[0].onended!;
+    const completion = ended(new Event("ended"));
+    await ended(new Event("ended"));
+    expect(resume).not.toHaveBeenCalled();
+    if (action === "pause") lesson.player.pause();
+    if (action === "stop") lesson.stop();
+    if (action === "unmount") dispose();
+    if (action === "interrupt")
+      store.setState({
+        capturing: true,
+        turn: null,
+        session: {
+          ...store.getState().session!,
+          activeTurnId: null,
+          epoch: session.epoch + 1,
+        },
+      });
+    acknowledge();
+    await completion;
+    expect(deliver).toHaveBeenCalledOnce();
+    expect(resume).toHaveBeenCalledTimes(action === "finish" ? 1 : 0);
+    expect(store.getState().board.getState().document).toMatchObject(board);
+  },
+);
+
 it("session expiry cancels even a paused lesson", async () => {
   vi.useFakeTimers();
   const store = createSessionStore();

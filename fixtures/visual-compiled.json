@@ -416,10 +416,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 216.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: B",
                 "fontSize": 20
               }
@@ -581,10 +581,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 216.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B",
                   "fontSize": 20
                 },
@@ -710,10 +710,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 216.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B",
                   "fontSize": 20
                 }
@@ -769,10 +769,10 @@
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 216.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: empty",
                 "fontSize": 20
               }
@@ -946,10 +946,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 216.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: empty",
                   "fontSize": 20
                 },
@@ -1075,10 +1075,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 216.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B",
                   "fontSize": 20
                 }
@@ -1089,10 +1089,10 @@
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 216.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: empty",
                   "fontSize": 20
                 }
@@ -1617,10 +1617,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 248.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Outcome: yes",
                 "fontSize": 20
               }
@@ -1798,10 +1798,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Outcome: yes",
                   "fontSize": 20
                 },
@@ -1943,10 +1943,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Outcome: yes",
                   "fontSize": 20
                 }
@@ -2002,10 +2002,10 @@
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 248.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Outcome: no",
                 "fontSize": 20
               }
@@ -2183,10 +2183,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Outcome: no",
                   "fontSize": 20
                 },
@@ -2328,10 +2328,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Outcome: yes",
                   "fontSize": 20
                 }
@@ -2342,10 +2342,10 @@
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Outcome: no",
                   "fontSize": 20
                 }
@@ -2460,8 +2460,8 @@
               "type": "write_equation",
               "data": {
                 "kind": "equation",
-                "x": 248.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
                 "height": 72.0,
                 "latex": "a^2+b^2=c^2",
@@ -2550,8 +2550,8 @@
                 },
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "a^2+b^2=c^2",
@@ -2625,8 +2625,8 @@
                 "type": "write_equation",
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "a^2+b^2=c^2",
@@ -2663,8 +2663,8 @@
               "type": "update_object",
               "data": {
                 "kind": "equation",
-                "x": 248.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
                 "height": 72.0,
                 "latex": "3^2+4^2=5^2",
@@ -2753,8 +2753,8 @@
                 },
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "3^2+4^2=5^2",
@@ -2828,8 +2828,8 @@
                 "type": "write_equation",
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "a^2+b^2=c^2",
@@ -2842,8 +2842,8 @@
                 "type": "update_object",
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "3^2+4^2=5^2",
@@ -2884,10 +2884,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 664.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 536.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Hypotenuse = 5",
                 "fontSize": 20
               }
@@ -2980,8 +2980,8 @@
                 },
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "3^2+4^2=5^2",
@@ -3005,10 +3005,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 664.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 536.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Hypotenuse = 5",
                   "fontSize": 20
                 },
@@ -3080,8 +3080,8 @@
                 "type": "write_equation",
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "a^2+b^2=c^2",
@@ -3094,8 +3094,8 @@
                 "type": "update_object",
                 "data": {
                   "kind": "equation",
-                  "x": 248.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
                   "height": 72.0,
                   "latex": "3^2+4^2=5^2",
@@ -3112,10 +3112,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 664.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 536.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Hypotenuse = 5",
                   "fontSize": 20
                 }
@@ -3166,7 +3166,7 @@
               "data": {
                 "kind": "function",
                 "x": 24.0,
-                "y": 24.0,
+                "y": 104.0,
                 "width": 360.0,
                 "height": 220.0,
                 "expression": "x^2",
@@ -3195,7 +3195,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "x^2",
@@ -3223,7 +3223,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "x^2",
@@ -3245,7 +3245,7 @@
               "data": {
                 "kind": "function",
                 "x": 24.0,
-                "y": 24.0,
+                "y": 104.0,
                 "width": 360.0,
                 "height": 220.0,
                 "expression": "(x-1)^2",
@@ -3265,10 +3265,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 408.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Iteration 1",
                 "fontSize": 20
               }
@@ -3292,7 +3292,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "(x-1)^2",
@@ -3319,10 +3319,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Iteration 1",
                   "fontSize": 20
                 },
@@ -3345,7 +3345,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "x^2",
@@ -3362,7 +3362,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "(x-1)^2",
@@ -3382,10 +3382,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Iteration 1",
                   "fontSize": 20
                 }
@@ -3401,10 +3401,10 @@
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 408.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Iteration 2",
                 "fontSize": 20
               }
@@ -3434,7 +3434,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "(x-1)^2",
@@ -3461,10 +3461,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Iteration 2",
                   "fontSize": 20
                 },
@@ -3487,7 +3487,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "x^2",
@@ -3504,7 +3504,7 @@
                 "data": {
                   "kind": "function",
                   "x": 24.0,
-                  "y": 24.0,
+                  "y": 104.0,
                   "width": 360.0,
                   "height": 220.0,
                   "expression": "(x-1)^2",
@@ -3524,10 +3524,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Iteration 1",
                   "fontSize": 20
                 }
@@ -3538,10 +3538,10 @@
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Iteration 2",
                   "fontSize": 20
                 }
@@ -4550,10 +4550,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: B, C",
                 "fontSize": 20
               }
@@ -4568,10 +4568,10 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 120.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A",
                 "fontSize": 20
               }
@@ -4579,23 +4579,33 @@
             {
               "commandId": "7b77eb0c-1b21-5022-93b7-660b5fc72f6f",
               "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+              "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
               "type": "highlight_object",
               "active": true
             }
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 15,
+            "revision": 16,
             "objects": [
               {
                 "id": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -4948,10 +4958,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C",
                   "fontSize": 20
                 },
@@ -4973,10 +4983,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 },
@@ -5262,10 +5272,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C",
                   "fontSize": 20
                 }
@@ -5280,16 +5290,26 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 }
               },
               {
                 "commandId": "7b77eb0c-1b21-5022-93b7-660b5fc72f6f",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": true
@@ -5389,41 +5409,61 @@
         {
           "commands": [
             {
-              "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+              "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
               "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: C, D",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
+              "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
               "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 120.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A, B",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
+              "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+              "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+              "type": "update_object",
+              "style": {
+                "stroke": "green",
+                "fill": "green",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+              "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
               "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
               "type": "highlight_object",
               "active": false
             },
             {
-              "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+              "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
               "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
               "type": "highlight_object",
               "active": true
@@ -5431,17 +5471,17 @@
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 19,
+            "revision": 22,
             "objects": [
               {
                 "id": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -5491,11 +5531,11 @@
                 "id": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -5794,10 +5834,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: C, D",
                   "fontSize": 20
                 },
@@ -5819,10 +5859,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B",
                   "fontSize": 20
                 },
@@ -6108,10 +6148,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C",
                   "fontSize": 20
                 }
@@ -6126,10 +6166,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 }
@@ -6137,45 +6177,75 @@
               {
                 "commandId": "7b77eb0c-1b21-5022-93b7-660b5fc72f6f",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
                 "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: C, D",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
+                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
                 "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
+                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
                 "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "highlight_object",
                 "active": true
@@ -6275,41 +6345,61 @@
         {
           "commands": [
             {
-              "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+              "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
               "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: D",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
+              "commandId": "df24a2ac-08dd-5d57-8802-2585bcb2f03c",
               "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 120.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A, B (+1 more)",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
+              "commandId": "7912adf0-10f2-50cc-8aba-867d748205b9",
+              "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+              "type": "update_object",
+              "style": {
+                "stroke": "green",
+                "fill": "green",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "bf51194c-c3f7-5a37-a390-25efce8be0e8",
+              "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "56f653c8-b7a2-5933-aedf-ee92359fca84",
               "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
               "type": "highlight_object",
               "active": false
             },
             {
-              "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
+              "commandId": "410dd1f3-1fac-58ee-bb59-d7e0950cbff6",
               "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
               "type": "highlight_object",
               "active": true
@@ -6317,17 +6407,17 @@
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 23,
+            "revision": 28,
             "objects": [
               {
                 "id": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -6377,11 +6467,11 @@
                 "id": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -6431,11 +6521,11 @@
                 "id": "visual-a585a133-310b-5e68-9271-748db6055fe1",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -6680,10 +6770,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: D",
                   "fontSize": 20
                 },
@@ -6705,10 +6795,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B (+1 more)",
                   "fontSize": 20
                 },
@@ -6994,10 +7084,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C",
                   "fontSize": 20
                 }
@@ -7012,10 +7102,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 }
@@ -7023,85 +7113,135 @@
               {
                 "commandId": "7b77eb0c-1b21-5022-93b7-660b5fc72f6f",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
                 "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: C, D",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
+                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
                 "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
+                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
                 "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+                "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
                 "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: D",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
+                "commandId": "df24a2ac-08dd-5d57-8802-2585bcb2f03c",
                 "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B (+1 more)",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
+                "commandId": "7912adf0-10f2-50cc-8aba-867d748205b9",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "bf51194c-c3f7-5a37-a390-25efce8be0e8",
+                "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "56f653c8-b7a2-5933-aedf-ee92359fca84",
                 "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
+                "commandId": "410dd1f3-1fac-58ee-bb59-d7e0950cbff6",
                 "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
                 "type": "highlight_object",
                 "active": true
@@ -7201,41 +7341,61 @@
         {
           "commands": [
             {
-              "commandId": "df24a2ac-08dd-5d57-8802-2585bcb2f03c",
+              "commandId": "d9caa4ed-6410-5d39-bca7-5047239f7a29",
               "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 24.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: empty",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "7912adf0-10f2-50cc-8aba-867d748205b9",
+              "commandId": "31a53556-75f8-53e4-8b7e-23873c5a425b",
               "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 472.0,
-                "y": 120.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A, B (+2 more)",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "bf51194c-c3f7-5a37-a390-25efce8be0e8",
+              "commandId": "4bf5d0e4-4dfd-52b3-9a1e-d8080b8412cb",
+              "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+              "type": "update_object",
+              "style": {
+                "stroke": "green",
+                "fill": "green",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "8aff9793-9dd8-585b-9707-dcaf67d359c5",
+              "objectId": "visual-12924535-a8c5-50cc-a140-865b4ea0e593",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "c8fde060-0035-5868-8aba-8145673bd534",
               "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
               "type": "highlight_object",
               "active": false
             },
             {
-              "commandId": "56f653c8-b7a2-5933-aedf-ee92359fca84",
+              "commandId": "4a4764cf-505e-5d7f-80bd-84a5e18c065a",
               "objectId": "visual-12924535-a8c5-50cc-a140-865b4ea0e593",
               "type": "highlight_object",
               "active": true
@@ -7243,17 +7403,17 @@
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 27,
+            "revision": 34,
             "objects": [
               {
                 "id": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -7303,11 +7463,11 @@
                 "id": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -7357,11 +7517,11 @@
                 "id": "visual-a585a133-310b-5e68-9271-748db6055fe1",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -7411,11 +7571,11 @@
                 "id": "visual-12924535-a8c5-50cc-a140-865b4ea0e593",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -7606,10 +7766,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: empty",
                   "fontSize": 20
                 },
@@ -7631,10 +7791,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B (+2 more)",
                   "fontSize": 20
                 },
@@ -7920,10 +8080,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C",
                   "fontSize": 20
                 }
@@ -7938,10 +8098,10 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 }
@@ -7949,125 +8109,195 @@
               {
                 "commandId": "7b77eb0c-1b21-5022-93b7-660b5fc72f6f",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "dcf11b79-3039-5c39-8401-a3a1ab034bd3",
+                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
                 "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: C, D",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "4e5e4459-27a7-55aa-b843-0e2ba2bfa52f",
+                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
                 "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "68d5b7b6-6d49-539d-a54f-6bf2fc8007f1",
+                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
                 "objectId": "visual-81402f3f-7ba2-5245-9645-83b185af2d6a",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "3bd16c34-b78f-59ca-8b6c-192924256ac5",
+                "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
                 "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "582177ca-0676-5d96-abe0-0f3c9765f433",
+                "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
                 "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: D",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "71b9286a-c9e7-5066-acb4-2b05bc3b8b18",
+                "commandId": "df24a2ac-08dd-5d57-8802-2585bcb2f03c",
                 "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
                 "type": "update_object",
                 "data": {
                   "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B (+1 more)",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "39b3204c-61b6-5798-bb3c-a4a6336cbd9e",
-                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
-                "type": "highlight_object",
-                "active": false
-              },
-              {
-                "commandId": "a27e2175-e260-56dd-837d-409a26faf0d1",
-                "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
-                "type": "highlight_object",
-                "active": true
-              },
-              {
-                "commandId": "df24a2ac-08dd-5d57-8802-2585bcb2f03c",
-                "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
-                "type": "update_object",
-                "data": {
-                  "kind": "text",
-                  "x": 472.0,
-                  "y": 24.0,
-                  "width": 400.0,
-                  "height": 72.0,
-                  "text": "Frontier: empty",
-                  "fontSize": 20
-                }
-              },
-              {
                 "commandId": "7912adf0-10f2-50cc-8aba-867d748205b9",
-                "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "update_object",
-                "data": {
-                  "kind": "text",
-                  "x": 472.0,
-                  "y": 120.0,
-                  "width": 400.0,
-                  "height": 72.0,
-                  "text": "Visited: A, B (+2 more)",
-                  "fontSize": 20
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
                 }
               },
               {
                 "commandId": "bf51194c-c3f7-5a37-a390-25efce8be0e8",
                 "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "56f653c8-b7a2-5933-aedf-ee92359fca84",
+                "objectId": "visual-ce28a39e-5ca5-503f-8988-f459a0c2ef95",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "56f653c8-b7a2-5933-aedf-ee92359fca84",
+                "commandId": "410dd1f3-1fac-58ee-bb59-d7e0950cbff6",
+                "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+                "type": "highlight_object",
+                "active": true
+              },
+              {
+                "commandId": "d9caa4ed-6410-5d39-bca7-5047239f7a29",
+                "objectId": "visual-4767ae5e-a675-5d01-a258-c5f82f32e58e",
+                "type": "update_object",
+                "data": {
+                  "kind": "text",
+                  "x": 48.0,
+                  "y": 616.0,
+                  "width": 400.0,
+                  "height": 58.0,
+                  "text": "Frontier: empty",
+                  "fontSize": 20
+                }
+              },
+              {
+                "commandId": "31a53556-75f8-53e4-8b7e-23873c5a425b",
+                "objectId": "visual-b007adc7-8309-5796-a67a-346afeeaefb6",
+                "type": "update_object",
+                "data": {
+                  "kind": "text",
+                  "x": 48.0,
+                  "y": 696.0,
+                  "width": 400.0,
+                  "height": 58.0,
+                  "text": "Visited: A, B (+2 more)",
+                  "fontSize": 20
+                }
+              },
+              {
+                "commandId": "4bf5d0e4-4dfd-52b3-9a1e-d8080b8412cb",
+                "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "8aff9793-9dd8-585b-9707-dcaf67d359c5",
+                "objectId": "visual-12924535-a8c5-50cc-a140-865b4ea0e593",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "c8fde060-0035-5868-8aba-8145673bd534",
+                "objectId": "visual-a585a133-310b-5e68-9271-748db6055fe1",
+                "type": "highlight_object",
+                "active": false
+              },
+              {
+                "commandId": "4a4764cf-505e-5d7f-80bd-84a5e18c065a",
                 "objectId": "visual-12924535-a8c5-50cc-a140-865b4ea0e593",
                 "type": "highlight_object",
                 "active": true
@@ -8868,7 +9098,7 @@
               "data": {
                 "kind": "circle",
                 "x": 498.0,
-                "y": 72.0,
+                "y": 152.0,
                 "radius": 40.0
               }
             },
@@ -8889,7 +9119,7 @@
               "data": {
                 "kind": "text",
                 "x": 464.0,
-                "y": 54.0,
+                "y": 134.0,
                 "width": 68.0,
                 "height": 36.0,
                 "text": "E",
@@ -8907,7 +9137,7 @@
               "data": {
                 "kind": "circle",
                 "x": 658.0,
-                "y": 72.0,
+                "y": 152.0,
                 "radius": 40.0
               }
             },
@@ -8928,7 +9158,7 @@
               "data": {
                 "kind": "text",
                 "x": 624.0,
-                "y": 54.0,
+                "y": 134.0,
                 "width": 68.0,
                 "height": 36.0,
                 "text": "F",
@@ -8946,7 +9176,7 @@
               "data": {
                 "kind": "circle",
                 "x": 818.0,
-                "y": 72.0,
+                "y": 152.0,
                 "radius": 40.0
               }
             },
@@ -8967,7 +9197,7 @@
               "data": {
                 "kind": "text",
                 "x": 784.0,
-                "y": 54.0,
+                "y": 134.0,
                 "width": 68.0,
                 "height": 36.0,
                 "text": "G",
@@ -8985,7 +9215,7 @@
               "data": {
                 "kind": "circle",
                 "x": 978.0,
-                "y": 72.0,
+                "y": 152.0,
                 "radius": 40.0
               }
             },
@@ -9006,7 +9236,7 @@
               "data": {
                 "kind": "text",
                 "x": 944.0,
-                "y": 54.0,
+                "y": 134.0,
                 "width": 68.0,
                 "height": 36.0,
                 "text": "H",
@@ -9244,7 +9474,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -9266,7 +9496,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -9297,7 +9527,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -9319,7 +9549,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -9350,7 +9580,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -9372,7 +9602,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -9403,7 +9633,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -9425,7 +9655,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -9612,7 +9842,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -9633,7 +9863,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -9651,7 +9881,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -9672,7 +9902,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -9690,7 +9920,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -9711,7 +9941,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -9729,7 +9959,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -9750,7 +9980,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -9956,10 +10186,10 @@
               "type": "draw_arrow",
               "data": {
                 "kind": "arrow",
-                "x1": 375.48170285326546,
-                "y1": 170.01463771738764,
-                "x2": 460.51829714673454,
-                "y2": 101.98536228261237
+                "x1": 383.97566169061525,
+                "y1": 186.20730149281542,
+                "x2": 452.02433830938475,
+                "y2": 165.79269850718458
               }
             }
           ],
@@ -10193,7 +10423,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -10215,7 +10445,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -10246,7 +10476,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -10268,7 +10498,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -10299,7 +10529,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -10321,7 +10551,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -10352,7 +10582,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -10374,7 +10604,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -10503,10 +10733,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 },
                 "semantic": {
                   "label": "b-e [fixture-routed-graph:b-e]",
@@ -10693,7 +10923,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -10714,7 +10944,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -10732,7 +10962,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -10753,7 +10983,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -10771,7 +11001,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -10792,7 +11022,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -10810,7 +11040,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -10831,7 +11061,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -10936,10 +11166,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 }
               }
             ],
@@ -11100,10 +11330,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 152.0,
-                "x2": 114.0,
-                "y2": 125.0
+                "x1": 162.0,
+                "y1": 200.0,
+                "x2": 285.0,
+                "y2": 200.0
               }
             },
             {
@@ -11126,10 +11356,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 125.0,
-                "x2": 586.0,
-                "y2": 125.0
+                "x1": 285.0,
+                "y1": 200.0,
+                "x2": 285.0,
+                "y2": 253.0
               }
             },
             {
@@ -11152,10 +11382,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 586.0,
-                "y1": 125.0,
-                "x2": 586.0,
-                "y2": 72.0
+                "x1": 285.0,
+                "y1": 253.0,
+                "x2": 658.0,
+                "y2": 253.0
               }
             },
             {
@@ -11178,10 +11408,10 @@
               "type": "draw_arrow",
               "data": {
                 "kind": "arrow",
-                "x1": 586.0,
-                "y1": 72.0,
-                "x2": 610.0,
-                "y2": 72.0
+                "x1": 658.0,
+                "y1": 253.0,
+                "x2": 658.0,
+                "y2": 200.0
               }
             },
             {
@@ -11204,10 +11434,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 152.0,
-                "x2": 114.0,
-                "y2": 125.0
+                "x1": 162.0,
+                "y1": 200.0,
+                "x2": 285.0,
+                "y2": 200.0
               }
             },
             {
@@ -11230,10 +11460,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 125.0,
-                "x2": 746.0,
-                "y2": 125.0
+                "x1": 285.0,
+                "y1": 200.0,
+                "x2": 285.0,
+                "y2": 253.0
               }
             },
             {
@@ -11256,10 +11486,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 746.0,
-                "y1": 125.0,
-                "x2": 746.0,
-                "y2": 72.0
+                "x1": 285.0,
+                "y1": 253.0,
+                "x2": 818.0,
+                "y2": 253.0
               }
             },
             {
@@ -11282,10 +11512,10 @@
               "type": "draw_arrow",
               "data": {
                 "kind": "arrow",
-                "x1": 746.0,
-                "y1": 72.0,
-                "x2": 770.0,
-                "y2": 72.0
+                "x1": 818.0,
+                "y1": 253.0,
+                "x2": 818.0,
+                "y2": 200.0
               }
             },
             {
@@ -11309,9 +11539,9 @@
               "data": {
                 "kind": "arrow",
                 "x1": 866.0,
-                "y1": 72.0,
+                "y1": 152.0,
                 "x2": 930.0,
-                "y2": 72.0
+                "y2": 152.0
               }
             },
             {
@@ -11334,10 +11564,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 120.0,
-                "x2": 114.0,
-                "y2": 144.0
+                "x1": 162.0,
+                "y1": 72.0,
+                "x2": 285.0,
+                "y2": 72.0
               }
             },
             {
@@ -11360,10 +11590,10 @@
               "type": "draw_line",
               "data": {
                 "kind": "line",
-                "x1": 114.0,
-                "y1": 144.0,
-                "x2": 978.0,
-                "y2": 144.0
+                "x1": 285.0,
+                "y1": 72.0,
+                "x2": 285.0,
+                "y2": 19.0
               }
             },
             {
@@ -11383,19 +11613,45 @@
                   }
                 ]
               },
+              "type": "draw_line",
+              "data": {
+                "kind": "line",
+                "x1": 285.0,
+                "y1": 19.0,
+                "x2": 978.0,
+                "y2": 19.0
+              }
+            },
+            {
+              "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+              "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+              "semantic": {
+                "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                "role": "connection",
+                "relationships": [
+                  {
+                    "type": "connects_to",
+                    "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                  },
+                  {
+                    "type": "connects_to",
+                    "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                  }
+                ]
+              },
               "type": "draw_arrow",
               "data": {
                 "kind": "arrow",
                 "x1": 978.0,
-                "y1": 144.0,
+                "y1": 19.0,
                 "x2": 978.0,
-                "y2": 120.0
+                "y2": 104.0
               }
             }
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 32,
+            "revision": 33,
             "objects": [
               {
                 "id": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
@@ -11623,7 +11879,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -11645,7 +11901,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -11676,7 +11932,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -11698,7 +11954,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -11729,7 +11985,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -11751,7 +12007,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -11782,7 +12038,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -11804,7 +12060,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -11933,10 +12189,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 },
                 "semantic": {
                   "label": "b-e [fixture-routed-graph:b-e]",
@@ -11966,10 +12222,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-f [fixture-routed-graph:c-f]",
@@ -11999,10 +12255,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-f [fixture-routed-graph:c-f]",
@@ -12032,10 +12288,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-f [fixture-routed-graph:c-f]",
@@ -12065,10 +12321,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-f [fixture-routed-graph:c-f]",
@@ -12098,10 +12354,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-g [fixture-routed-graph:c-g]",
@@ -12131,10 +12387,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-g [fixture-routed-graph:c-g]",
@@ -12164,10 +12420,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-g [fixture-routed-graph:c-g]",
@@ -12197,10 +12453,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-g [fixture-routed-graph:c-g]",
@@ -12231,9 +12487,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 },
                 "semantic": {
                   "label": "g-h [fixture-routed-graph:g-h]",
@@ -12263,10 +12519,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 },
                 "semantic": {
                   "label": "part 1 a-h [fixture-routed-graph:a-h]",
@@ -12296,10 +12552,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 2 a-h [fixture-routed-graph:a-h]",
@@ -12328,14 +12584,47 @@
                   "strokeWidth": 3
                 },
                 "data": {
-                  "kind": "arrow",
-                  "x1": 978.0,
-                  "y1": 144.0,
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 3 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "author": "tutor",
+                "sourceTurnId": null,
+                "revision": 1,
+                "highlighted": false,
+                "style": {
+                  "stroke": "ink",
+                  "fill": "none",
+                  "strokeWidth": 3
+                },
+                "data": {
+                  "kind": "arrow",
+                  "x1": 978.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 104.0
+                },
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
                   "role": "connection",
                   "relationships": [
                     {
@@ -12519,7 +12808,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -12540,7 +12829,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -12558,7 +12847,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -12579,7 +12868,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -12597,7 +12886,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -12618,7 +12907,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -12636,7 +12925,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -12657,7 +12946,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -12762,10 +13051,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 }
               },
               {
@@ -12788,10 +13077,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -12814,10 +13103,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -12840,10 +13129,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -12866,10 +13155,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -12892,10 +13181,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -12918,10 +13207,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -12944,10 +13233,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -12970,10 +13259,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -12997,9 +13286,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 }
               },
               {
@@ -13022,10 +13311,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 }
               },
               {
@@ -13048,10 +13337,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 }
               },
               {
@@ -13071,13 +13360,39 @@
                     }
                   ]
                 },
+                "type": "draw_line",
+                "data": {
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 19.0
+                }
+              },
+              {
+                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                },
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
                   "x1": 978.0,
-                  "y1": 144.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 104.0
                 }
               }
             ],
@@ -13318,6 +13633,15 @@
                   "toSide": "auto",
                   "gap": 8.0,
                   "labelGap": 10.0
+                },
+                {
+                  "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                  "fromId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                  "toId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d",
+                  "fromSide": "auto",
+                  "toSide": "auto",
+                  "gap": 8.0,
+                  "labelGap": 10.0
                 }
               ],
               "allowedOverlaps": []
@@ -13327,27 +13651,33 @@
         {
           "commands": [
             {
-              "commandId": "b5fabc7c-e66d-57ad-9338-0063455003c0",
+              "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
               "objectId": "visual-f2070390-46b5-5c6b-89d4-0306edbca3a8",
               "type": "highlight_object",
               "active": true
             },
             {
-              "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+              "commandId": "409c862d-d2c2-5413-854a-a03f80bb2f6e",
               "objectId": "visual-c53bc0c5-abd7-506b-bea7-1dda658befe1",
               "type": "highlight_object",
               "active": true
             },
             {
-              "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
+              "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
               "objectId": "visual-2d461fcc-82fb-5479-a3b5-a7845d5ff46b",
+              "type": "highlight_object",
+              "active": true
+            },
+            {
+              "commandId": "857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+              "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
               "type": "highlight_object",
               "active": true
             }
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 35,
+            "revision": 37,
             "objects": [
               {
                 "id": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
@@ -13575,7 +13905,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -13597,7 +13927,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -13628,7 +13958,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -13650,7 +13980,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -13681,7 +14011,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -13703,7 +14033,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -13734,7 +14064,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -13756,7 +14086,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -13885,10 +14215,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 },
                 "semantic": {
                   "label": "b-e [fixture-routed-graph:b-e]",
@@ -13918,10 +14248,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-f [fixture-routed-graph:c-f]",
@@ -13951,10 +14281,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-f [fixture-routed-graph:c-f]",
@@ -13984,10 +14314,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-f [fixture-routed-graph:c-f]",
@@ -14017,10 +14347,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-f [fixture-routed-graph:c-f]",
@@ -14050,10 +14380,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-g [fixture-routed-graph:c-g]",
@@ -14083,10 +14413,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-g [fixture-routed-graph:c-g]",
@@ -14116,10 +14446,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-g [fixture-routed-graph:c-g]",
@@ -14149,10 +14479,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-g [fixture-routed-graph:c-g]",
@@ -14183,9 +14513,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 },
                 "semantic": {
                   "label": "g-h [fixture-routed-graph:g-h]",
@@ -14215,10 +14545,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 },
                 "semantic": {
                   "label": "part 1 a-h [fixture-routed-graph:a-h]",
@@ -14248,10 +14578,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 2 a-h [fixture-routed-graph:a-h]",
@@ -14280,14 +14610,47 @@
                   "strokeWidth": 3
                 },
                 "data": {
-                  "kind": "arrow",
-                  "x1": 978.0,
-                  "y1": 144.0,
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 3 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "author": "tutor",
+                "sourceTurnId": null,
+                "revision": 2,
+                "highlighted": true,
+                "style": {
+                  "stroke": "ink",
+                  "fill": "none",
+                  "strokeWidth": 3
+                },
+                "data": {
+                  "kind": "arrow",
+                  "x1": 978.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 104.0
+                },
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
                   "role": "connection",
                   "relationships": [
                     {
@@ -14471,7 +14834,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -14492,7 +14855,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -14510,7 +14873,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -14531,7 +14894,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -14549,7 +14912,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -14570,7 +14933,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -14588,7 +14951,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -14609,7 +14972,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -14714,10 +15077,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 }
               },
               {
@@ -14740,10 +15103,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -14766,10 +15129,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -14792,10 +15155,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -14818,10 +15181,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -14844,10 +15207,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -14870,10 +15233,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -14896,10 +15259,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -14922,10 +15285,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -14949,9 +15312,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 }
               },
               {
@@ -14974,10 +15337,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 }
               },
               {
@@ -15000,10 +15363,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 }
               },
               {
@@ -15023,30 +15386,62 @@
                     }
                   ]
                 },
+                "type": "draw_line",
+                "data": {
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 19.0
+                }
+              },
+              {
+                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                },
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
                   "x1": 978.0,
-                  "y1": 144.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 104.0
                 }
               },
               {
-                "commandId": "b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
                 "objectId": "visual-f2070390-46b5-5c6b-89d4-0306edbca3a8",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "commandId": "409c862d-d2c2-5413-854a-a03f80bb2f6e",
                 "objectId": "visual-c53bc0c5-abd7-506b-bea7-1dda658befe1",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
+                "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
                 "objectId": "visual-2d461fcc-82fb-5479-a3b5-a7845d5ff46b",
+                "type": "highlight_object",
+                "active": true
+              },
+              {
+                "commandId": "857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
                 "type": "highlight_object",
                 "active": true
               }
@@ -15288,6 +15683,15 @@
                   "toSide": "auto",
                   "gap": 8.0,
                   "labelGap": 10.0
+                },
+                {
+                  "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                  "fromId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                  "toId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d",
+                  "fromSide": "auto",
+                  "toSide": "auto",
+                  "gap": 8.0,
+                  "labelGap": 10.0
                 }
               ],
               "allowedOverlaps": []
@@ -15297,8 +15701,8 @@
         {
           "commands": [
             {
-              "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
-              "id": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+              "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
+              "id": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
               "semantic": {
                 "label": "frontier [fixture-routed-graph:walk]",
                 "role": "traversal_frontier"
@@ -15306,17 +15710,17 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 408.0,
-                "y": 184.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: B, C (+1 more)",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
-              "id": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+              "commandId": "77c91c3a-7c7a-5058-8ac3-2a59780274a9",
+              "id": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
               "semantic": {
                 "label": "visited [fixture-routed-graph:walk]",
                 "role": "traversal_visited"
@@ -15324,16 +15728,26 @@
               "type": "write_text",
               "data": {
                 "kind": "text",
-                "x": 24.0,
-                "y": 280.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
+              "commandId": "3c63ca88-5f69-5b48-8da9-21685131bf5b",
+              "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "6ba7aaa6-046e-590c-8c2c-735f358eff2e",
               "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
               "type": "highlight_object",
               "active": true
@@ -15341,17 +15755,17 @@
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 38,
+            "revision": 41,
             "objects": [
               {
                 "id": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -15569,7 +15983,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -15591,7 +16005,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -15622,7 +16036,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -15644,7 +16058,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -15675,7 +16089,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -15697,7 +16111,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -15728,7 +16142,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -15750,7 +16164,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -15879,10 +16293,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 },
                 "semantic": {
                   "label": "b-e [fixture-routed-graph:b-e]",
@@ -15912,10 +16326,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-f [fixture-routed-graph:c-f]",
@@ -15945,10 +16359,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-f [fixture-routed-graph:c-f]",
@@ -15978,10 +16392,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-f [fixture-routed-graph:c-f]",
@@ -16011,10 +16425,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-f [fixture-routed-graph:c-f]",
@@ -16044,10 +16458,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-g [fixture-routed-graph:c-g]",
@@ -16077,10 +16491,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-g [fixture-routed-graph:c-g]",
@@ -16110,10 +16524,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-g [fixture-routed-graph:c-g]",
@@ -16143,10 +16557,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-g [fixture-routed-graph:c-g]",
@@ -16177,9 +16591,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 },
                 "semantic": {
                   "label": "g-h [fixture-routed-graph:g-h]",
@@ -16209,10 +16623,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 },
                 "semantic": {
                   "label": "part 1 a-h [fixture-routed-graph:a-h]",
@@ -16242,10 +16656,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 2 a-h [fixture-routed-graph:a-h]",
@@ -16274,11 +16688,11 @@
                   "strokeWidth": 3
                 },
                 "data": {
-                  "kind": "arrow",
-                  "x1": 978.0,
-                  "y1": 144.0,
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 3 a-h [fixture-routed-graph:a-h]",
@@ -16296,7 +16710,40 @@
                 }
               },
               {
-                "id": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "author": "tutor",
+                "sourceTurnId": null,
+                "revision": 2,
+                "highlighted": true,
+                "style": {
+                  "stroke": "ink",
+                  "fill": "none",
+                  "strokeWidth": 3
+                },
+                "data": {
+                  "kind": "arrow",
+                  "x1": 978.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 104.0
+                },
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
                 "author": "tutor",
                 "sourceTurnId": null,
                 "revision": 1,
@@ -16308,10 +16755,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 184.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C (+1 more)",
                   "fontSize": 20
                 },
@@ -16321,7 +16768,7 @@
                 }
               },
               {
-                "id": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "id": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
                 "author": "tutor",
                 "sourceTurnId": null,
                 "revision": 1,
@@ -16333,10 +16780,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 24.0,
-                  "y": 280.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 },
@@ -16515,7 +16962,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -16536,7 +16983,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -16554,7 +17001,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -16575,7 +17022,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -16593,7 +17040,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -16614,7 +17061,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -16632,7 +17079,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -16653,7 +17100,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -16758,10 +17205,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 }
               },
               {
@@ -16784,10 +17231,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -16810,10 +17257,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -16836,10 +17283,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -16862,10 +17309,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -16888,10 +17335,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -16914,10 +17361,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -16940,10 +17387,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -16966,10 +17413,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -16993,9 +17440,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 }
               },
               {
@@ -17018,10 +17465,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 }
               },
               {
@@ -17044,10 +17491,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 }
               },
               {
@@ -17067,36 +17514,68 @@
                     }
                   ]
                 },
+                "type": "draw_line",
+                "data": {
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 19.0
+                }
+              },
+              {
+                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                },
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
                   "x1": 978.0,
-                  "y1": 144.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 104.0
                 }
               },
               {
-                "commandId": "b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
                 "objectId": "visual-f2070390-46b5-5c6b-89d4-0306edbca3a8",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "commandId": "409c862d-d2c2-5413-854a-a03f80bb2f6e",
                 "objectId": "visual-c53bc0c5-abd7-506b-bea7-1dda658befe1",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
+                "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
                 "objectId": "visual-2d461fcc-82fb-5479-a3b5-a7845d5ff46b",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
-                "id": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+                "commandId": "857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "type": "highlight_object",
+                "active": true
+              },
+              {
+                "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
+                "id": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
                 "semantic": {
                   "label": "frontier [fixture-routed-graph:walk]",
                   "role": "traversal_frontier"
@@ -17104,17 +17583,17 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 184.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C (+1 more)",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
-                "id": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "commandId": "77c91c3a-7c7a-5058-8ac3-2a59780274a9",
+                "id": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
                 "semantic": {
                   "label": "visited [fixture-routed-graph:walk]",
                   "role": "traversal_visited"
@@ -17122,16 +17601,26 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 24.0,
-                  "y": 280.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
+                "commandId": "3c63ca88-5f69-5b48-8da9-21685131bf5b",
+                "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "6ba7aaa6-046e-590c-8c2c-735f358eff2e",
                 "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
                 "type": "highlight_object",
                 "active": true
@@ -17374,6 +17863,15 @@
                   "toSide": "auto",
                   "gap": 8.0,
                   "labelGap": 10.0
+                },
+                {
+                  "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                  "fromId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                  "toId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d",
+                  "fromSide": "auto",
+                  "toSide": "auto",
+                  "gap": 8.0,
+                  "labelGap": 10.0
                 }
               ],
               "allowedOverlaps": []
@@ -17383,41 +17881,61 @@
         {
           "commands": [
             {
-              "commandId": "cb5ae7d1-6142-5eab-b72c-2b63e325b575",
-              "objectId": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+              "commandId": "9888dbed-75ab-5642-a580-2807cb5a5e07",
+              "objectId": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 408.0,
-                "y": 184.0,
+                "x": 48.0,
+                "y": 616.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Frontier: C, H (+2 more)",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "77c91c3a-7c7a-5058-8ac3-2a59780274a9",
-              "objectId": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+              "commandId": "3544da2b-2b2e-5b88-8a3e-c60df141c5e4",
+              "objectId": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
               "type": "update_object",
               "data": {
                 "kind": "text",
-                "x": 24.0,
-                "y": 280.0,
+                "x": 48.0,
+                "y": 696.0,
                 "width": 400.0,
-                "height": 72.0,
+                "height": 58.0,
                 "text": "Visited: A, B",
                 "fontSize": 20
               }
             },
             {
-              "commandId": "3c63ca88-5f69-5b48-8da9-21685131bf5b",
+              "commandId": "5be22c0f-5f3d-561d-96fa-dfe44988330d",
+              "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+              "type": "update_object",
+              "style": {
+                "stroke": "green",
+                "fill": "green",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "6ca11166-3ffa-5a7c-bbb6-64982f4fd31a",
+              "objectId": "visual-a0d6860c-e2ff-5eb0-8022-74b7ff969f67",
+              "type": "update_object",
+              "style": {
+                "stroke": "blue",
+                "fill": "blue",
+                "strokeWidth": 3
+              }
+            },
+            {
+              "commandId": "ba7e4ce3-d76a-5572-992e-faa3a208cc14",
               "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
               "type": "highlight_object",
               "active": false
             },
             {
-              "commandId": "6ba7aaa6-046e-590c-8c2c-735f358eff2e",
+              "commandId": "a4e7bb77-638f-5a4d-9c40-e0b7024f025c",
               "objectId": "visual-a0d6860c-e2ff-5eb0-8022-74b7ff969f67",
               "type": "highlight_object",
               "active": true
@@ -17425,17 +17943,17 @@
           ],
           "board": {
             "protocolVersion": "1.0",
-            "revision": 42,
+            "revision": 47,
             "objects": [
               {
                 "id": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 3,
+                "revision": 5,
                 "highlighted": false,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "green",
+                  "fill": "green",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -17484,11 +18002,11 @@
                 "id": "visual-a0d6860c-e2ff-5eb0-8022-74b7ff969f67",
                 "author": "tutor",
                 "sourceTurnId": null,
-                "revision": 2,
+                "revision": 3,
                 "highlighted": true,
                 "style": {
-                  "stroke": "ink",
-                  "fill": "none",
+                  "stroke": "blue",
+                  "fill": "blue",
                   "strokeWidth": 3
                 },
                 "data": {
@@ -17653,7 +18171,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -17675,7 +18193,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -17706,7 +18224,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -17728,7 +18246,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -17759,7 +18277,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -17781,7 +18299,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -17812,7 +18330,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 },
                 "semantic": {
@@ -17834,7 +18352,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -17963,10 +18481,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 },
                 "semantic": {
                   "label": "b-e [fixture-routed-graph:b-e]",
@@ -17996,10 +18514,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-f [fixture-routed-graph:c-f]",
@@ -18029,10 +18547,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-f [fixture-routed-graph:c-f]",
@@ -18062,10 +18580,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-f [fixture-routed-graph:c-f]",
@@ -18095,10 +18613,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-f [fixture-routed-graph:c-f]",
@@ -18128,10 +18646,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 1 c-g [fixture-routed-graph:c-g]",
@@ -18161,10 +18679,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 2 c-g [fixture-routed-graph:c-g]",
@@ -18194,10 +18712,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 },
                 "semantic": {
                   "label": "part 3 c-g [fixture-routed-graph:c-g]",
@@ -18227,10 +18745,10 @@
                 },
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 },
                 "semantic": {
                   "label": "part 4 c-g [fixture-routed-graph:c-g]",
@@ -18261,9 +18779,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 },
                 "semantic": {
                   "label": "g-h [fixture-routed-graph:g-h]",
@@ -18293,10 +18811,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 },
                 "semantic": {
                   "label": "part 1 a-h [fixture-routed-graph:a-h]",
@@ -18326,10 +18844,10 @@
                 },
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 2 a-h [fixture-routed-graph:a-h]",
@@ -18358,11 +18876,11 @@
                   "strokeWidth": 3
                 },
                 "data": {
-                  "kind": "arrow",
-                  "x1": 978.0,
-                  "y1": 144.0,
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 19.0
                 },
                 "semantic": {
                   "label": "part 3 a-h [fixture-routed-graph:a-h]",
@@ -18380,7 +18898,40 @@
                 }
               },
               {
-                "id": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "author": "tutor",
+                "sourceTurnId": null,
+                "revision": 2,
+                "highlighted": true,
+                "style": {
+                  "stroke": "ink",
+                  "fill": "none",
+                  "strokeWidth": 3
+                },
+                "data": {
+                  "kind": "arrow",
+                  "x1": 978.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 104.0
+                },
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
                 "author": "tutor",
                 "sourceTurnId": null,
                 "revision": 2,
@@ -18392,10 +18943,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 184.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: C, H (+2 more)",
                   "fontSize": 20
                 },
@@ -18405,7 +18956,7 @@
                 }
               },
               {
-                "id": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "id": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
                 "author": "tutor",
                 "sourceTurnId": null,
                 "revision": 2,
@@ -18417,10 +18968,10 @@
                 },
                 "data": {
                   "kind": "text",
-                  "x": 24.0,
-                  "y": 280.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A, B",
                   "fontSize": 20
                 },
@@ -18599,7 +19150,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 498.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -18620,7 +19171,7 @@
                 "data": {
                   "kind": "text",
                   "x": 464.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "E",
@@ -18638,7 +19189,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 658.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -18659,7 +19210,7 @@
                 "data": {
                   "kind": "text",
                   "x": 624.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "F",
@@ -18677,7 +19228,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 818.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -18698,7 +19249,7 @@
                 "data": {
                   "kind": "text",
                   "x": 784.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "G",
@@ -18716,7 +19267,7 @@
                 "data": {
                   "kind": "circle",
                   "x": 978.0,
-                  "y": 72.0,
+                  "y": 152.0,
                   "radius": 40.0
                 }
               },
@@ -18737,7 +19288,7 @@
                 "data": {
                   "kind": "text",
                   "x": 944.0,
-                  "y": 54.0,
+                  "y": 134.0,
                   "width": 68.0,
                   "height": 36.0,
                   "text": "H",
@@ -18842,10 +19393,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 375.48170285326546,
-                  "y1": 170.01463771738764,
-                  "x2": 460.51829714673454,
-                  "y2": 101.98536228261237
+                  "x1": 383.97566169061525,
+                  "y1": 186.20730149281542,
+                  "x2": 452.02433830938475,
+                  "y2": 165.79269850718458
                 }
               },
               {
@@ -18868,10 +19419,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -18894,10 +19445,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -18920,10 +19471,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 586.0,
-                  "y1": 125.0,
-                  "x2": 586.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -18946,10 +19497,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 586.0,
-                  "y1": 72.0,
-                  "x2": 610.0,
-                  "y2": 72.0
+                  "x1": 658.0,
+                  "y1": 253.0,
+                  "x2": 658.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -18972,10 +19523,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 152.0,
-                  "x2": 114.0,
-                  "y2": 125.0
+                  "x1": 162.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -18998,10 +19549,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 125.0
+                  "x1": 285.0,
+                  "y1": 200.0,
+                  "x2": 285.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -19024,10 +19575,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 746.0,
-                  "y1": 125.0,
-                  "x2": 746.0,
-                  "y2": 72.0
+                  "x1": 285.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 253.0
                 }
               },
               {
@@ -19050,10 +19601,10 @@
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
-                  "x1": 746.0,
-                  "y1": 72.0,
-                  "x2": 770.0,
-                  "y2": 72.0
+                  "x1": 818.0,
+                  "y1": 253.0,
+                  "x2": 818.0,
+                  "y2": 200.0
                 }
               },
               {
@@ -19077,9 +19628,9 @@
                 "data": {
                   "kind": "arrow",
                   "x1": 866.0,
-                  "y1": 72.0,
+                  "y1": 152.0,
                   "x2": 930.0,
-                  "y2": 72.0
+                  "y2": 152.0
                 }
               },
               {
@@ -19102,10 +19653,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 120.0,
-                  "x2": 114.0,
-                  "y2": 144.0
+                  "x1": 162.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 72.0
                 }
               },
               {
@@ -19128,10 +19679,10 @@
                 "type": "draw_line",
                 "data": {
                   "kind": "line",
-                  "x1": 114.0,
-                  "y1": 144.0,
-                  "x2": 978.0,
-                  "y2": 144.0
+                  "x1": 285.0,
+                  "y1": 72.0,
+                  "x2": 285.0,
+                  "y2": 19.0
                 }
               },
               {
@@ -19151,36 +19702,68 @@
                     }
                   ]
                 },
+                "type": "draw_line",
+                "data": {
+                  "kind": "line",
+                  "x1": 285.0,
+                  "y1": 19.0,
+                  "x2": 978.0,
+                  "y2": 19.0
+                }
+              },
+              {
+                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "id": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "semantic": {
+                  "label": "part 4 a-h [fixture-routed-graph:a-h]",
+                  "role": "connection",
+                  "relationships": [
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9"
+                    },
+                    {
+                      "type": "connects_to",
+                      "targetId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d"
+                    }
+                  ]
+                },
                 "type": "draw_arrow",
                 "data": {
                   "kind": "arrow",
                   "x1": 978.0,
-                  "y1": 144.0,
+                  "y1": 19.0,
                   "x2": 978.0,
-                  "y2": 120.0
+                  "y2": 104.0
                 }
               },
               {
-                "commandId": "b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
                 "objectId": "visual-f2070390-46b5-5c6b-89d4-0306edbca3a8",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "bf014adb-1845-5943-8eb6-6ecce514e6d7",
+                "commandId": "409c862d-d2c2-5413-854a-a03f80bb2f6e",
                 "objectId": "visual-c53bc0c5-abd7-506b-bea7-1dda658befe1",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "973e3101-35f2-5bd4-a82a-85adc9472b20",
+                "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
                 "objectId": "visual-2d461fcc-82fb-5479-a3b5-a7845d5ff46b",
                 "type": "highlight_object",
                 "active": true
               },
               {
-                "commandId": "bb6e1d6d-df13-5852-a6cb-fb11efb69694",
-                "id": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
+                "commandId": "857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
+                "type": "highlight_object",
+                "active": true
+              },
+              {
+                "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
+                "id": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
                 "semantic": {
                   "label": "frontier [fixture-routed-graph:walk]",
                   "role": "traversal_frontier"
@@ -19188,17 +19771,17 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 408.0,
-                  "y": 184.0,
+                  "x": 48.0,
+                  "y": 616.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Frontier: B, C (+1 more)",
                   "fontSize": 20
                 }
               },
               {
-                "commandId": "f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
-                "id": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
+                "commandId": "77c91c3a-7c7a-5058-8ac3-2a59780274a9",
+                "id": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
                 "semantic": {
                   "label": "visited [fixture-routed-graph:walk]",
                   "role": "traversal_visited"
@@ -19206,56 +19789,86 @@
                 "type": "write_text",
                 "data": {
                   "kind": "text",
-                  "x": 24.0,
-                  "y": 280.0,
+                  "x": 48.0,
+                  "y": 696.0,
                   "width": 400.0,
-                  "height": 72.0,
+                  "height": 58.0,
                   "text": "Visited: A",
-                  "fontSize": 20
-                }
-              },
-              {
-                "commandId": "c69ac044-7563-5db8-9bd0-e9007d39d2f2",
-                "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
-                "type": "highlight_object",
-                "active": true
-              },
-              {
-                "commandId": "cb5ae7d1-6142-5eab-b72c-2b63e325b575",
-                "objectId": "visual-409c862d-d2c2-5413-854a-a03f80bb2f6e",
-                "type": "update_object",
-                "data": {
-                  "kind": "text",
-                  "x": 408.0,
-                  "y": 184.0,
-                  "width": 400.0,
-                  "height": 72.0,
-                  "text": "Frontier: C, H (+2 more)",
-                  "fontSize": 20
-                }
-              },
-              {
-                "commandId": "77c91c3a-7c7a-5058-8ac3-2a59780274a9",
-                "objectId": "visual-857b214b-2b6f-5eb2-b7be-d90bb6ca5290",
-                "type": "update_object",
-                "data": {
-                  "kind": "text",
-                  "x": 24.0,
-                  "y": 280.0,
-                  "width": 400.0,
-                  "height": 72.0,
-                  "text": "Visited: A, B",
                   "fontSize": 20
                 }
               },
               {
                 "commandId": "3c63ca88-5f69-5b48-8da9-21685131bf5b",
                 "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "6ba7aaa6-046e-590c-8c2c-735f358eff2e",
+                "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                "type": "highlight_object",
+                "active": true
+              },
+              {
+                "commandId": "9888dbed-75ab-5642-a580-2807cb5a5e07",
+                "objectId": "visual-f1e5acf1-b88e-5a4c-b8fb-aa090b13c230",
+                "type": "update_object",
+                "data": {
+                  "kind": "text",
+                  "x": 48.0,
+                  "y": 616.0,
+                  "width": 400.0,
+                  "height": 58.0,
+                  "text": "Frontier: C, H (+2 more)",
+                  "fontSize": 20
+                }
+              },
+              {
+                "commandId": "3544da2b-2b2e-5b88-8a3e-c60df141c5e4",
+                "objectId": "visual-cb5ae7d1-6142-5eab-b72c-2b63e325b575",
+                "type": "update_object",
+                "data": {
+                  "kind": "text",
+                  "x": 48.0,
+                  "y": 696.0,
+                  "width": 400.0,
+                  "height": 58.0,
+                  "text": "Visited: A, B",
+                  "fontSize": 20
+                }
+              },
+              {
+                "commandId": "5be22c0f-5f3d-561d-96fa-dfe44988330d",
+                "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                "type": "update_object",
+                "style": {
+                  "stroke": "green",
+                  "fill": "green",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "6ca11166-3ffa-5a7c-bbb6-64982f4fd31a",
+                "objectId": "visual-a0d6860c-e2ff-5eb0-8022-74b7ff969f67",
+                "type": "update_object",
+                "style": {
+                  "stroke": "blue",
+                  "fill": "blue",
+                  "strokeWidth": 3
+                }
+              },
+              {
+                "commandId": "ba7e4ce3-d76a-5572-992e-faa3a208cc14",
+                "objectId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
                 "type": "highlight_object",
                 "active": false
               },
               {
-                "commandId": "6ba7aaa6-046e-590c-8c2c-735f358eff2e",
+                "commandId": "a4e7bb77-638f-5a4d-9c40-e0b7024f025c",
                 "objectId": "visual-a0d6860c-e2ff-5eb0-8022-74b7ff969f67",
                 "type": "highlight_object",
                 "active": true
@@ -19492,6 +20105,15 @@
                 },
                 {
                   "objectId": "visual-2d461fcc-82fb-5479-a3b5-a7845d5ff46b",
+                  "fromId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
+                  "toId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d",
+                  "fromSide": "auto",
+                  "toSide": "auto",
+                  "gap": 8.0,
+                  "labelGap": 10.0
+                },
+                {
+                  "objectId": "visual-b5fabc7c-e66d-57ad-9338-0063455003c0",
                   "fromId": "visual-38d5ff55-1d8c-5128-a4b4-5526d9b627a9",
                   "toId": "visual-3b406cd6-385d-5bf1-8e1c-0d97b207382d",
                   "fromSide": "auto",

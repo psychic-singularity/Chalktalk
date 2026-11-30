@@ -10,6 +10,15 @@ from pydantic import ValidationError
 from app.config import REPO_ROOT
 
 commands: ContextVar[list | None] = ContextVar("diagnostic_commands", default=None)
+request_trace: ContextVar[dict | None] = ContextVar("teaching_request_trace", default=None)
+
+
+def trace_event(settings, event, **identities):
+    """Temporary opt-in correlation; never pass narration, prompts, audio or credentials."""
+    if settings.teaching_diagnostics:
+        logging.getLogger(__name__).warning(
+            "teaching_trace %s", json.dumps({"event": event, **identities}, sort_keys=True)
+        )
 
 
 def record_rejection(context, provider, attempt, stage, raw, compiled, error, secrets):

@@ -33,7 +33,7 @@ export function BackendStatus() {
   }, [attempt]);
 
   return (
-    <section className="rounded-2xl border border-emerald-900/15 bg-white p-5">
+    <section className="connection-details">
       <h2 className="font-semibold">Classroom connection</h2>
       <p role="status" className="mt-3 text-sm leading-6">
         {status === "checking" && "Checking backend…"}
@@ -52,9 +52,6 @@ export function BackendStatus() {
       >
         Check connection
       </button>
-      <p className="mt-3 text-xs leading-5 text-slate-500">
-        Connection status only. AI providers are not connected in this preview.
-      </p>
     </section>
   );
 }

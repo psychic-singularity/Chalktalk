@@ -333,6 +333,14 @@ export function createSessionStore() {
           interruption ||
           get().session?.resumeAvailable
         );
+        if (process.env.NODE_ENV === "development")
+          console.debug("teaching_trace", {
+            event: "listening_gate",
+            session_id: get().session?.id,
+            turn_id: get().turn?.turnId,
+            contextual,
+            retry: !!get().retry,
+          });
         const gate = pendingQuestionRequestId
           ? get().interrupt(true)
           : get().retry
@@ -358,6 +366,7 @@ export function createSessionStore() {
         });
       },
       resume: async () => {
+        if (get().busy || get().retry) return;
         if (get().session?.activeTurnId || pendingQuestionRequestId)
           await get().interrupt();
         const s = get().session;
@@ -367,13 +376,15 @@ export function createSessionStore() {
           baseRevision: s.boardRevision,
           epoch: s.epoch,
         });
+        pendingQuestionRequestId = body.requestId;
         set({ phase: "THINKING" });
         metrics.beginTurn();
-        await mutate(async () =>
+        await mutate(async () => {
           acceptLesson(
             await request(`/sessions/${s.id}/resume`, lessonStateSchema, body),
-          ),
-        );
+          );
+          pendingQuestionRequestId = undefined;
+        });
       },
       start: async (p) => {
         if (
@@ -403,6 +414,7 @@ export function createSessionStore() {
       ask: async (question, options = {}) => {
         if (get().busy || get().retry) return;
         if (get().session?.activeTurnId) await get().interrupt();
+        if (get().busy || get().retry) return;
         const s = get().session;
         if (!s || s.activeTurnId || get().retry) return;
         const body = {
@@ -413,6 +425,12 @@ export function createSessionStore() {
         };
         metrics.beginTurn();
         pendingQuestionRequestId = body.requestId;
+        if (process.env.NODE_ENV === "development")
+          console.debug("teaching_trace", {
+            event: "question_submitted",
+            request_id: body.requestId,
+            session_id: s.id,
+          });
         captureFailed = false;
         set({ phase: "THINKING" });
         await mutate(async () => {

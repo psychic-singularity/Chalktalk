@@ -53,15 +53,16 @@ export function TeachingAudio({
   return (
     <section
       aria-label="Tutor audio"
-      className="space-y-2 rounded-xl border p-4"
+      className="tutor-audio"
+      data-playback-state={view.state}
     >
-      <p className="text-sm">
+      <p className="sr-only">
         Live ElevenLabs tutor audio. Drawings follow aligned spoken phrases. Use
         the microphone to ask a doubt, or Stop audio and Resume lesson to
         continue later. Completed drawings are kept. Text teaching remains
         available.
       </p>
-      <div className="flex flex-wrap gap-3">
+      <div className="audio-buttons">
         <button
           type="button"
           disabled={(!next && !canResumePending) || locked || view.running}
@@ -139,7 +140,7 @@ export function TeachingAudio({
       {view.running && session.session?.captionsEnabled && next && (
         <p aria-label="Current narration">{next.narration}</p>
       )}
-      <p role="status">
+      <p role="status" className="playback-status">
         {view.state === "loading"
           ? "Preparing tutor audio…"
           : view.state === "playing"

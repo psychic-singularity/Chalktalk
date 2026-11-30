@@ -28,11 +28,13 @@ from app.schemas.teaching import (
 from app.services.graph_facts import traversal_previews
 from app.services.references import Clarification, resolve_reference
 from app.services.semantic_graph import graph_context
+from app.services.teaching_diagnostics import trace_event
 from app.services.teaching_quality import (
     TeachingValidationError,
     academic_terms,
     annotate_fixture,
     available_concepts,
+    is_contextual_doubt,
     teaching_focus,
     validate_teaching,
 )
@@ -255,6 +257,12 @@ class TeachingService:
             if body.requestId in s.cancelled_requests:
                 raise SessionError(409, "question_cancelled", "This question was interrupted.")
             if (prior := self.replay(s, body, "question")) is not None:
+                trace_event(
+                    self.settings,
+                    "question_replayed",
+                    request_id=body.requestId,
+                    turn_id=prior["turnId"],
+                )
                 return prior
             if s.active:
                 raise SessionError(
@@ -331,6 +339,13 @@ class TeachingService:
                 "resumeEpoch": resuming.get("resumeEpoch") if resuming else None,
             }
             s.turns[tid], s.active = t, tid
+            trace_event(
+                self.settings,
+                "question_accepted",
+                request_id=body.requestId,
+                turn_id=tid,
+                question_id=message["id"],
+            )
             s.current_turn, s.state = tid, "THINKING"
             self.schedule(s, t)
             return self.remember(s, body, "question", self.turn_view(s, tid))
@@ -863,6 +878,20 @@ class TeachingService:
                 {"language": "en", "question": "pythagoras", "segmentIndex": 0}
             ).model_dump()["operations"][:1],
         }
+        interrupted = t.get("interruptionContext") or {}
+        step = (interrupted.get("pendingPlan") or {}).get("teaching")
+        if (
+            is_contextual_doubt(context)
+            and step
+            and interrupted.get("lesson", {}).get("lessonId") == lesson["lessonId"]
+        ):
+            # Clarification coverage/prefetch must not select the next curriculum step.
+            context["teachingFocus"] = {
+                "conceptId": step["conceptId"],
+                "prerequisiteConceptIds": list(step.get("prerequisiteConceptIds", [])),
+                "goal": "Clarify the interrupted step without advancing the lesson.",
+                "review": step["conceptId"] in introduced,
+            }
         context = TeachingContext.model_validate(context).model_dump()
         if len(json.dumps(context, ensure_ascii=False).encode()) > 102400:
             raise ValueError("Planner context exceeds budget; start a new session")
@@ -1155,6 +1184,14 @@ class TeachingService:
                 )
                 t["lesson"] = plan.lesson.model_dump()
                 t["segments"].append(plan_payload(segment))
+                trace_event(
+                    self.settings,
+                    "segment_ready",
+                    turn_id=t["id"],
+                    question_id=t["student"],
+                    segment_id=segment.segmentId,
+                    segment_index=segment.index,
+                )
                 s.state = "TEACHING"
                 t.setdefault("visualBindings", {})[segment.segmentId] = getattr(
                     prepared, "visual_bindings", {}
@@ -1272,6 +1309,14 @@ class TeachingService:
             if segment["check"] and "?" not in delivered_text and "？" not in delivered_text:
                 delivered_text += "\nCheck: " + segment["check"]
             tutor_id = uid()
+            trace_event(
+                self.settings,
+                "segment_delivered",
+                request_id=body.requestId,
+                turn_id=t["id"],
+                segment_id=segment["segmentId"],
+                segment_index=body.segmentIndex,
+            )
             s.messages.append(
                 {
                     "id": tutor_id,

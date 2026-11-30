@@ -21,6 +21,9 @@ export class LessonAudio {
   private requested = new Set<number>();
   private generation?: AbortController;
   private prefetchFrom?: number;
+  private continuationVersion = 0;
+  private pauseRequested = false;
+  private resumedSegment?: string;
   readonly player: SpeechPlayer;
 
   constructor(
@@ -30,6 +33,9 @@ export class LessonAudio {
       new SpeechPlayer(notify, undefined, undefined, store.getState().metrics),
   ) {
     this.player = createPlayer((state, error) => {
+      if (state === "paused" || state === "error") this.continuationVersion++;
+      if (state === "paused") this.pauseRequested = true;
+      if (state === "playing") this.pauseRequested = false;
       this.store.getState().reportPlayback(state);
       if (state === "error") {
         this.running = false;
@@ -41,6 +47,7 @@ export class LessonAudio {
   connect() {
     const unregister = this.store.getState().registerPlayback({
       interrupt: () => {
+        this.continuationVersion++;
         this.running = false;
         this.submitted.clear();
         this.cancelPreparation();
@@ -52,6 +59,7 @@ export class LessonAudio {
     const unsubscribe = this.store.subscribe(this.drive);
     this.drive();
     return () => {
+      this.continuationVersion++;
       unregister();
       unsubscribe();
       clearTimeout(this.expiry);
@@ -62,6 +70,7 @@ export class LessonAudio {
   }
   start() {
     if (this.running) return;
+    this.continuationVersion++;
     this.cancelPreparation();
     this.player.stop(false);
     this.submitted.clear();
@@ -117,7 +126,8 @@ export class LessonAudio {
       },
     ).catch(() => {});
   }
-  stop() {
+  stop(cancelContinuation = true) {
+    if (cancelContinuation) this.continuationVersion++;
     this.running = false;
     this.submitted.clear();
     this.cancelPreparation();
@@ -178,7 +188,8 @@ export class LessonAudio {
       state.turn.status === "failed" ||
       state.retry
     ) {
-      this.stop();
+      // Natural completion releases audio without cancelling its guarded resume.
+      this.stop(state.turn?.status !== "complete" || !!state.retry);
       return;
     }
     const turn = state.turn;
@@ -243,6 +254,7 @@ export class LessonAudio {
           },
           onEnded: async () => {
             const current = this.store.getState();
+            const version = this.continuationVersion;
             if (
               current.turn?.turnId !== turn.turnId ||
               current.turn?.epoch !== turn.epoch ||
@@ -250,7 +262,29 @@ export class LessonAudio {
             )
               throw new Error("Session changed");
             await current.deliver();
-            if (this.store.getState().error) throw new Error("Delivery failed");
+            const completed = this.store.getState();
+            if (completed.error) throw new Error("Delivery failed");
+            if (
+              segment.isFinal &&
+              !segment.check &&
+              segment.continuation !== "awaiting_answer" &&
+              version === this.continuationVersion &&
+              !this.pauseRequested &&
+              this.resumedSegment !== segment.segmentId &&
+              completed.session?.id === state.session?.id &&
+              completed.turn?.turnId === turn.turnId &&
+              completed.turn.epoch === turn.epoch &&
+              completed.turn.acknowledgedIndex === index &&
+              completed.session?.resumeAvailable &&
+              !completed.session.activeTurnId &&
+              !completed.session.pendingCheckId &&
+              !completed.capturing &&
+              !completed.busy &&
+              !completed.retry
+            ) {
+              this.resumedSegment = segment.segmentId;
+              await completed.resume();
+            }
           },
         });
         if (accepted) this.submitted.add(segment.segmentId);

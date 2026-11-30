@@ -1,5 +1,9 @@
 # M5 sessions and push-to-talk interruptions
 
+Automatic continuation update: completing and acknowledging the final spoken clarification invokes the existing Resume lesson action once, unless capture, pause/stop, changed session/turn, failure/retry, unmount or a checkpoint blocks it. Old audio is released before continuation; resumed speech follows the existing automatic-speech preference. Text-only delivery still waits for an explicit action. Pending resume requests participate in existing interruption cancellation, so a new question wins over a late response. This supersedes the explicit-only resume wording below; prerequisite validation and board-prefix reconciliation are unchanged.
+
+Contextual doubt correction (D41): retaining a BFS/DFS graph does not request the next traversal frame. Focused doubts use the current board/history, can finish directly or use distinct answer segments, and then wait for another question or explicit Resume lesson. The compiler rejects automatic graph advancement in a doubt, and text-only doubt batches do not receive an old visual-purpose prefix. Recorder/capture callbacks are accepted once per capture; later questions remain independent. Exact repeated segments and unclosed sentences use bounded repair, while abnormal provider finishes are rejected before publication. New temporary teaching_trace diagnostics are gated by existing TEACHING_DIAGNOSTICS on the backend/development mode in the browser; they include IDs and safe finish/token metadata only. Existing separate rejected-plan evidence is unchanged. See current PROGRESS for exact tests and live limitations.
+
 The classroom supports interruption during generation, synthesis, speech and progressive drawing. This uses the existing temporary FastAPI session, REST endpoints, bounded preparation and SVG reducers. There is no always-listening microphone, WebSocket, database, provider switch or new dependency.
 
 ## State and ownership
