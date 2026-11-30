@@ -85,31 +85,37 @@ function setup(timeline?: DrawingTimeline) {
   };
 }
 
-it("finishes endpoint events exactly once for the reported 0.145 ms duration discrepancy", () => {
-  const timeline = timelineSchema.parse(fixture.valid[0]);
-  timeline.durationSeconds = 12.864;
-  const last = timeline.events.at(-1)!;
-  last.startTimeSeconds = 12.864;
-  last.durationSeconds = 0;
-  const s = setup(timeline);
-  s.clock.currentTime = 12.863855;
-  s.scheduler.finish();
-  expect(s.board.getState().document.appliedCommands).toHaveLength(
-    timeline.events.length,
-  );
-  expect(
-    Object.values(s.board.getState().progress).every((value) => value === 1),
-  ).toBe(true);
-  s.scheduler.finish();
-  expect(s.board.getState().document.appliedCommands).toHaveLength(
-    timeline.events.length,
-  );
-  s.scheduler.dispose();
-});
+it.each([
+  { duration: 12.864, currentTime: 12.863855 },
+  { duration: 14.769, currentTime: 14.767891 },
+])(
+  "finishes endpoint events exactly once for reported small duration discrepancy ($currentTime s vs $duration s)",
+  ({ duration, currentTime }) => {
+    const timeline = timelineSchema.parse(fixture.valid[0]);
+    timeline.durationSeconds = duration;
+    const last = timeline.events.at(-1)!;
+    last.startTimeSeconds = duration;
+    last.durationSeconds = 0;
+    const s = setup(timeline);
+    s.clock.currentTime = currentTime;
+    s.scheduler.finish();
+    expect(s.board.getState().document.appliedCommands).toHaveLength(
+      timeline.events.length,
+    );
+    expect(
+      Object.values(s.board.getState().progress).every((value) => value === 1),
+    ).toBe(true);
+    s.scheduler.finish();
+    expect(s.board.getState().document.appliedCommands).toHaveLength(
+      timeline.events.length,
+    );
+    s.scheduler.dispose();
+  },
+);
 
-it("still rejects playback ending more than 1 ms before the timeline", () => {
+it("still rejects playback ending more than 5 ms before the timeline", () => {
   const s = setup();
-  s.clock.currentTime = s.source.durationSeconds - 0.0011;
+  s.clock.currentTime = s.source.durationSeconds - 0.0051;
   expect(() => s.scheduler.finish()).toThrow("Audio ended before");
   s.scheduler.dispose();
 });

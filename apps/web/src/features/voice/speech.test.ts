@@ -266,9 +266,13 @@ it.each(["decode", "duration", "delivery"])(
   },
 );
 
-it.each([12.864, 12.864855])(
-  "accepts bounded endpoint rounding (%s) against the reported decoded duration",
-  async (endpoint) => {
+it.each([
+  { duration: 12.863855, endpoint: 12.864 },
+  { duration: 14.767891, endpoint: 14.769 },
+  { duration: 12.863855, endpoint: 12.868855 },
+])(
+  "accepts bounded endpoint rounding ($endpoint vs $duration) against the reported decoded duration",
+  async ({ duration, endpoint }) => {
     const { player, audios } = setup(
       vi.fn<typeof synthesize>().mockResolvedValue({
         ...speech,
@@ -286,8 +290,8 @@ it.each([12.864, 12.864855])(
     const ended = vi.fn();
     player.enqueue({ ...item(), onEnded: ended });
     await vi.waitFor(() => expect(player.state).toBe("playing"));
-    audios[0].duration = 12.863855;
-    audios[0].currentTime = 12.863855;
+    audios[0].duration = duration;
+    audios[0].currentTime = duration;
     audios[0].onloadedmetadata?.(new Event("loadedmetadata"));
     expect(player.state).toBe("playing");
     await audios[0].onended?.(new Event("ended"));
@@ -297,7 +301,7 @@ it.each([12.864, 12.864855])(
 );
 
 it.each(["alignment", "timeline"])(
-  "rejects a %s endpoint more than 1 ms beyond the decoded duration",
+  "rejects a %s endpoint more than 5 ms beyond the decoded duration",
   async (source) => {
     const { player, audios, update } = setup(
       vi.fn<typeof synthesize>().mockResolvedValue({
@@ -306,24 +310,24 @@ it.each(["alignment", "timeline"])(
           ...speech.alignment,
           character_end_times_seconds: [
             0.1,
-            source === "alignment" ? 12.865 : 12,
+            source === "alignment" ? 14.773 : 14,
           ],
         },
         timeline: {
           protocolVersion: "timeline.v1",
-          durationSeconds: source === "timeline" ? 12.865 : 12,
+          durationSeconds: source === "timeline" ? 14.773 : 14,
           events: [],
         },
       }),
     );
     player.enqueue(item());
     await vi.waitFor(() => expect(player.state).toBe("playing"));
-    audios[0].duration = 12.863855;
+    audios[0].duration = 14.767891;
     audios[0].onloadedmetadata?.(new Event("loadedmetadata"));
     expect(player.state).toBe("error");
     expect(update).toHaveBeenLastCalledWith(
       "error",
-      `Audio timing mismatch: decoded 12.863855 s; narration end ${source === "alignment" ? "12.865000" : "12.000000"} s; drawing end ${source === "timeline" ? "12.865000" : "12.000000"} s; excess 1.145000 ms (allowed 1 ms). Use text teaching.`,
+      `Audio timing mismatch: decoded 14.767891 s; narration end ${source === "alignment" ? "14.773000" : "14.000000"} s; drawing end ${source === "timeline" ? "14.773000" : "14.000000"} s; excess 5.109000 ms (allowed 5 ms). Use text teaching.`,
     );
   },
 );

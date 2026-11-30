@@ -10,6 +10,7 @@ import { TeachingAudio } from "@/features/voice/teaching-audio";
 import { BackendStatus } from "@/components/backend-status";
 import Link from "next/link";
 import { PlaybackMetrics } from "@/features/voice/metrics-view";
+import { ClassroomWalkthroughStage } from "@/features/stageshow/classroom-preview";
 
 export function TeachingClassroom() {
   const [store] = useState(createSessionStore);
@@ -17,6 +18,7 @@ export function TeachingClassroom() {
   const [question, setQuestion] = useState("Explain binary tree");
   const [topic, setTopic] = useState("");
   const [separateFor, setSeparateFor] = useState<string | null>(null);
+  const [showPreview, setShowPreview] = useState(true);
   const pendingCheck = state.session?.pendingCheckId ?? null;
   const replyTo =
     pendingCheck !== separateFor && !topic.trim() ? pendingCheck : null;
@@ -102,7 +104,7 @@ export function TeachingClassroom() {
       <div className="classroom-settings">
         <details open={!state.session}>
           <summary>Session settings</summary>
-          <div className="flex flex-wrap items-end gap-4">
+          <div className="settings-grid">
             <label>
               Starting level
               <select
@@ -125,7 +127,7 @@ export function TeachingClassroom() {
             </label>
             {state.session && (
               <button
-                className="rounded border px-4 py-2"
+                className="settings-secondary-btn rounded border px-4 py-2"
                 disabled={locked}
                 onClick={() => void state.start(preferences)}
               >
@@ -170,7 +172,17 @@ export function TeachingClassroom() {
                 <option value="fast">Fast</option>
               </select>
             </label>
-            <label>
+            <label className="topic-input">
+              Lesson topic (optional)
+              <input
+                aria-label="Lesson topic"
+                maxLength={160}
+                placeholder={state.session?.lesson?.topic ?? "Use my question"}
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+              />
+            </label>
+            <label className="settings-checkbox">
               <input
                 type="checkbox"
                 checked={preferences.captionsEnabled}
@@ -185,7 +197,7 @@ export function TeachingClassroom() {
               Show narration captions
             </label>
             <button
-              className="rounded bg-emerald-800 px-4 py-2 text-white disabled:opacity-50"
+              className="settings-primary-btn rounded bg-emerald-800 px-4 py-2 text-white disabled:opacity-50"
               disabled={waiting || locked}
               onClick={() =>
                 void (state.session
@@ -196,19 +208,12 @@ export function TeachingClassroom() {
               {state.session ? "Save preferences" : "Start session"}
             </button>
           </div>
-
-          <label className="topic-input">
-            Lesson topic (optional)
-            <input
-              aria-label="Lesson topic"
-              maxLength={160}
-              placeholder={state.session?.lesson?.topic ?? "Use my question"}
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-            />
-          </label>
-          <BackendStatus />
-          <Link href="/sync-demo">Circle synchronization demonstration</Link>
+          <div className="settings-footer">
+            <BackendStatus />
+            <Link href="/sync-demo" className="sync-demo-link">
+              Circle synchronization demonstration
+            </Link>
+          </div>
         </details>
         <label className="auto-speech">
           <input
@@ -223,12 +228,30 @@ export function TeachingClassroom() {
         <main className="board-workspace">
           <div className="board-context">
             <span className="eyebrow">LEARN BY SEEING</span>
-            <span>
+            <span className="board-objective">
               {state.session?.lesson?.learningObjectives[0] ??
                 "One idea at a time. Ask, listen, explore."}
             </span>
+            {!state.session?.messages.length && !state.turn && !showPreview && (
+              <button
+                type="button"
+                className="preview-restore-btn"
+                onClick={() => setShowPreview(true)}
+              >
+                Show preview
+              </button>
+            )}
           </div>
-          <Whiteboard store={state.board} />
+          <div className="board-stage-shell">
+            <Whiteboard store={state.board} />
+            {!state.session?.messages.length && !state.turn && showPreview && (
+              <div className="board-preview-overlay">
+                <ClassroomWalkthroughStage
+                  onDismiss={() => setShowPreview(false)}
+                />
+              </div>
+            )}
+          </div>
           {!state.session?.messages.length && (
             <div className="lesson-suggestions" aria-label="Demo examples">
               <span>Try a lesson</span>
@@ -239,6 +262,7 @@ export function TeachingClassroom() {
               ].map((text) => (
                 <button
                   key={text}
+                  data-selected={question === text ? "true" : undefined}
                   onClick={() => {
                     setQuestion(text);
                     setSeparateFor(pendingCheck);
@@ -261,12 +285,16 @@ export function TeachingClassroom() {
           <div className="conversation-scroll">
             <div aria-label="Delivered conversation" className="space-y-3">
               {state.session?.messages.map((m) => (
-                <p key={m.id} className="rounded-xl border p-4">
+                <p
+                  key={m.id}
+                  data-role={m.role}
+                  className="conversation-msg rounded-xl border p-4"
+                >
                   <strong>{m.role === "student" ? "You" : "Tutor"}: </strong>
                   {m.text}
                   {m.check && m.id === pendingCheck && (
                     <button
-                      className="ml-3 underline"
+                      className="check-action-btn ml-3 underline"
                       disabled={waiting || locked}
                       onClick={() => {
                         setSeparateFor(null);
@@ -279,7 +307,7 @@ export function TeachingClassroom() {
                   )}
                   {m.sourceReferences.map((source) => (
                     <span
-                      className="ml-2 text-sm"
+                      className="source-ref-pill ml-2 text-sm"
                       key={`${source.documentId}-${source.chunkId}`}
                     >
                       Provided source {source.documentId}, page {source.page}
@@ -314,7 +342,7 @@ export function TeachingClassroom() {
               </p>
             )}
             {waiting && (
-              <p>
+              <p className="waiting-status">
                 {next
                   ? "Next text segment is ready."
                   : "Preparing the next text segment…"}
