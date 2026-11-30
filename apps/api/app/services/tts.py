@@ -50,9 +50,17 @@ class TTSService:
         settings = self.settings
         key = settings.elevenlabs_api_key
         voice = settings.elevenlabs_voice_id
-        if key is None or not key.get_secret_value().strip() or not voice:
+        if key is None or not key.get_secret_value().strip():
             raise SessionError(
-                503, "tts_unconfigured", "Tutor audio is unavailable. Use text teaching."
+                503,
+                "tts_unconfigured",
+                "Tutor audio key not set (ELEVENLABS_API_KEY). Use text teaching.",
+            )
+        if not voice:
+            raise SessionError(
+                503,
+                "tts_unconfigured",
+                "Tutor voice not set (ELEVENLABS_VOICE_ID). Use text teaching.",
             )
         payload = {"text": body.narration, "model_id": settings.elevenlabs_model}
         language = settings.elevenlabs_language_code

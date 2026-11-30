@@ -1,5 +1,11 @@
 # Architectural decisions
 
+## D42 - Keyless local Compose packaging for submission
+
+Date: 2026-11-30. Status: implemented and verified with absent and example environment files.
+
+Package the existing production Next.js frontend and single-worker FastAPI backend in two Linux containers. Compose defaults to labeled fixture teaching with no required env_file; explicitly interpolate only existing backend settings and optional host ports. The frontend's build/runtime rewrite is fixed to the internal api:8000 service, independent of native-development host configuration. Secrets go only to API runtime environment, never build arguments or copied dotenv files. Reuse lockfiles and existing version selections; no database, proxy layer, architecture/UI/provider change or dependency addition. Keep missing-key failures explicit and leave other provider errors/lesson behavior intact. Docker/keyless browser checks passed; live provider eligibility remains separate. This is local submission packaging, not production deployment.
+
 ## D41 - Doubts do not automatically advance a retained graph lesson
 
 Date: 2026-11-30. Status: implemented for the BFS interruption bug; controlled evidence in PROGRESS.

@@ -497,9 +497,16 @@ class GeminiPlanner(BoundedPlanner):
         return response_text(json.loads(raw))
 
     def _next(self, context, validate, *, board=None):
-        if not self.settings.gemini_api_key or not self.settings.gemini_model:
+        if (
+            not self.settings.gemini_api_key
+            or not self.settings.gemini_api_key.get_secret_value().strip()
+        ):
             raise ProviderFailure(
-                "Live teaching requires GEMINI_API_KEY and GEMINI_MODEL on the API."
+                "Live teaching key not set (GEMINI_API_KEY). Configure it or use APP_MODE=fixture."
+            )
+        if not self.settings.gemini_model:
+            raise ProviderFailure(
+                "GEMINI_MODEL is not set. Configure a model before using live Gemini teaching."
             )
         schema = provider_schema()
 

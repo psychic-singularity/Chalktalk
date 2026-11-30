@@ -305,9 +305,12 @@ class OpenRouterPlanner(BoundedPlanner):
     def _next(self, context, validate, *, board=None):
         if (
             not self.settings.openrouter_api_key
-            or not self.settings.openrouter_api_key.get_secret_value()
+            or not self.settings.openrouter_api_key.get_secret_value().strip()
         ):
-            raise ProviderFailure("Live teaching requires server-only OPENROUTER_API_KEY.")
+            raise ProviderFailure(
+                "Live teaching key not set (OPENROUTER_API_KEY). "
+                "Configure it or use APP_MODE=fixture."
+            )
         schema = provider_schema()
         # Wire defaults keep legacy clients compatible; live generation must emit intent/cues.
         schema["properties"].pop("cues")

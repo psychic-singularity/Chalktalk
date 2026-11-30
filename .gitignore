@@ -5,6 +5,10 @@
 **/.env
 **/.env.*
 !**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Dependencies, builds, tests, tools and runtime artifacts
 node_modules/

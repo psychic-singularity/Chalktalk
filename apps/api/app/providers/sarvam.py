@@ -23,7 +23,9 @@ class SarvamTranscriber:
         key = self.settings.sarvam_api_key
         if key is None or not key.get_secret_value().strip():
             raise SessionError(
-                503, "voice_unconfigured", "Voice input is unavailable. Type your question."
+                503,
+                "voice_unconfigured",
+                "Speech input key not set (SARVAM_API_KEY). Type your question.",
             )
         if self.active >= 2:
             raise SessionError(429, "voice_busy", "Voice input is busy. Try again shortly.")
