@@ -1,20 +1,34 @@
 # ChalkTalk AI
 
-ChalkTalk is a voice-first AI tutor with an interactive SVG whiteboard. Students can ask in English, Hindi or Hinglish, watch incremental diagrams, interrupt an explanation with a doubt, and continue the original lesson. This repository is the existing hackathon MVP, packaged for local Round 2 review.
+ChalkTalk AI is a voice-first tutor that draws on an SVG whiteboard as it explains a concept. Ask a question in English, Hindi or Hinglish, interrupt to clarify a step, then continue from the diagram already on screen.
+
+## Demo (2:37)
+
+https://github.com/user-attachments/assets/8bd0602f-c207-4332-b3b1-2674bce6d28b
+
+[Run locally](#run-with-docker) · [Architecture](#architecture) · [Suggested improvements](#suggested-improvements)
 
 ## Run with Docker
 
-Install Docker Desktop with Linux containers (or Docker Engine with Compose v2+), then run from the repository root:
+From the repository root, run the following with Docker Desktop (Linux containers) or Docker Engine with Compose v2+.
 
 ```sh
 docker compose up
 ```
 
-Open **http://localhost:3000**. The API is at **http://localhost:8000/docs** and health at **http://localhost:8000/api/v1/health**. Compose builds both images on first use and waits for API health before starting the frontend. Initial builds require internet access to download public images and locked dependencies.
+Open [ChalkTalk](http://localhost:3000). The first build downloads images and locked dependencies. Compose starts the web app after the API passes its [health check](http://localhost:8000/api/v1/health). You can inspect the endpoints in the [API docs](http://localhost:8000/docs).
 
-**No .env file or API key is required to start.** The default is visibly labeled fixture/Demo teaching, with authored text lessons and working whiteboard interactions. For a fully keyless walkthrough, uncheck **Speak new lessons automatically**, select **Start session**, ask about binary search, Pythagoras or TCP congestion control, then choose **Show next segment**. Fixtures are never presented as live AI output.
+### Try a lesson without API keys
 
-Live microphone transcription and narration need their provider configuration. Without it, those features report **key not set** and retain text teaching; the application stays available. A configured but invalid key may instead produce a provider authentication error. Startup/health do not prove valid credits, model access or speech quality.
+With no environment overrides, the app starts in **Demo** mode using authored lessons. No `.env` file is required.
+
+1. Uncheck **Speak new lessons automatically** and select **Start session**.
+2. Enter **Explain binary search** and select **Ask**.
+3. Select **Show next segment** to advance the explanation and see the first drawing. Continue one step at a time and answer any comprehension checks.
+
+Try Pythagoras or TCP congestion control next. To see how strokes follow playback without using a speech provider, open the [synchronization demo](http://localhost:3000/sync-demo) and choose the silent fixture.
+
+Speech input and output are configured independently of teaching mode. Missing credentials produce a **key not set** message. Text lessons remain available in Demo mode. A healthy API does not verify provider access, credits or voice quality.
 
 ```sh
 docker compose up --build -d     # rebuild after source changes
@@ -24,37 +38,48 @@ docker compose down            # stop this Compose application
 
 Default ports are 3000 (web) and 8000 (API). Stop a conflicting local dev server, or set WEB_PORT/API_PORT in .env. If changing the web port, update CORS_ALLOWED_ORIGINS to include that exact localhost/127.0.0.1 origin. Docker always uses its private http://api:8000 rewrite destination; the host API_INTERNAL_BASE_URL setting is only for native development. No source directory or .env file is mounted into either container. One API worker preserves the existing in-memory session ownership.
 
-## Implemented features
+## What works today
 
-- English/Hindi/Hinglish lesson preferences, incremental teaching and comprehension checks.
-- Custom SVG whiteboard with stable object IDs, shapes, text, KaTeX equations, bounded function plots, highlights, pan/zoom and Fit diagram.
-- Validated visual actions and deterministic small graph/array layouts; existing objects remain stable during narration.
-- Configurable OpenRouter structured teaching; optional explicitly selected legacy Gemini.
-- Sarvam push-to-talk transcription and ElevenLabs timestamped narration when configured.
-- Audio-clock drawing synchronization, progressive strokes, pause/resume, current-segment seeking and ordered bounded prefetch.
-- Contextual interruptions with preserved board prefixes, focused answers and lesson continuation. Checkpoints still wait for the student.
-- Labeled offline text fixtures and a separately labeled silent synchronization demonstration at /sync-demo.
+- **Teaching** supports short lessons, follow-up questions and comprehension checks. Choose authored fixtures or configure a live provider for structured responses.
+- **Whiteboard** supports shapes, text, KaTeX equations, bounded function plots, highlights and deterministic layouts for small graphs and arrays. Pan, zoom or use **Fit diagram** to inspect a scene.
+- **Playback** draws progressive strokes at spoken cues. Pause, resume or seek within the current segment. Seeking rebuilds the scene from the segment’s starting snapshot.
+- **Interruption** lets you press the microphone during generation, synthesis or playback. The tutor can answer a question about the current diagram and continue the original lesson. After the final spoken clarification finishes and the server acknowledges it, the lesson can resume automatically. For text-only answers, select **Resume lesson**. Pending checks wait for the student.
 
-These are implementation capabilities, not a claim of verified live teaching correctness. PDF upload/retrieval, authentication, durable sessions and deployment infrastructure are not implemented. Reloads, API restarts and container replacement lose in-memory sessions. See [PROGRESS.md](PROGRESS.md) for actual acceptance evidence and known provider/audio limitations.
+**Evidence and limits.** The [verification log](PROGRESS.md) records a keyless Docker walkthrough, controlled interruption tests and silent browser timing checks. Live multilingual narration correctness, spoken cue accuracy and physical microphone quality still need validation. This local MVP has no authentication, durable storage or PDF retrieval. Refreshing the page loses access to the current lesson. Restarting the API clears its sessions.
 
-## Architecture and dependencies
+## Architecture
 
-```text
-Browser -> Next.js same-origin /api rewrite -> FastAPI
-           React / TypeScript / Zustand       Pydantic validation
-           custom SVG + KaTeX                 session/teaching state
-           actual media clock                 configurable providers
+```mermaid
+flowchart LR
+    Browser["Browser<br/>React, Zustand, SVG and KaTeX"] -->|REST| Web["Next.js<br/>same-origin rewrites"]
+    Web -->|"/api/v1/* and /api/voice/*"| API["FastAPI<br/>Pydantic validation"]
+    API <--> State["In-memory session<br/>board, history and checks"]
+    API --> Fixtures["Authored lessons"]
+    API --> Teaching["Live teaching<br/>OpenRouter or Gemini"]
+    API --> STT["Transcription<br/>Sarvam"]
+    API --> TTS["Timestamped speech<br/>ElevenLabs"]
 ```
 
-The backend owns provider credentials, teaching validation, canonical session history and board state. The browser owns capture, audio playback and the optimistic SVG view. Communication uses REST and bounded polling. Models cannot execute code or supply raw SVG/HTML. Docker packages this existing architecture without adding a database, proxy service or alternate playback system.
+The [Next.js frontend](apps/web/src/features) uses TypeScript, React, Tailwind CSS and Zustand. Zod validates responses against the browser contracts. The [Python API](apps/api/app) owns credentials, session history and the authoritative board. Pydantic models, [versioned JSON schemas](contracts) and [shared fixtures](fixtures) keep the two sides aligned.
 
-Dependencies are locked in package-lock.json and apps/api/uv.lock: Next.js, React, TypeScript, Tailwind CSS, Zustand, Zod, KaTeX and bundled Noto fonts; Python 3.12, FastAPI, Pydantic/pydantic-settings, Uvicorn and httpx2. Docker uses Node 22.20.0, Python 3.12.13 and uv 0.11.27. Tests use Vitest, pytest and Playwright; linting uses ESLint/Ruff/Prettier. No paid package is required.
+### How a lesson reaches the board
 
-Further details: [ARCHITECTURE.md](ARCHITECTURE.md), [teaching contracts](docs/teaching-actions.md), [whiteboard](docs/whiteboard.md), [layout](docs/diagram-layout.md), [synchronization](docs/synchronization.md), [sessions](docs/sessions.md), [pipeline measurements](docs/pipeline-performance.md).
+1. **Ask.** The browser sends text or records a push-to-talk question for server-side transcription. Next.js forwards requests through [same-origin rewrites](apps/web/next.config.ts). The client uses bounded polling while a segment is being prepared.
+2. **Plan.** The API validates a short teaching step and compiles [structured visual actions](docs/teaching-actions.md) into drawing commands with stable object IDs. [Layout helpers](docs/diagram-layout.md) place objects and route connectors. The [renderer](docs/whiteboard.md) never executes model code or accepts raw model HTML or SVG.
+3. **Play.** For narration, the [timeline compiler](apps/api/app/services/timeline.py) matches drawing cues to ElevenLabs character timestamps. The browser uses [audio playback time](docs/synchronization.md) to drive the drawing. It can [prepare one segment ahead](docs/pipeline-performance.md) while the current one plays.
+4. **Commit or interrupt.** Normally the server commits a spoken step after playback ends. A microphone press stops playback and cancels pending work immediately. The server checks the playback position against the registered timeline and retains only the drawing operations already applied and the words heard so far. Partial steps earn no comprehension credit. [Resume](docs/sessions.md) starts a fresh turn on that board. Turn IDs, session epochs and revisions prevent late responses from changing the resumed lesson.
+
+See the [architecture and contracts](ARCHITECTURE.md), [decision log](DECISIONS.md) and [roadmap](ROADMAP.md) for design history and future scope.
+
+## Suggested improvements
+
+1. **Verify teaching accuracy across languages.** Use the same binary search, Pythagoras and TCP questions in all three language settings. Score factual accuracy, diagram consistency and answers to follow-up questions separately.
+2. **Measure live playback on real devices.** Compare a spoken cue with the first visible stroke, then interrupt mid-stroke. Record timing and whether the resumed lesson skips or repeats a step. Include slow connections and browser autoplay restrictions.
+3. **Recover lessons after refresh.** Start with reconnecting to a still-running API session. Restore the last acknowledged board revision and pending check, then test that stale audio and drawing events cannot replay.
 
 ## Optional environment setup
 
-Copy .env.example to a root .env **only if one does not already exist**. Leave unused keys blank. The example contains every backend setting plus native frontend and Compose configuration. Blank values are intentional placeholders so copying it still starts safely in Demo mode.
+Copy [`.env.example`](.env.example) to `.env` at the repository root only if the file does not already exist. Leave unused keys blank. The default OpenRouter configuration requests `nvidia/nemotron-3.5-lightning` through Fireworks with reasoning disabled. Live teaching errors do not silently switch to fixtures.
 
 | Feature                    | Configuration                                                                                              |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -104,4 +129,4 @@ uv run --locked pytest -q
 uv run --locked python -m app.export_contracts --check
 ```
 
-Submission-specific configuration/missing-key checks: from apps/api run uv run --locked pytest tests/test_submission_startup.py -q. Existing provider tests use mocked transports; optional live tests require explicit opt-in. Current Docker startup evidence and remaining blockers are recorded at the top of [PROGRESS.md](PROGRESS.md). This project is a local prototype, not an authenticated production deployment.
+For a focused check of configuration and missing keys, run `uv run --locked pytest tests/test_submission_startup.py -q` from `apps/api`. Provider tests use mocked transports by default. Live tests require explicit opt-in. The [Playwright walkthrough](tests/e2e/submission.spec.ts) runs against an isolated keyless Compose stack with `SUBMISSION_E2E=1` and `E2E_BASE_URL` set to the web origin.
