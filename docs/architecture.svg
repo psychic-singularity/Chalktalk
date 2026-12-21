@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="710" viewBox="0 0 960 710" role="img" aria-labelledby="title desc">
+  <title id="title">ChalkTalk AI runtime architecture</title>
+  <desc id="desc">The browser captures questions and uses audio time to animate the SVG board. Next.js proxies REST requests to FastAPI. The API validates teaching plans, owns session state and compiles speech timestamps into drawing events. It uses authored lessons or live teaching, with optional Sarvam and ElevenLabs speech services.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse">
+      <path d="M0 0L6 3L0 6Z" fill="#425870"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; fill: #354960 }
+      .heading { font-weight: 700; font-size: 21px; fill: #112942 }
+      .label { font-weight: 700; font-size: 16px; letter-spacing: 1.6px }
+      .line { stroke: #425870; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+      .both { marker-start: url(#arrow) }
+      .card { fill: #fff; stroke: #bccddd }
+    </style>
+  </defs>
+  <rect width="960" height="710" rx="16" fill="#f7f9fc"/>
+  <rect x="20" y="20" width="920" height="170" rx="12" fill="#dff4ee"/>
+  <text x="40" y="52" class="label" style="fill:#086654">BROWSER</text>
+  <text x="920" y="52" text-anchor="end">React &#183; TypeScript &#183; Zustand &#183; Zod</text>
+  <g class="card">
+    <rect x="40" y="70" width="266" height="100" rx="8"/>
+    <rect x="347" y="70" width="266" height="100" rx="8"/>
+    <rect x="654" y="70" width="266" height="100" rx="8"/>
+  </g>
+  <text x="57" y="100" class="heading">Student input</text>
+  <text x="57" y="128">Text or push-to-talk</text>
+  <text x="57" y="151">Interrupt stops playback</text>
+  <text x="364" y="100" class="heading">Lesson player</text>
+  <text x="364" y="128">Audio clock drives events</text>
+  <text x="364" y="151">Prefetch one segment</text>
+  <text x="671" y="100" class="heading">SVG whiteboard</text>
+  <text x="671" y="128">KaTeX and live strokes</text>
+  <text x="671" y="151">Seek from a snapshot</text>
+  <path d="M310 120H341" class="line"/>
+  <path d="M617 120H648" class="line"/>
+  <path d="M173 194V235" class="line"/>
+  <text x="188" y="220">Questions and playback updates</text>
+  <path d="M787 235V194" class="line"/>
+  <text x="770" y="220" text-anchor="end">Segments, audio and cues</text>
+  <rect x="40" y="240" width="880" height="56" rx="9" fill="#183451"/>
+  <text x="60" y="275" class="heading" style="fill:white">Next.js</text>
+  <text x="158" y="274" style="fill:white">Same-origin REST proxy</text>
+  <text x="900" y="274" text-anchor="end" style="fill:white">/api/v1/*   &#183;   /api/voice/*</text>
+  <path d="M480 301V334" class="line both"/>
+  <text x="502" y="323">REST and bounded polling</text>
+  <rect x="20" y="340" width="920" height="200" rx="12" fill="#dfeafb"/>
+  <text x="40" y="372" class="label" style="fill:#204f91">FASTAPI</text>
+  <text x="920" y="372" text-anchor="end">Python &#183; Pydantic &#183; Single worker</text>
+  <g class="card">
+    <rect x="40" y="390" width="266" height="100" rx="8"/>
+    <rect x="347" y="390" width="266" height="100" rx="8"/>
+    <rect x="654" y="390" width="266" height="100" rx="8"/>
+  </g>
+  <text x="57" y="420" class="heading">Teaching service</text>
+  <text x="57" y="448">Validate lesson steps</text>
+  <text x="57" y="471">Compile board commands</text>
+  <text x="364" y="420" class="heading">In-memory session</text>
+  <text x="364" y="448">Board, history and checks</text>
+  <text x="364" y="471">Turn IDs and revisions</text>
+  <text x="671" y="420" class="heading">Speech and timing</text>
+  <text x="671" y="448">Transcribe questions</text>
+  <text x="671" y="471">Align cues to speech</text>
+  <path d="M312 440H341" class="line both"/>
+  <path d="M619 440H648" class="line both"/>
+  <text x="480" y="522" text-anchor="middle">On interruption, keep the words heard and the drawing steps already applied. Resume in a new turn.</text>
+  <path d="M173 544V561H135V583" class="line"/>
+  <path d="M173 561H365V583" class="line"/>
+  <path d="M787 544V561H595V583" class="line"/>
+  <path d="M787 561H825V583" class="line"/>
+  <g class="card">
+    <rect x="30" y="589" width="210" height="98" rx="8"/>
+    <rect x="260" y="589" width="210" height="98" rx="8"/>
+    <rect x="490" y="589" width="210" height="98" rx="8"/>
+    <rect x="720" y="589" width="210" height="98" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="135" y="628" class="heading">Demo lessons</text>
+    <text x="135" y="659">Local fixtures</text>
+    <text x="365" y="628" class="heading">Live teaching</text>
+    <text x="365" y="659">OpenRouter or Gemini</text>
+    <text x="595" y="628" class="heading">Sarvam</text>
+    <text x="595" y="659">Speech to text</text>
+    <text x="825" y="628" class="heading">ElevenLabs</text>
+    <text x="825" y="659">Timestamped audio</text>
+  </g>
+</svg>

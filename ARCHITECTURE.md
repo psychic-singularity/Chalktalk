@@ -1,5 +1,7 @@
 # ChalkTalk AI — architecture and contracts
 
+[![ChalkTalk runtime architecture showing browser playback, the Next.js proxy, FastAPI session state and teaching and speech providers](docs/architecture.svg)](docs/architecture.svg)
+
 ## M5 registered-prefix interruption and resume (D38)
 
 The current runtime has explicit session/device states, scoped synthesis tokens and idempotent interruption/resume REST transactions. Microphone press stops/samples local media, settles due strokes atomically and cancels future work before network reconciliation. The server commits only the registered operation prefix, safe bindings and aligned heard text; checks/evidence from a partial step do not commit. Turn IDs/epochs/revisions, pending-question tombstones and scoped AbortControllers fence stale work. A dedicated resume action starts a new turn using the saved original lesson and preserved scene, including nested doubts. See [sessions](docs/sessions.md) for contracts, ownership and actual limits. Normal full-step delivery remains; older statements below that all prefix reconciliation is future M5 work are historical. Persistent/refresh recovery, continuous VAD and live-device quality are not introduced.

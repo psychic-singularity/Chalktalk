@@ -49,16 +49,7 @@ Default ports are 3000 (web) and 8000 (API). Stop a conflicting local dev server
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Browser["Browser<br/>React, Zustand, SVG and KaTeX"] -->|REST| Web["Next.js<br/>same-origin rewrites"]
-    Web -->|"/api/v1/* and /api/voice/*"| API["FastAPI<br/>Pydantic validation"]
-    API <--> State["In-memory session<br/>board, history and checks"]
-    API --> Fixtures["Authored lessons"]
-    API --> Teaching["Live teaching<br/>OpenRouter or Gemini"]
-    API --> STT["Transcription<br/>Sarvam"]
-    API --> TTS["Timestamped speech<br/>ElevenLabs"]
-```
+[![ChalkTalk runtime architecture showing browser playback, the Next.js proxy, FastAPI session state and teaching and speech providers](docs/architecture.svg)](docs/architecture.svg)
 
 The [Next.js frontend](apps/web/src/features) uses TypeScript, React, Tailwind CSS and Zustand. Zod validates responses against the browser contracts. The [Python API](apps/api/app) owns credentials, session history and the authoritative board. Pydantic models, [versioned JSON schemas](contracts) and [shared fixtures](fixtures) keep the two sides aligned.
 
